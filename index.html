@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>easy-stock — 面向 A 股、港股与 ETF 的本地桌面 AI 投研工作台</title>
-  <meta name="description" content="easy-stock 是面向 A 股、港股与 ETF 的本地桌面投研工具：大 V 自动复盘、短线连板与趋势题材、买方个股估值排雷、持仓四维体检调仓。程序先算客观财报与行情，再由 AI 复核，数据留在本地。">
-  <meta property="og:title" content="easy-stock — 面向 A 股、港股与 ETF 的本地桌面 AI 投研工作台">
-  <meta property="og:description" content="先算清硬数据，再让 AI 做买方研究。支持 macOS 与 Windows，免费下载 v2.0.3。">
+  <title>easy-stock — A 股、港股与 ETF 本地桌面投研工具</title>
+  <meta name="description" content="把行情、财报、大 V 复盘与持仓体检收进一款本地桌面软件。程序先算客观数据与单季拐点，再交给你自己的大模型交叉核验。支持 macOS 与 Windows。">
+  <meta property="og:title" content="easy-stock — A 股、港股与 ETF 本地桌面投研工具">
+  <meta property="og:description" content="数据留在本地，每条结论都能点回原文和财报。下载 v2.0.3 桌面版。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://easy-stock.org/">
-  <meta property="og:image" content="https://easy-stock.org/images/readme-ai-dashboard-2026-12.webp">
-  <meta name="theme-color" content="#f8fafc">
+  <meta property="og:image" content="https://easy-stock.org/video/intro-poster.webp">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="canonical" href="https://easy-stock.org/">
   <link rel="alternate" hreflang="zh-CN" href="https://easy-stock.org/">
   <link rel="alternate" hreflang="en" href="https://easy-stock.org/en/">
@@ -28,552 +28,406 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="easy-stock 首页">
-        <img src="/images/logo.png" width="32" height="32" alt="">
-        <span class="brand-meta">
-          <span>easy-stock</span>
-          <span class="brand-sub">AI STOCK LAB</span>
-        </span>
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
-        <a href="#method">研究闭环</a>
-        <a href="#workspaces">六大工作区</a>
-        <a href="#architecture">本地与生态</a>
-        <a href="#download">下载 v2.0.3</a>
-        <a href="/guide/">使用指南</a>
+        <a href="#intro-video">产品演示</a>
+        <a href="#workspaces">功能界面</a>
+        <a href="#download">下载</a>
+        <a href="/guide/">配置指南</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题" title="切换主题">
-          <svg class="icon-sun" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色模式" title="切换主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a class="lang-pill" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
-        <a class="icon-btn" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        </a>
-        <a class="btn btn-primary btn-sm header-cta" href="#download">免费下载</a>
-        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="展开菜单">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="#download">下载桌面版</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-drawer" data-mobile-drawer>
-      <nav aria-label="移动端导航">
-        <a href="#method">研究闭环</a>
-        <a href="#workspaces">六大工作区</a>
-        <a href="#architecture">本地与生态</a>
+      <nav aria-label="移动端菜单">
+        <a href="#intro-video">产品演示视频</a>
+        <a href="#workspaces">六大功能界面</a>
         <a href="#download">下载 v2.0.3</a>
         <a href="/guide/">安装与配置指南</a>
-        <a href="/en/" lang="en">English Version</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee 国内镜像 ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero + Product Intro Video -->
     <section class="hero">
       <div class="container">
-        <div class="hero-center">
-          <div class="hero-badge">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>v2.0.3 公开稳定版 · A 股 · 港股 · ETF · macOS &amp; Windows</span>
-          </div>
-          <h1>先算清硬数据，<br><span class="gradient-text">再让 AI 做买方研究。</span></h1>
+        <div class="hero-top">
+          <p class="hero-meta">v2.0.3 · macOS / Windows · 面向 A 股、港股与 ETF</p>
+          <h1>把散在各处的行情、财报和大 V 复盘，收进一个本地桌面软件。</h1>
           <p class="hero-lead">
-            把大 V 自动复盘、短线连板、趋势题材、个股估值排雷与持仓体检整合进一款本地桌面工作台。程序先算财报与行情，再交给模型正反核验——数据留在你的电脑，每条结论都能点回原文与财报。
+            看盘和做研究时，数据散在行情软件、F10 财报、公告以及雪球、淘股吧和公众号里。easy-stock 先在你的电脑上把财务指标和原文算清、存好，再交给你自己的大模型做拆解与反证核验。
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#download">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              免费下载 v2.0.3
-            </a>
-            <a class="btn btn-secondary" href="/guide/">安装与配置指南 →</a>
-            <a class="btn btn-ghost" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">下载 v2.0.3 安装包</a>
+            <a class="btn btn-secondary" href="/guide/">查看配置指南</a>
           </div>
-          <p class="hero-subnote">内置全部运行时，免装 Go / Node / Python · 行情、连板、题材与个股量化速览无需 API Key</p>
-
-          <div class="trust-strip">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>100% 本地 SQLite 归档</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>自带你自己的模型 API Key</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>个人非商业免费 · 源码公开</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>仅辅助研究 · 绝不自动下单</span>
-          </div>
+          <p class="hero-footnote">
+            安装包自带全部运行时，无需配置 Go / Node / Python。行情、连板、题材与个股量化速览不填 API Key 也能直接用。仅辅助研究，不提供自动下单。
+          </p>
         </div>
 
-        <div class="hero-stage">
-          <div class="app-window">
-            <div class="window-bar">
-              <div class="window-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="hero-view-tabs" role="tablist" aria-label="快速切换界面预览">
-                <button type="button" class="hero-view-tab active" role="tab" aria-selected="true" data-hero-view="dashboard">AI 总控台</button>
-                <button type="button" class="hero-view-tab" role="tab" aria-selected="false" data-hero-view="canvas">买方估值画布</button>
-                <button type="button" class="hero-view-tab" role="tab" aria-selected="false" data-hero-view="research">个股深度研究</button>
-              </div>
-              <span class="window-hint">点击画面可放大</span>
-            </div>
-            <div class="window-viewport">
-              <img
-                src="/images/readme-ai-dashboard-2026-12.webp"
-                width="2560" height="1600"
-                data-hero-img="dashboard"
-                data-lightbox
-                data-caption="AI 总控台：今日态势、盘前/盘中/盘后自动巡查、短线情绪曲线与持仓健康度一屏汇总（历史界面示例）。"
-                alt="easy-stock AI 总控台主界面"
-              >
-              <img
-                src="/images/readme-ai-chat-2026-12.webp"
-                width="2560" height="1600"
-                loading="lazy"
-                hidden
-                data-hero-img="canvas"
-                data-lightbox
-                data-caption="本地 AI 对话与买方可视化画布：SOTP 分部估值、营收与归母净利润拐点图表、情景测算与排雷清单（历史界面示例）。"
-                alt="easy-stock AI 对话与买方可视化估值看板"
-              >
-              <img
-                src="/images/readme-stock-analysis-2026-12.webp"
-                width="2560" height="1600"
-                loading="lazy"
-                hidden
-                data-hero-img="research"
-                data-lightbox
-                data-caption="个股、港股与 ETF 研究：程序先算单季拐点、F10 毛利、PS/EV-Sales 与净现金，再做买方正反核验（历史界面示例）。"
-                alt="easy-stock 个股研究工作台"
-              >
-            </div>
-            <div class="window-caption">
-              <span data-hero-caption>AI 总控台：今日态势、盘前/盘中/盘后自动巡查、短线情绪曲线与持仓健康度一屏汇总（历史界面示例）。</span>
-              <span>v2.0.3 · macOS / Windows</span>
-            </div>
+        <!-- Product Introduction Video (Home Theater) -->
+        <div id="intro-video" class="video-block">
+          <div class="video-frame">
+            <video
+              data-intro-video
+              playsinline
+              preload="none"
+              poster="/video/intro-poster.webp"
+              aria-label="easy-stock 产品介绍视频"
+            >
+              <source src="/video/easy-stock-intro.mp4" type="video/mp4">
+              当前浏览器不支持 HTML5 视频，可 <a href="/video/easy-stock-intro.mp4">直接下载 MP4</a>。
+            </video>
+            <button type="button" class="video-play-cover" data-video-cover aria-label="播放产品介绍视频">
+              <span class="play-circle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="play-label">播放 45 秒产品实机导览</span>
+            </button>
           </div>
+
+          <div class="video-chapters" aria-label="视频章节快速跳转">
+            <button type="button" class="chapter-btn active" data-chapter-time="0"><span class="chapter-time">00:00</span> AI 总控台</button>
+            <button type="button" class="chapter-btn" data-chapter-time="9"><span class="chapter-time">00:09</span> 个股估值与排雷</button>
+            <button type="button" class="chapter-btn" data-chapter-time="18"><span class="chapter-time">00:18</span> 大 V 自动复盘</button>
+            <button type="button" class="chapter-btn" data-chapter-time="27"><span class="chapter-time">00:27</span> 持仓四维体检</button>
+            <button type="button" class="chapter-btn" data-chapter-time="36"><span class="chapter-time">00:36</span> 连板与估值看板</button>
+          </div>
+          <p class="video-note">视频展示 v2.0.3 真实桌面端界面（历史截图演示），价格、分数与个股均不构成投资建议。</p>
         </div>
       </div>
     </section>
 
-    <!-- Methodology & Comparison -->
-    <section id="method" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">METHODOLOGY · 为什么不用通用聊天框直接问股票</p>
-          <h2>把确定性交给代码，把推理交给大模型。</h2>
-          <p>平时信息散在行情软件、F10 财报、公告以及雪球、淘股吧和公众号里。直接把碎片贴给聊天机器人容易漏数、编数或用静态 PE 一刀切；easy-stock 在本机先跑完硬计算与原文快照，再让模型做交叉验证。</p>
-        </div>
-
-        <div class="pipeline-grid">
-          <article class="pipeline-card">
-            <span class="pipeline-num">STEP 01</span>
-            <h3>程序先算客观指标</h3>
-            <p>自动拉取行情、多期财报、F10 分部与地区毛利率、研发费用与资产负债表，确定性算出单季拐点与同业中位数。</p>
-          </article>
-          <article class="pipeline-card">
-            <span class="pipeline-num">STEP 02</span>
-            <h3>按企业类型路由估值</h3>
-            <p>高研发成长股看 <code>PS / EV-Sales</code> 与 SOTP 分部估值，成熟盈利股看 <code>PE / PB</code> 与分红，不拿单一倍数硬套。</p>
-          </article>
-          <article class="pipeline-card">
-            <span class="pipeline-num">STEP 03</span>
-            <h3>正反拆解与买方排雷</h3>
-            <p>严格区分事实、推断与未知，同步核查存货、现金流背离与再融资摊薄；深度模式支持截止日门控的受控联网补证。</p>
-          </article>
-          <article class="pipeline-card">
-            <span class="pipeline-num">STEP 04</span>
-            <h3>整仓体检与次日追踪</h3>
-            <p>复用 24 小时有效个股报告体检混合持仓，结合大 V 每日共识与交易日历定时巡检，自动推送飞书 / 钉钉群。</p>
-          </article>
-        </div>
-
-        <div class="compare-grid">
-          <div class="compare-card">
-            <span class="compare-tag muted">传统方式 / 直接问通用聊天机器人</span>
-            <h3>碎片粘贴、口径飘移、难以复核</h3>
-            <ul class="compare-list">
-              <li><span class="mark-no">✕</span><span>手工在行情软件、公告、雪球、淘股吧间来回复制粘贴，每天耗费大量时间。</span></li>
-              <li><span class="mark-no">✕</span><span>模型容易幻觉财务数字、混用过时口径，或对亏损高研发公司硬套静态 PE。</span></li>
-              <li><span class="mark-no">✕</span><span>只给笼统看多/看空结论，缺少反证、失效条件与原文溯源，事后无法复盘。</span></li>
-              <li><span class="mark-no">✕</span><span>持仓与单票割裂，看不到组合内板块集中度、历史相关性与整体回撤风险。</span></li>
-            </ul>
-          </div>
-          <div class="compare-card highlight">
-            <span class="compare-tag brand">easy-stock 本地桌面投研工作台</span>
-            <h3>先算清事实、逐条可溯源、本机留存</h3>
-            <ul class="compare-list">
-              <li><span class="mark-yes">✓</span><span>自动归集行情、财报与多平台大 V 复盘，所有原文与快照保存在本地 SQLite。</span></li>
-              <li><span class="mark-yes">✓</span><span>Go 引擎确定性计算近 4 季拐点、PS-TTM、EV/Sales、净现金与同业分位，拒绝编数。</span></li>
-              <li><span class="mark-yes">✓</span><span>明确分离支持依据、反证、确认/失效条件与排雷核验项，每条结论附来源与采集时间。</span></li>
-              <li><span class="mark-yes">✓</span><span>四维固定权重持仓体检 + 原组合与建议组合同次复评，严守总仓位边界，绝不自动下单。</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Six Workspaces Interactive Explorer -->
-    <section id="workspaces" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">WORKSPACES · 六大核心工作区</p>
-          <h2>从盘前准备到盘后复盘，一套界面全部打通。</h2>
-          <p>点击左侧模块切换查看真实桌面界面（全部为 2026 年 12 月 v2.0.3 实机截图），点击任意截图可全屏放大细节。</p>
-        </div>
-
-        <div class="workspace-shell">
-          <div class="workspace-nav" role="tablist" aria-label="核心工作区切换">
-            <button type="button" class="ws-tab active" role="tab" aria-selected="true" data-ws-target="ws-stock">
-              <div class="ws-tab-top"><span class="ws-tab-title">个股、港股与 ETF 研究</span><span class="ws-tab-badge">买方估值</span></div>
-              <p class="ws-tab-desc">确定性财务拐点、五类企业估值路由、SOTP 与买方排雷清单</p>
-            </button>
-            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-review">
-              <div class="ws-tab-top"><span class="ws-tab-title">大 V 自动复盘与共识</span><span class="ws-tab-badge">多平台</span></div>
-              <p class="ws-tab-desc">雪球、淘股吧、知识星球、微信、X 自动归档与每日跨作者共识</p>
-            </button>
-            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-portfolio">
-              <div class="ws-tab-top"><span class="ws-tab-title">持仓巡检与调仓对比</span><span class="ws-tab-badge">四维体检</span></div>
-              <p class="ws-tab-desc">A 股 / 港股 / ETF 混合组合打分、相关性排查与同次复评</p>
-            </button>
-            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-market">
-              <div class="ws-tab-top"><span class="ws-tab-title">短线连板与趋势题材</span><span class="ws-tab-badge">市场结构</span></div>
-              <p class="ws-tab-desc">涨停梯队、情绪历史曲线、主线强度排序与题材指数 K 线</p>
-            </button>
-            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-cockpit">
-              <div class="ws-tab-top"><span class="ws-tab-title">AI 总控台与定时巡查</span><span class="ws-tab-badge">盘中监控</span></div>
-              <p class="ws-tab-desc">盘前/盘中/盘后自动巡查、今日态势、资金方向与异常提醒</p>
-            </button>
-            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-chat">
-              <div class="ws-tab-top"><span class="ws-tab-title">本地 AI 对话与心法库</span><span class="ws-tab-badge">双运行时</span></div>
-              <p class="ws-tab-desc">内置 Hermes + Codex 双引擎、可视化估值看板与游资心法原文库</p>
-            </button>
-          </div>
-
-          <div class="workspace-panels">
-            <!-- 1. Stock Research -->
-            <div class="ws-panel" id="ws-stock" role="tabpanel">
-              <div class="ws-panel-head">
-                <div>
-                  <h3>个股、港股与 ETF 买方研究</h3>
-                  <p class="ws-panel-lead">按「观察 / 准备新开仓 / 已有持仓」与「超短 / 波段 / 中期」定制研究目标，提供量化速览（零模型调用）、快速、标准与深度四档模式。</p>
-                </div>
-              </div>
-              <div class="ws-shot-frame">
-                <img src="/images/readme-stock-analysis-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="个股买方研究：核心判断、量化基线、估值方法路由、支持证据与排雷核验清单。" alt="个股买方研究界面">
-              </div>
-              <div class="ws-points">
-                <div class="ws-point"><strong>先算硬财务</strong><span>自动算出近 4 季单季拐点、F10 分部毛利、研发占比、PS-TTM、EV/Sales 与账面净现金。</span></div>
-                <div class="ws-point"><strong>五类估值路由</strong><span>按公司成熟度自动选用 PS/EV-Sales、SOTP 分部估值或 PE/PB 与股息率框架。</span></div>
-                <div class="ws-point"><strong>截止日门控补证</strong><span>深度模式最多 2 次受控联网补证，严控发布日期不晚于截止日，避免未来信息泄露。</span></div>
-              </div>
-            </div>
-
-            <!-- 2. Auto Review -->
-            <div class="ws-panel" id="ws-review" role="tabpanel" hidden>
-              <div class="ws-panel-head">
-                <div>
-                  <h3>大 V 自动复盘与每日观点共识</h3>
-                  <p class="ws-panel-lead">把散落在雪球、淘股吧、知识星球、X 与微信公众号的复盘自动同步清洗到本地，按交易日历定时提炼跨作者共识、分歧与次日剧本。</p>
-                </div>
-                <div class="subview-switch" data-subview-group>
-                  <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="rev-diary">复盘日记</button>
-                  <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="rev-consensus">每日共识</button>
-                </div>
-              </div>
-              <div class="ws-shot-frame">
-                <img src="/images/readme-auto-review-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="rev-diary" data-lightbox data-caption="复盘日记：多平台大 V 文章自动同步、正文清洗归档与单篇 AI 观点提炼。" alt="大 V 自动复盘日记界面">
-                <img src="/images/readme-daily-consensus-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="rev-consensus" data-lightbox data-caption="每日共识：跨作者市场四层框架（周期位置、资金定价、方向竞争、交易方法）与次日验证剧本。" alt="每日大 V 观点共识界面">
-              </div>
-              <div class="ws-points">
-                <div class="ws-point"><strong>多平台无缝归档</strong><span>内置浏览器桥接与官方 <code>zsxq-cli</code>，无需手工复制 Cookie，支持公众号文章链接导入。</span></div>
-                <div class="ws-point"><strong>四层市场框架</strong><span>汇总多位作者共同方向与核心分歧，保留每位作者原始观点卡片供随时回溯。</span></div>
-                <div class="ws-point"><strong>定时推送群聊</strong><span>按深交所交易日历在交易日前一晚自动运行，将完整 Markdown 推送至飞书或钉钉。</span></div>
-              </div>
-            </div>
-
-            <!-- 3. Portfolio -->
-            <div class="ws-panel" id="ws-portfolio" role="tabpanel" hidden>
-              <div class="ws-panel-head">
-                <div>
-                  <h3>持仓四维体检与调仓同次复评</h3>
-                  <p class="ws-panel-lead">支持保存多套 A 股 / 港股 / ETF 混合持仓方案（单方案最多 10 只），自动复用 24 小时内有效个股报告并做整仓相关性与回撤体检。</p>
-                </div>
-                <div class="subview-switch" data-subview-group>
-                  <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="port-inspect">持仓巡检</button>
-                  <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="port-opt">调仓对比</button>
-                </div>
-              </div>
-              <div class="ws-shot-frame">
-                <img src="/images/readme-portfolio-inspection-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="port-inspect" data-lightbox data-caption="持仓 AI 巡检：四维固定权重评分、板块集中度与历史相关性风险提示。" alt="持仓 AI 巡检界面">
-                <img src="/images/readme-portfolio-optimization-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="port-opt" data-lightbox data-caption="AI 持仓调仓对比：同一证据快照下对比原持仓与建议持仓，严格锁定总仓位边界。" alt="持仓优化对比界面">
-              </div>
-              <div class="ws-points">
-                <div class="ws-point"><strong>四维固定权重</strong><span>持仓逻辑 35% / 组合结构 25% / 风险管理 25% / 策略匹配 15%，避免评分飘移。</span></div>
-                <div class="ws-point"><strong>暴露与相关性</strong><span>自动检测同题材过度集中、历史相关性过高与单票 ATR 波动风险。</span></div>
-                <div class="ws-point"><strong>仅作研究参考</strong><span>原组合与建议组合同次复评、严格约束总仓位，绝不接入实盘自动下单。</span></div>
-              </div>
-            </div>
-
-            <!-- 4. Short-term & Theme -->
-            <div class="ws-panel" id="ws-market" role="tabpanel" hidden>
-              <div class="ws-panel-head">
-                <div>
-                  <h3>短线连板情绪与趋势题材雷达</h3>
-                  <p class="ws-panel-lead">先看市场周期与主线强度，再看具体个股定位。把涨停池、晋级率、情绪曲线与题材指数 K 线整合在同一工作台。</p>
-                </div>
-                <div class="subview-switch" data-subview-group>
-                  <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="mkt-ladder">短线连板</button>
-                  <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="mkt-theme">趋势题材</button>
-                </div>
-              </div>
-              <div class="ws-shot-frame">
-                <img src="/images/readme-short-term-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="mkt-ladder" data-lightbox data-caption="短线连板分析：每日情绪时间轴、涨停与连板家数、昨日反馈与封板晋级率。" alt="短线连板分析界面">
-                <img src="/images/readme-theme-radar-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="mkt-theme" data-lightbox data-caption="趋势题材雷达：按当日/5日强度排序、主线个股梯队与日/周/月等权参考指数 K 线。" alt="趋势题材雷达界面">
-              </div>
-              <div class="ws-points">
-                <div class="ws-point"><strong>情绪历史曲线</strong><span>直观定位高潮/主升、启动/修复、强分歧与退潮/冰点周期。</span></div>
-                <div class="ws-point"><strong>题材指数 K 线</strong><span>聚合主线热度、上涨宽度、个股领导力梯度与日/周/月题材 K 线。</span></div>
-                <div class="ws-point"><strong>自选规则预警</strong><span>配合监控中心提供盘中异动雷达与止盈止损规则提醒。</span></div>
-              </div>
-            </div>
-
-            <!-- 5. AI Cockpit -->
-            <div class="ws-panel" id="ws-cockpit" role="tabpanel" hidden>
-              <div class="ws-panel-head">
-                <div>
-                  <h3>AI 总控台与盘前/盘中/盘后自动巡查</h3>
-                  <p class="ws-panel-lead">一打开客户端即可看清全局态势：自动按交易时段执行定时巡查，汇总市场温度变化、主力资金方向、风险提示与待处理持仓事项。</p>
-                </div>
-              </div>
-              <div class="ws-shot-frame">
-                <img src="/images/readme-ai-dashboard-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 总控台：定时自动巡查、已核对数值的 AI 叙事、短线情绪和持仓健康度同屏展示。" alt="AI 总控台界面">
-              </div>
-              <div class="ws-points">
-                <div class="ws-point"><strong>数值已核对叙事</strong><span>所有叙事结论仅基于已加载的客观数据快照生成，并标注依据来源与更新时间。</span></div>
-                <div class="ws-point"><strong>待处理事项提醒</strong><span>持仓高风险、跌停扩散或关键连板断板自动浮出到右侧行动面板。</span></div>
-                <div class="ws-point"><strong>多源降级容错</strong><span>实时显示 6 路数据源健康状态，单一源波动时自动降级兜底。</span></div>
-              </div>
-            </div>
-
-            <!-- 6. Local AI Chat -->
-            <div class="ws-panel" id="ws-chat" role="tabpanel" hidden>
-              <div class="ws-panel-head">
-                <div>
-                  <h3>本地 AI 对话（Hermes + Codex）与游资心法库</h3>
-                  <p class="ws-panel-lead">内置双 Agent 运行时，统一管理模型配置、思考深度、本地 Skills 与 MCP 工具，可直接生成买方估值可视化看板并导出长图。</p>
-                </div>
-              </div>
-              <div class="ws-shot-frame">
-                <img src="/images/readme-ai-chat-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="本地 AI 对话工作区：支持买方估值与盈利拐点可视化画布、Skills 扩展与 MCP 工具。" alt="本地 AI 对话工作区">
-              </div>
-              <div class="ws-points">
-                <div class="ws-point"><strong>双运行时可选</strong><span>内嵌 Hermes 与 Codex 运行时，共享 API 配置、单会话权限模式与本地历史记录。</span></div>
-                <div class="ws-point"><strong>可视化研究看板</strong><span>复杂 SOTP 拆解、营收利润双轴图表与保守/基准/乐观情景卡片直观呈现。</span></div>
-                <div class="ws-point"><strong>游资心法与 Skills</strong><span>内置经典游资交易理念原文库，并支持自由安装自定义研究 Skill。</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture & Ecosystem Bento -->
-    <section id="architecture" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">LOCAL-FIRST &amp; ECOSYSTEM · 架构、隐私与兼容生态</p>
-          <h2>你掌控全部数据、模型与工作流。</h2>
-          <p>无需注册云端账号、不托管你的持仓隐私，也没有平台抽成——所有计算与归档都在你的本机完成。</p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card">
-            <div class="bento-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h3>纯本地架构与数据隔离</h3>
-            <p>Electron 桌面宿主内嵌 Go 后端与 SQLite 数据库，启用单实例锁、本地 API Origin 校验与凭据隔离。研究报告、持仓方案、API Key 与平台登录态均保留在你的本机。</p>
-            <div class="chip-row">
-              <span class="chip">Go + SQLite</span>
-              <span class="chip">Electron + React</span>
-              <span class="chip">零云端账号</span>
-              <span class="chip">数据可随时导出</span>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
-            </div>
-            <h3>自由接入你偏好的大模型（BYOK）</h3>
-            <p>自带自己的 API Key，模型调用费用直接由你的服务商结算，无中间加价。同时，行情总览、题材雷达、短线连板与个股「量化速览」无需配置 API Key 即可直接使用。</p>
-            <div class="chip-row">
-              <span class="chip">DeepSeek</span>
-              <span class="chip">Kimi 月之暗面</span>
-              <span class="chip">通义千问</span>
-              <span class="chip">MiniMax / GLM</span>
-              <span class="chip">OpenAI / Anthropic</span>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            </div>
-            <h3>交易日历调度与群机器人推送</h3>
-            <p>内置深交所交易日历感知，可在交易日前一晚自动执行大 V 复盘汇总、定时持仓体检与盘中监控规则预警，直接将结构化卡片推送到飞书或钉钉群。</p>
-            <div class="chip-row">
-              <span class="chip">飞书群机器人</span>
-              <span class="chip">钉钉群机器人</span>
-              <span class="chip">断点续跑</span>
-              <span class="chip">SHA-256 校验发布</span>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            </div>
-            <h3>多平台信源与 Skills / MCP 扩展</h3>
-            <p>开箱支持雪球、淘股吧、知识星球（内置官方 <code>zsxq-cli</code>）、微信公众号文章与 X；开发者还可编写自定义本地研究 Skill 或接入 MCP 工具扩展投研边界。</p>
-            <div class="chip-row">
-              <span class="chip">雪球 / 淘股吧</span>
-              <span class="chip">知识星球 zsxq-cli</span>
-              <span class="chip">公众号 / X</span>
-              <span class="chip">Skills &amp; MCP</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download Center -->
-    <section id="download" class="section">
-      <div class="container">
-        <div class="section-head center">
-          <p class="eyebrow">DOWNLOAD · 官方桌面安装包</p>
-          <h2>免费下载 easy-stock v2.0.3</h2>
-          <p>开箱即用，已内嵌全部后端与 AI 运行时，无需安装 Go、Node.js 或 Python（安装包约 585–600 MB）。</p>
-        </div>
-
-        <div class="download-grid">
-          <div class="dl-card" data-os="macos-arm64">
-            <span class="dl-rec-badge">推荐您的系统</span>
-            <div>
-              <h3 class="dl-platform">macOS · Apple 芯片</h3>
-              <p class="dl-arch">适用于 M1 / M2 / M3 / M4 系列 Mac</p>
-              <div class="dl-file">easy-stock-v2.0.3-macos-arm64.dmg</div>
-            </div>
-            <a class="btn btn-primary" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-arm64.dmg">下载 macOS ARM64 ↓</a>
-          </div>
-
-          <div class="dl-card" data-os="macos-x64">
-            <span class="dl-rec-badge">推荐您的系统</span>
-            <div>
-              <h3 class="dl-platform">macOS · Intel 芯片</h3>
-              <p class="dl-arch">适用于 Intel 处理器 Mac</p>
-              <div class="dl-file">easy-stock-v2.0.3-macos-x64.dmg</div>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-x64.dmg">下载 macOS Intel ↓</a>
-          </div>
-
-          <div class="dl-card" data-os="windows">
-            <span class="dl-rec-badge">推荐您的系统</span>
-            <div>
-              <h3 class="dl-platform">Windows · 64 位</h3>
-              <p class="dl-arch">适用于 Windows 10 / 11 (x64)，支持应用内自动更新</p>
-              <div class="dl-file">easy-stock-v2.0.3-windows-x64-setup.exe</div>
-            </div>
-            <a class="btn btn-primary" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-windows-x64-setup.exe">下载 Windows 安装包 ↓</a>
-          </div>
-        </div>
-
-        <div class="dl-meta-bar">
-          <div class="dl-links">
-            <a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt 校验文件 ↗</a>
-            <a href="https://github.com/jundizhou/easy-stock/releases/latest" target="_blank" rel="noopener">GitHub 最新稳定版 ↗</a>
-            <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee 国内镜像发行页 ↗</a>
-            <a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 交流群 422158208 ↗</a>
-          </div>
-          <div class="hash-box">
-            <span>shasum -a 256 ./easy-stock-v2.0.3-macos-arm64.dmg</span>
-            <button type="button" class="copy-btn" data-copy-text="shasum -a 256 ./easy-stock-v2.0.3-macos-arm64.dmg" data-copied-label="已复制">复制校验命令</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3-Step Quickstart -->
+    <!-- What it actually solves (Calm editorial 3-column) -->
     <section class="section section-alt">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">QUICK START · 三步开始使用</p>
-          <h2>5 分钟跑起你的第一份买方研究。</h2>
-          <p>无需复杂命令行，打开图形界面按指引填好模型 Key 即可开始。</p>
+        <div class="section-header">
+          <p class="section-kicker">设计思路</p>
+          <h2>为什么做成本地桌面软件，而不是一个网页聊天框？</h2>
+          <p>直接把零散截图或几段财报贴给通用大模型，容易漏掉口径、编造数字，也很难回头核查。我们把最容易出错的环节拆给确定性程序先做。</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-index">1</span>
-            <h3>下载并打开客户端</h3>
-            <p>Windows 运行 EXE 安装；macOS 拖入「应用程序」即可启动。升级前请先退出旧版本，原有本地研究记录会自动保留。</p>
+        <div class="pillars-grid">
+          <article class="pillar">
+            <span class="pillar-num">01</span>
+            <h3>财务指标由本地程序算死</h3>
+            <p>自动抓取多期财报、F10 主营产品与地区毛利率、研发费用与资产负债表科目，确定性算出近 4 季单季拐点、PS-TTM、EV/Sales、账面净现金及同业中位数，不靠模型猜数。</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar-num">02</span>
+            <h3>按企业类型选估值，不拿 PE 一刀切</h3>
+            <p>高研发成长股走 PS / EV-Sales 与分部估值（SOTP），成熟盈利股看 PE / PB 与分红；研究结论里把支持依据、反证、失效条件和存货/现金流排雷分开写清，并附上出处与采集时间。</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar-num">03</span>
+            <h3>文章、持仓和密钥全留在你的电脑</h3>
+            <p>没有云端账号，不上传你的持仓和 API Key。雪球、淘股吧、知识星球、X 与微信公众号导入的原文都清洗后存在本地 SQLite，随时可以点回原帖对照。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspaces (Mobile-first horizontal tab bar) -->
+    <section id="workspaces" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">功能界面</p>
+          <h2>六个常用工作区，点图可放大看细节。</h2>
+          <p>手机端可左右滑动下方标签切换模块，轻点任意截图可全屏查看高清桌面画面。</p>
+        </div>
+
+        <div class="ws-tabs-bar" role="tablist" aria-label="切换产品工作区">
+          <button type="button" class="ws-tab active" role="tab" aria-selected="true" data-ws-target="ws-stock">个股与 ETF 研究</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-review">大 V 自动复盘</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-portfolio">持仓巡检与调仓</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-market">短线连板与题材</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-cockpit">AI 总控台</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-chat">本地 AI 对话</button>
+        </div>
+
+        <!-- 1. Stock Research -->
+        <div class="ws-panel" id="ws-stock" role="tabpanel">
+          <div class="ws-panel-top">
+            <div>
+              <h3>个股、港股与 ETF 买方研究</h3>
+              <p>按「观察 / 新开仓 / 已有持仓」与「超短 / 波段 / 中期」选定目标。提供量化速览（零模型调用）、快速、标准和深度四档。</p>
+            </div>
           </div>
-          <div class="step-card">
-            <span class="step-index">2</span>
-            <h3>在「系统设置」配置模型 API</h3>
-            <p>填入你自己的 DeepSeek、Kimi、通义千问或 OpenAI 等 API Key 并点击「保存并测试连接」。只想看行情、题材和量化速览可跳过此步。</p>
+          <div class="shot-frame">
+            <img src="/images/readme-stock-analysis-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="个股分析界面：单季拐点、PS-TTM / EV-Sales 估值锚、支持证据与存货/现金流排雷。" alt="easy-stock 个股分析界面">
+            <div class="shot-caption">
+              <span>个股分析 · 支持 6 位 A 股、5 位港股及 ETF</span>
+              <span>点击放大</span>
+            </div>
           </div>
-          <div class="step-card">
-            <span class="step-index">3</span>
-            <h3>开启个股研究、体检与自动复盘</h3>
-            <p>搜索 6 位 A 股或 5 位港股/ETF 代码生成研究报告；或在「大 V 复盘自动化」里登录雪球/淘股吧/知识星球，开启每日定时复盘。</p>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>量化速览免 Key</strong>不调用大模型也能秒出财报拐点、毛利率与同业分位。</div>
+            <div class="ws-fact"><strong>排雷与失效条件</strong>明确列出存货、现金流背离、再融资摊薄等核验项。</div>
+            <div class="ws-fact"><strong>截止日门控补证</strong>深度模式最多 2 次受控联网补证，严控发布日期不晚于截止日。</div>
           </div>
         </div>
 
-        <div style="margin-top: 26px;">
-          <a class="btn btn-secondary" href="/guide/">阅读完整中文安装与配置指南 →</a>
+        <!-- 2. Auto Review -->
+        <div class="ws-panel" id="ws-review" role="tabpanel" hidden>
+          <div class="ws-panel-top">
+            <div>
+              <h3>大 V 自动复盘与每日观点共识</h3>
+              <p>自动同步关注的雪球、淘股吧、知识星球与 X 作者主页，也支持直接粘贴微信公众号文章链接导入。</p>
+            </div>
+            <div class="subview-switch" data-subview-group>
+              <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="rev-diary">复盘日记</button>
+              <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="rev-consensus">每日共识</button>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img src="/images/readme-auto-review-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="rev-diary" data-lightbox data-caption="复盘日记：多平台大 V 文章自动同步、正文清洗归档与单篇提炼。" alt="复盘日记界面">
+            <img src="/images/readme-daily-consensus-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="rev-consensus" data-lightbox data-caption="每日共识：跨作者四层市场框架、核心分歧与次日验证剧本。" alt="每日共识界面">
+            <div class="shot-caption">
+              <span>内置雪球/淘股吧/X 浏览器桥接与官方 zsxq-cli</span>
+              <span>点击放大</span>
+            </div>
+          </div>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>不用手抄 Cookie</strong>在应用内置窗口登录一次即可定时增量同步。</div>
+            <div class="ws-fact"><strong>看共识也看分歧</strong>按周期位置、资金定价、方向竞争与交易方法梳理跨作者观点。</div>
+            <div class="ws-fact"><strong>飞书 / 钉钉推送</strong>按深交所交易日历在交易日前一晚定时跑完并推送群聊。</div>
+          </div>
+        </div>
+
+        <!-- 3. Portfolio -->
+        <div class="ws-panel" id="ws-portfolio" role="tabpanel" hidden>
+          <div class="ws-panel-top">
+            <div>
+              <h3>持仓四维巡检与调仓对比</h3>
+              <p>可保存多套 A 股 / 港股 / ETF 混合方案（单方案最多 10 只），自动复用 24 小时内有效个股报告。</p>
+            </div>
+            <div class="subview-switch" data-subview-group>
+              <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="port-inspect">持仓巡检</button>
+              <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="port-opt">调仓对比</button>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img src="/images/readme-portfolio-inspection-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="port-inspect" data-lightbox data-caption="持仓巡检：四维固定权重评分、同板块集中度与历史相关性提醒。" alt="持仓巡检界面">
+            <img src="/images/readme-portfolio-optimization-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="port-opt" data-lightbox data-caption="调仓对比：同一证据快照下对照原持仓与建议持仓，严格锁死总仓位边界。" alt="持仓调仓对比界面">
+            <div class="shot-caption">
+              <span>仅作组合风险排查与研究参考，绝不接入实盘下单</span>
+              <span>点击放大</span>
+            </div>
+          </div>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>固定四维权重</strong>持仓逻辑 35%、组合结构 25%、风险管理 25%、策略匹配 15%。</div>
+            <div class="ws-fact"><strong>排查隐性扎堆</strong>一眼看出几只股票是否其实在赌同一条产业链或高度相关。</div>
+            <div class="ws-fact"><strong>原组合 vs 建议组合</strong>同次复评减仓与替换方案，锁死股票/现金仓位上限。</div>
+          </div>
+        </div>
+
+        <!-- 4. Market -->
+        <div class="ws-panel" id="ws-market" role="tabpanel" hidden>
+          <div class="ws-panel-top">
+            <div>
+              <h3>短线连板情绪与趋势题材雷达</h3>
+              <p>把涨停池、连板晋级率、情绪周期曲线、主线题材强度和等权题材指数 K 线放在一起看。</p>
+            </div>
+            <div class="subview-switch" data-subview-group>
+              <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="mkt-ladder">短线连板</button>
+              <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="mkt-theme">趋势题材</button>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img src="/images/readme-short-term-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="mkt-ladder" data-lightbox data-caption="短线连板：情绪时间轴、涨停与连板梯队、昨日反馈和封板晋级率。" alt="短线连板界面">
+            <img src="/images/readme-theme-radar-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="mkt-theme" data-lightbox data-caption="趋势题材：主线强度排行、上涨宽度、龙头梯队与日/周/月题材指数 K 线。" alt="趋势题材雷达界面">
+            <div class="shot-caption">
+              <span>行情总览、短线连板与趋势题材均无需配置 API Key</span>
+              <span>点击放大</span>
+            </div>
+          </div>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>情绪历史时间轴</strong>连续追踪高潮/主升、启动/修复、强分歧与退潮周期。</div>
+            <div class="ws-fact"><strong>题材指数 K 线</strong>查看板块日/周/月走势及内部个股领导力排序。</div>
+            <div class="ws-fact"><strong>自选规则盯盘</strong>支持异动雷达、价格预警和止盈止损规则提醒。</div>
+          </div>
+        </div>
+
+        <!-- 5. Cockpit -->
+        <div class="ws-panel" id="ws-cockpit" role="tabpanel" hidden>
+          <div class="ws-panel-top">
+            <div>
+              <h3>AI 总控台与盘前/盘中/盘后巡查</h3>
+              <p>打开软件先看一屏摘要：今日态势、定时巡查记录、资金流向变化与待处理的持仓风险。</p>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img src="/images/readme-ai-dashboard-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 总控台：定时自动巡查、已核对数值的盘面摘要与持仓健康度。" alt="AI 总控台界面">
+            <div class="shot-caption">
+              <span>每张卡片均标明数据源与更新时间</span>
+              <span>点击放大</span>
+            </div>
+          </div>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>按时段自动巡查</strong>盘前、盘中与盘后定时留存快照，方便对照盘面变化。</div>
+            <div class="ws-fact"><strong>待处理事项置顶</strong>持仓高风险、跌停扩散或高位断板直接提醒到右侧。</div>
+            <div class="ws-fact"><strong>多源降级状态</strong>实时查看 6 路数据源健康状况，单源抖动自动兜底。</div>
+          </div>
+        </div>
+
+        <!-- 6. AI Chat -->
+        <div class="ws-panel" id="ws-chat" role="tabpanel" hidden>
+          <div class="ws-panel-top">
+            <div>
+              <h3>本地 AI 对话与游资心法库</h3>
+              <p>内置 Hermes 与 Codex 双运行时，共享模型配置、本地 Skills 和 MCP 工具；可以直接把估值拆解画成可导出的买方卡片。</p>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img src="/images/readme-ai-chat-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="本地 AI 对话：SOTP 分部估值、营收与利润拐点图表及情景测算卡片。" alt="本地 AI 对话界面">
+            <div class="shot-caption">
+              <span>所有会话历史、游资心法笔记与自定义 Skill 均保存在本机</span>
+              <span>点击放大</span>
+            </div>
+          </div>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>买方估值看板</strong>复杂分部估值、双轴图表与保守/基准/乐观情景一键导出长图。</div>
+            <div class="ws-fact"><strong>游资心法库</strong>收录常见游资交易理念原文，支持按主题检索与辅助研读。</div>
+            <div class="ws-fact"><strong>支持 Skills / MCP</strong>按自己的研究习惯扩展本机工具与分析模板。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Specs (No icon grid bloat) -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">使用前须知</p>
+          <h2>安装前，先把运行方式和边界讲清楚。</h2>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-row">
+            <h3>技术架构与数据归属</h3>
+            <p>Electron 桌面端内嵌 Go 后端与 SQLite 数据库。持仓、报告、归档文章、模型 Key 与平台会话都存在你自己的硬盘里，没有云端账号。</p>
+          </div>
+          <div class="spec-row">
+            <h3>模型 API 由你自由选择</h3>
+            <p>支持 DeepSeek、Kimi、通义千问、MiniMax、智谱 GLM、OpenAI、Anthropic 及任何 OpenAI 兼容接口。费用直付模型服务商，软件不抽成。</p>
+          </div>
+          <div class="spec-row">
+            <h3>零开发环境要求</h3>
+            <p>安装包已打包 Go 后端、Hermes / Codex 运行时与知识星球官方 <code>zsxq-cli</code>，不需要本机安装 Go、Node.js 或 Python。</p>
+          </div>
+          <div class="spec-row">
+            <h3>许可协议与合规底线</h3>
+            <p>源码公开于 GitHub，采用 PolyForm Noncommercial 1.0.0（个人学习、研究与非商业免费；商业用途需书面授权）。软件绝不自动下单，不构成投资建议。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">下载安装 · v2.0.3</p>
+          <h2>下载桌面客户端</h2>
+          <p>安装包约 585–600 MB，含全部内置运行时。升级前请先退出旧版本，原有本地研究记录会自动保留。</p>
+        </div>
+
+        <div class="download-box">
+          <div class="dl-row" data-os="macos-arm64">
+            <div class="dl-info">
+              <p class="dl-title">macOS · Apple 芯片（M1–M4） <span class="dl-badge">推荐</span></p>
+              <p class="dl-sub">easy-stock-v2.0.3-macos-arm64.dmg</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-arm64.dmg">下载 DMG ↓</a>
+          </div>
+
+          <div class="dl-row" data-os="macos-x64">
+            <div class="dl-info">
+              <p class="dl-title">macOS · Intel 芯片 <span class="dl-badge">推荐</span></p>
+              <p class="dl-sub">easy-stock-v2.0.3-macos-x64.dmg</p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-x64.dmg">下载 DMG ↓</a>
+          </div>
+
+          <div class="dl-row" data-os="windows">
+            <div class="dl-info">
+              <p class="dl-title">Windows · 64 位（支持应用内更新） <span class="dl-badge">推荐</span></p>
+              <p class="dl-sub">easy-stock-v2.0.3-windows-x64-setup.exe</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-windows-x64-setup.exe">下载 EXE ↓</a>
+          </div>
+        </div>
+
+        <div class="dl-extras">
+          <div class="dl-links">
+            <a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a>
+            <a href="https://github.com/jundizhou/easy-stock/releases/latest" target="_blank" rel="noopener">GitHub 最新版 ↗</a>
+            <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee 国内镜像 ↗</a>
+            <a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 群 422158208 ↗</a>
+            <a href="/guide/">安装与配置指南 →</a>
+          </div>
+          <div class="hash-bar">
+            <code>shasum -a 256 ./easy-stock-v2.0.3-macos-arm64.dmg</code>
+            <button type="button" class="copy-btn" data-copy-text="shasum -a 256 ./easy-stock-v2.0.3-macos-arm64.dmg" data-copied-label="已复制">复制</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section">
+    <section id="faq" class="section section-alt">
       <div class="container">
-        <div class="section-head center">
-          <p class="eyebrow">FAQ · 常见问题</p>
-          <h2>下载前你可能想了解的事</h2>
+        <div class="section-header">
+          <p class="section-kicker">常见问题</p>
+          <h2>几个常被问到的细节</h2>
         </div>
 
-        <div class="faq-wrap">
+        <div class="faq-list">
           <details class="faq-item" open>
-            <summary>easy-stock 收费吗？需要准备什么？</summary>
+            <summary>这个软件收费吗？必须要买大模型 API 吗？</summary>
             <div class="faq-body">
-              软件本体遵循 <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>，个人学习、研究与非商业用途免费使用。行情总览、短线连板、趋势题材与个股「量化速览」无需配置大模型即可运行；AI 深度研究、持仓体检与复盘提炼需填入你自己的大模型 API Key（如 DeepSeek、Kimi、通义千问、OpenAI 等），费用直接由你的模型服务商按量计费。
+              个人学习、研究与非商业使用免费（协议见 <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>）。行情总览、趋势题材、短线连板和个股「量化速览」不需要大模型 API Key；只有跑 AI 个股深度研判、持仓巡检和大 V 观点提炼时，才需要在设置里填入你自己的 DeepSeek / Kimi / 通义千问 / OpenAI 等 Key，费用由模型商按量计费。
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>我的 API Key、持仓和文章记录会被上传吗？</summary>
+            <summary>国内从 GitHub 下载安装包慢怎么办？</summary>
             <div class="faq-body">
-              不会。easy-stock 是纯本地桌面应用，你的持仓方案、研究报告、大 V 文章归档、API Key 与雪球/淘股吧/X 登录会话全部保存在你自己的电脑上（知识星球授权由官方 CLI 写入系统钥匙串）。发起 AI 分析时，仅将当前研究任务所需的上下文发送给你自己指定的模型 API 地址。
+              可以先看 <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee 发行版镜像</a> 和 <a href="/guide/#download-guide">下载校验说明</a>，或在 <a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 交流群 422158208</a> 询问群友镜像。无论通过什么方式下载，建议用页面上的 <code>SHA256SUMS.txt</code> 核对一下文件哈希。
             </div>
           </details>
 
           <details class="faq-item">
             <summary>支持自动交易或量化实盘下单吗？</summary>
             <div class="faq-body">
-              不支持，也绝不提供自动下单功能。easy-stock 专注于客观数据整理、估值排雷与投研复盘，所有结论与持仓调仓对比仅作研究参考，不构成任何投资建议或收益承诺。
+              不支持。软件只做客观数据整理、财报核算、复盘归档与持仓风险排查，不对接券商交易接口，也绝不会自动下单。
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>国内从 GitHub 下载安装包比较慢怎么办？</summary>
+            <summary>可以用于公司、团队或商业服务吗？</summary>
             <div class="faq-body">
-              你可以先查看 <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee 镜像发行页</a> 和 <a href="/guide/#download-guide">下载与校验说明</a>，也可以加入 <a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 交流群 422158208</a> 交流获取帮助。下载完成后建议对照官方 <code>SHA256SUMS.txt</code> 校验文件哈希。
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>源码开放协议是什么？可以用于商业用途吗？</summary>
-            <div class="faq-body">
-              项目源码公开于 GitHub，采用 <strong>PolyForm Noncommercial License 1.0.0</strong>（源码可用，非 OSI 商业开源协议）。允许个人学习、研究和非商业用途自由使用与修改；任何直接或间接的商业用途（含企业部署、付费服务、SaaS、二次销售等）须先联系作者取得书面授权。
+              不可以未经授权直接商用。项目采用源码可用的非商业协议（PolyForm Noncommercial 1.0.0），企业部署、付费服务、SaaS 或二次销售请先通过 GitHub 联系作者取得书面授权。
             </div>
           </details>
         </div>
@@ -583,51 +437,24 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="/">
-            <img src="/images/logo.png" width="30" height="30" alt="">
-            <span>easy-stock</span>
-          </a>
-          <p>面向 A 股、港股与 ETF 的本地桌面 AI 投研工作台。先算清客观事实，再让 AI 做可核验的买方研究。</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>产品</h4>
-          <ul>
-            <li><a href="#method">研究闭环</a></li>
-            <li><a href="#workspaces">六大工作区</a></li>
-            <li><a href="#architecture">本地与生态</a></li>
-            <li><a href="#download">下载 v2.0.3</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>文档与帮助</h4>
-          <ul>
-            <li><a href="/guide/">中文安装与配置指南</a></li>
-            <li><a href="/en/guide/">English Quick Start</a></li>
-            <li><a href="https://github.com/jundizhou/easy-stock/blob/main/docs/notifications.md" target="_blank" rel="noopener">飞书 / 钉钉推送配置 ↗</a></li>
-            <li><a href="https://github.com/jundizhou/easy-stock/blob/main/docs/development.md" target="_blank" rel="noopener">开发者文档 ↗</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>社区与源码</h4>
-          <ul>
-            <li><a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub 仓库 ↗</a></li>
-            <li><a href="https://gitee.com/zhoujundi/easy-stock" target="_blank" rel="noopener">Gitee 国内镜像 ↗</a></li>
-            <li><a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 交流群 422158208 ↗</a></li>
-            <li><a href="https://github.com/jundizhou/easy-stock/issues/new/choose" target="_blank" rel="noopener">问题反馈 Issues ↗</a></li>
-            <li><a href="/en/" lang="en">English Website</a></li>
-          </ul>
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/guide/">配置指南</a>
+          <a href="/en/" lang="en">English</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://gitee.com/zhoujundi/easy-stock" target="_blank" rel="noopener">Gitee ↗</a>
+          <a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 群 422158208 ↗</a>
+          <a href="https://github.com/jundizhou/easy-stock/issues/new/choose" target="_blank" rel="noopener">问题反馈 ↗</a>
+          <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">许可协议 ↗</a>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <div>© 2026 easy-stock · 源码协议：<a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener" style="text-decoration:underline">PolyForm Noncommercial License 1.0.0</a></div>
-        <div>免责声明：本项目仅用于学习、研究与信息整理，绝不自动下单，不构成任何投资建议或收益承诺。行情、第三方文章与 AI 分析结果均可能存在延迟、遗漏或偏差，请结合原始公告与财报独立判断并自担风险。</div>
-      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。行情、第三方文章与大模型分析均可能存在延迟、遗漏或偏差，请结合原始公告与财报独立决策并自担风险。
+      </p>
     </div>
   </footer>
 </body>
