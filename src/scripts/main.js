@@ -44,12 +44,57 @@ if (menuBtn && drawer) {
   });
 }
 
-// Homepage product video player + chapter jumps
+// Homepage product video player + chapter jumps + idle prefetch + dual-source fallback
 const introVideo = document.querySelector('[data-intro-video]');
 const playCover = document.querySelector('[data-video-cover]');
 const chapterBtns = Array.from(document.querySelectorAll('[data-chapter-time]'));
 
 if (introVideo) {
+  let fallbackTriggered = false;
+  const fallbackSrc = introVideo.dataset.fallbackSrc || '';
+
+  const switchToFallback = () => {
+    if (fallbackTriggered || !fallbackSrc) return;
+    fallbackTriggered = true;
+    const resumeTime = introVideo.currentTime || 0;
+    const shouldPlay = !introVideo.paused;
+    introVideo.querySelectorAll('source').forEach(s => s.remove());
+    introVideo.src = fallbackSrc;
+    introVideo.preload = 'auto';
+    introVideo.load();
+    if (shouldPlay) {
+      introVideo.addEventListener('loadedmetadata', () => {
+        if (resumeTime > 0) introVideo.currentTime = resumeTime;
+        introVideo.play().catch(() => {});
+      }, { once: true });
+    }
+  };
+
+  introVideo.addEventListener('error', switchToFallback, true);
+  introVideo.querySelectorAll('source').forEach(sourceEl => {
+    sourceEl.addEventListener('error', switchToFallback);
+  });
+
+  // Gently warm up video buffer once the page is idle (skipping metered Save-Data connections)
+  const warmUpVideo = () => {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g') return;
+    if (introVideo.preload !== 'auto') {
+      introVideo.preload = 'auto';
+    }
+  };
+  if (document.readyState === 'complete') {
+    setTimeout(warmUpVideo, 600);
+  } else {
+    window.addEventListener('load', () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(warmUpVideo, { timeout: 1500 });
+      } else {
+        setTimeout(warmUpVideo, 800);
+      }
+    }, { once: true });
+  }
+
   const startPlayback = (seekSec = null) => {
     if (playCover) playCover.classList.add('hidden');
     introVideo.controls = true;
