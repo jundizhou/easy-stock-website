@@ -1,35 +1,44 @@
 WEBVTT
 
-00:00:00.650 --> 00:00:10.850
-Quotes, filings, and market reviews are scattered across tabs. We put them into one local desktop app.
+00:00:00.650 --> 00:00:12.750
+Quotes, filings, alerts, and market reviews are scattered across tabs. We put them into one local desktop app.
 
-00:00:11.250 --> 00:00:18.410
-Start in the AI Cockpit: scheduled patrols with data sources and timestamps on every card.
+00:00:13.050 --> 00:00:23.800
+Start in the AI Cockpit: scheduled patrols, 6-provider data health, sentiment trends, and portfolio risk alerts.
 
-00:00:18.830 --> 00:00:30.740
-Deterministic code computes 4-quarter inflections and net cash first — no guessing — then AI cross-checks red flags.
+00:00:24.140 --> 00:00:37.460
+Deterministic code computes 4-quarter inflections and net cash first, then delivers 3-scenario valuation, resistance anchors, and red flags.
 
-00:00:31.150 --> 00:00:38.340
-Followed Xueqiu, TaoGuba, Knowledge Planet, and WeChat posts sync and clean automatically.
+00:00:37.790 --> 00:00:46.800
+Syncs Xueqiu, TaoGuba, Knowledge Planet, X, and WeChat posts automatically alongside a local Markdown journal.
 
-00:00:38.760 --> 00:00:43.390
-Cross-author daily consensus separates agreement, divergence, and next-session checks.
+00:00:47.150 --> 00:00:57.600
+Extracts cross-author consensus, next-day portfolio expectations, and pushes card digests to Feishu or DingTalk on trading days.
 
-00:00:43.790 --> 00:00:49.620
-Audit your portfolio to spot hidden sector crowding and cross-holding correlation.
+00:00:57.930 --> 00:01:05.630
+Fixed-weight 4D portfolio audit spots hidden sector crowding and cross-holding correlation immediately.
 
-00:00:50.020 --> 00:00:55.880
-Compare proposed rebalancing under locked exposure bounds — research only, never places orders.
+00:01:05.960 --> 00:01:11.750
+Compares original vs. proposed rebalancing under locked exposure bounds — research only, never places orders.
 
-00:00:56.250 --> 00:01:01.060
-Market overview and limit-up sentiment cycles work out of the box with zero API key.
+00:01:12.070 --> 00:01:26.960
+16 Market Overview views: intraday/daily 4D resonance scans, National Team ETFs, Dragon-Tiger list, margin & futures — zero API key.
 
-00:01:01.440 --> 00:01:06.680
-Track mainline theme strength, breadth, and equal-weight sector candlesticks.
+00:01:27.300 --> 00:01:37.970
+Monitoring Center scores holdings and watchlists via Intelligent Radar, tracks exchange abnormal thresholds, and sends live alerts.
 
-00:01:07.090 --> 00:01:14.510
-Bring your own model key to render exportable SOTP valuation canvases locally.
+00:01:38.280 --> 00:01:45.360
+Limit-Up Ladder tracks consecutive boards, mainline breakdown, promotion rates, and sentiment history.
 
-00:01:15.040 --> 00:01:23.410
-Holdings, posts, and keys stay on your disk. Visit easy-stock.org to download for macOS or Windows.
+00:01:45.680 --> 00:01:51.380
+Theme Radar ranks mainline strength, breadth, and equal-weight sector index candlesticks.
+
+00:01:51.710 --> 00:01:59.510
+21 classic A-share trader playbooks with structured study reports synced into your local Agent knowledge base.
+
+00:01:59.820 --> 00:02:12.830
+Bundled Hermes & Codex dual runtimes with Skills, MCP, exportable SOTP valuation cards, and a per-module Token Usage ledger.
+
+00:02:13.370 --> 00:02:22.710
+Holdings, journals, posts, and keys stay on your disk. Visit easy-stock.org to download for macOS or Windows.
 

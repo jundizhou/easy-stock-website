@@ -1163,11 +1163,78 @@ html[lang^="zh"] .hero h1 {
   cursor: pointer;
 }
 
+/* Capability Directory (Calm 2x2 editorial index) */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+}
+
+.cap-group {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 18px;
+}
+
+.cap-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  margin: 0 0 8px;
+  letter-spacing: 0.03em;
+}
+
+.cap-group h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.cap-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.cap-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 1px;
+  background: var(--text-3);
+}
+
+.cap-list strong {
+  color: var(--text);
+  font-weight: 560;
+}
+
+@media (min-width: 901px) {
+  .ws-tabs-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
 /* Mobile-first polish */
 @media (max-width: 900px) {
   .pillars-grid,
   .ws-facts,
-  .specs-grid {
+  .specs-grid,
+  .cap-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }

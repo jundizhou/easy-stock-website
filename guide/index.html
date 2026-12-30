@@ -29,7 +29,8 @@
 
       <nav class="nav-links" aria-label="主导航">
         <a href="/">返回首页</a>
-        <a href="/#workspaces">六大工作区</a>
+        <a href="/#workspaces">功能界面</a>
+        <a href="/#capabilities">完整能力</a>
         <a href="/#download">下载 v2.0.3</a>
         <a class="active" href="/guide/">使用指南</a>
       </nav>
@@ -64,7 +65,7 @@
       </p>
 
       <div class="callout">
-        <strong>免 API Key 也可先体验：</strong>行情总览、短线连板、趋势题材与个股「量化速览」不消耗大模型 Token，安装后即可直接打开体验。
+        <strong>免 API Key 也可先体验：</strong>行情总览（16 项市场与资金视图、国家队 ETF 观察、盘中/日 K 四维共振扫描、龙虎榜、两融与期指多空）、监控中心（异动预警与自选盯盘）、短线连板、趋势题材、21 位游资心法原文与个股「量化速览」均不消耗大模型 Token，安装后即可直接打开使用。
       </div>
 
       <h2 id="download-guide">1. 下载、安装与文件校验</h2>
@@ -134,6 +135,9 @@ Get-FileHash -Algorithm SHA256 .\easy-stock-v2.0.3-windows-x64-setup.exe</code><
 
       <h3>X（Twitter）账号与帖子</h3>
       <p>在「大 V 复盘日记」导入栏粘贴含 <code>/status/</code> 的公开帖子链接即可直接导入；如需批量定时追踪作者，可在「系统设置 → 大 V 复盘自动化 → X」打开登录窗口完成登录后，按 <code>@账号</code> 添加订阅。</p>
+
+      <h3>飞书 / 钉钉群通知与 Token 用量核算</h3>
+      <p>在「系统设置 → 消息通知」填入飞书或钉钉自定义机器人 Webhook（支持安全加签），即可将定时大 V 复盘、持仓 AI 巡检与监控中心预警以卡片式 Markdown 自动推送到群聊。侧边栏底部「Token 统计」可按日/月、按模块与模型透明查看每次研究消耗。</p>
 
       <h2 id="troubleshooting">6. 常见问题排查</h2>
       <ul>
