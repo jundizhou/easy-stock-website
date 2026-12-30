@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 股 AI 个股估值、单季拐点与买方排雷 — easy-stock</title>
+  <meta name="description" content="了解 easy-stock 如何做 A 股 AI 个股买方深度研究：先由本机程序算清近 4 季单季拐点、F10 毛利率与 PS-TTM/EV-Sales，再按 5 类公司原型路由估值，输出三情景区间、技术压力锚点与存货现金流排雷清单。">
+  <meta property="og:title" content="A 股 AI 个股估值、单季拐点与买方排雷 — easy-stock">
+  <meta property="og:description" content="四档研究深度、5 类企业原型估值路由、三情景条件隐含估值区间与截止日门控联网补证。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://easy-stock.org/features/stock-research/">
+  <meta property="og:image" content="https://easy-stock.org/images/readme-stock-analysis-2026-12.webp">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/features/stock-research/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://easy-stock.org/features/stock-research/#article",
+        "headline": "A 股 AI 个股估值、单季拐点与买方排雷",
+        "description": "介绍 easy-stock 如何在本机先算清 A 股财务底座，再按 5 类原型估值路由输出三情景区间、技术压力锚点与财报排雷清单。",
+        "url": "https://easy-stock.org/features/stock-research/",
+        "image": "https://easy-stock.org/images/readme-stock-analysis-2026-12.webp",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-30",
+        "author": { "@id": "https://easy-stock.org/#organization" },
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "AI 个股估值与排雷", "item": "https://easy-stock.org/features/stock-research/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "没有大模型 API Key 可以用 AI 个股分析里的哪些功能？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以使用「量化速览」档位。量化速览完全由本机 Go 程序计算，零大模型调用，秒出近 4 季单季营收/利润/毛利率拐点、PS-TTM、EV/Sales、账面净现金、同业 PE/PB 中位数与技术位置。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "深度模式的联网补证会不会混入未来数据？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。深度模式最多发起 2 次受控联网补证，且所有检索严格遵循 date <= cutoff_at 截止日门控，避免历史复盘或回溯评估时混入截止日之后的信息。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/compare/">对比聊天框</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/guide/">配置指南</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 v2.0.3</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回首页</a>
+        <a href="/compare/">对比通用大模型</a>
+        <a href="/faq/">完整常见问题</a>
+        <a href="/guide/">安装与配置指南</a>
+        <a href="/features/daily-review/">大 V 自动复盘与共识</a>
+        <a href="/features/portfolio-audit/">持仓四维体检与调仓</a>
+        <a href="/features/market-resonance/">资金共振与智能盯盘</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="专题目录">
+      <p class="guide-toc-title">专题导航</p>
+      <a href="#baseline" class="active">1. 确定性财务底座</a>
+      <a href="#depths">2. 四档研究深度与视角</a>
+      <a href="#valuation">3. 5 类原型估值路由</a>
+      <a href="#redflags">4. 买方排雷与反证</a>
+      <a href="#visual-sotp">5. SOTP 估值看板</a>
+      <a href="#related">相关专题</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>功能专题</span>
+        <span aria-hidden="true">/</span>
+        <span>AI 个股估值与排雷</span>
+      </nav>
+
+      <p class="eyebrow">FEATURE · AI 个股深度研究（v2.0.3）</p>
+      <h1>A 股 AI 个股估值、单季拐点与买方排雷</h1>
+      <p class="guide-lead">
+        easy-stock 的个股分析把「算数据」和「写判断」彻底分开：<strong>先由本地 Go 程序对接 6 路数据源算死近 4 季单季拐点、F10 主营与地区毛利率、研发费用、PS-TTM、EV/Sales 和账面净现金，再交给你的大模型做买方估值、反证和排雷。</strong>输入 6 位 A 股代码或简称即可启动，绝不让大模型凭空编数字。
+      </p>
+
+      <div class="shot-frame">
+        <img src="/images/readme-stock-analysis-2026-12.webp" width="2560" height="1600" data-lightbox data-caption="AI 个股分析界面：单季拐点、PS-TTM / EV-Sales 估值锚、三情景条件隐含估值区间、技术压力锚点与存货/现金流排雷。" alt="easy-stock AI 个股买方深度研究实机界面">
+        <div class="shot-caption">
+          <span>A 股买方深度研报实机界面（历史截图演示，点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="baseline">1. 先算清客观财务底座，不让模型做加减法</h2>
+      <p>很多投资者用通用聊天框分析 A 股踩的第一个坑，就是模型把半年报/三季报累计值当成单季值，或者直接编造同业估值分位。easy-stock 在发给大模型之前，先由本机确定性流水线把下面几组数字算清并固化为证据快照：</p>
+      <ul>
+        <li><strong>近 4 季单季拆算与拐点</strong>：自动拆出最近四个单季的营业收入、扣非净利润、毛利率与净利率同环比变化，标记业绩加速或放缓拐点。</li>
+        <li><strong>F10 营收结构与研发投入</strong>：拉取按产品与按地区拆分的收入占比、毛利率以及研发费用率，看清真实增长引擎与出海/区域敞口。</li>
+        <li><strong>多口径估值与现金垫</strong>：同时计算 PE-TTM、PB、PS-TTM、EV/Sales、账面净现金与同业中位数分位，而非单一 PE。</li>
+        <li><strong>6 路多数据源容错</strong>：通达信、东方财富、新浪、腾讯、财联社、开盘啦按健康探测自动降级，避免单源波动导致断档。</li>
+      </ul>
+
+      <h2 id="depths">2. 四档研究深度 × 持仓视角 × 交易周期</h2>
+      <p>研究一只还没买的自选股，和复核一只套了 15% 的持仓股，决策重点完全不同。启动前可自由组合三个维度：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>深度档位</th><th>大模型调用</th><th>适用场景与输出重点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>量化速览</strong></td><td>零调用（免 API Key）</td><td>秒级查看近 4 季单季拐点、估值锚、净现金、同业分位与当前技术位置，适合快速初筛。</td></tr>
+            <tr><td><strong>快速</strong></td><td>轻度调用</td><td>在确定性财务底座上快速输出核心逻辑、主要风险与观察要点，适合盘中或大批量扫标。</td></tr>
+            <tr><td><strong>标准</strong></td><td>完整买方框架</td><td>输出 5 类原型估值路由、三情景条件隐含估值区间、技术压力锚点、支持/反证及排雷清单。</td></tr>
+            <tr><td><strong>深度</strong></td><td>标准 + 最多 2 次截止日补证</td><td>在标准框架上自动补充最多 2 次联网核验，严格受 <code>date &lt;= cutoff_at</code> 截止日门控，防止未来信息污染。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>同时可选择 <strong>观察 / 准备新开仓 / 已有持仓（支持填入持仓成本）</strong> 以及 <strong>超短 / 波段 / 中期</strong> 周期，报告会按所选视角分别写出对应的确认条件与失效离场线。</p>
+
+      <h2 id="valuation">3. 5 类公司原型估值路由 + 三情景隐含区间</h2>
+      <p>A 股里把高研发投入、尚处放量初期的科技制造公司，和成熟高分红红利股放在同一把静态 PE 尺子上量，必然得出荒谬结论。easy-stock 会先识别公司所属原型，再路由到对应买方框架：</p>
+      <ul>
+        <li><strong>高研发成长 / 尚未充分释放利润</strong>：切换至 PS-TTM、EV/Sales 及 SOTP 分部估值，重点跟踪研发转化、单季毛利率拐点与现金消耗周期。</li>
+        <li><strong>成熟稳健盈利 / 现金奶牛</strong>：聚焦 PE-TTM、PB-ROE 匹配度、自由现金流与股息率安全边际。</li>
+        <li><strong>强周期与反转类</strong>：强调 PB 历史分位、存货与在建工程周期、产能利用率及单季毛利率修复。</li>
+        <li><strong>三情景条件隐含估值区间</strong>：不拍脑袋给“目标价”，而是给出保守、基准、乐观三种经营假设各自对应的条件隐含估值区间，并与周期对齐的技术压力锚点交叉对照。</li>
+      </ul>
+
+      <h2 id="redflags">4. 买方排雷清单与强制反证机制</h2>
+      <p>每份标准/深度报告都强制把「支持依据」与「反证及失效条件」分栏写明，并逐项排查 A 股常见财报雷区：</p>
+      <ul>
+        <li>存货异常攀升或应收账款增速显著高于营收增速；</li>
+        <li>经营性现金流净额与归母净利润持续背离；</li>
+        <li>大额商誉、高比例质押或再融资/可转债潜在股本摊薄；</li>
+        <li>单季毛利率或核心产品占比下滑但市场仍按旧叙事线性外推。</li>
+      </ul>
+
+      <h2 id="visual-sotp">5. 联动 AI 对话输出 SOTP 买方可视化看板</h2>
+      <p>如果对报告里的某条假设想继续追问，可以在「AI 对话」工作区用内置的 Hermes 或 Codex 双运行时调用本机财报工具做多轮推演，并将复杂的 SOTP 分部估值、营收与利润拐点双轴图及三情景测算卡片一键导出为高清长图留档。</p>
+
+      <div class="shot-frame">
+        <img src="/images/readme-ai-chat-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 对话工作区：SOTP 分部估值、营收与利润拐点图表与三情景测算卡片，支持一键导出高清长图。" alt="easy-stock AI 对话与 SOTP 估值看板界面">
+        <div class="shot-caption">
+          <span>AI 对话与买方 SOTP 估值看板（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="related">继续阅读其他核心专题</h2>
+      <div class="topic-cards">
+        <a class="topic-card" href="/features/daily-review/">
+          <span class="topic-kicker">复盘共识</span>
+          <strong>5 平台大 V 自动复盘与每日共识 →</strong>
+          <span>自动同步雪球/淘股吧/知识星球/X 与公众号，推演持仓明日预期。</span>
+        </a>
+        <a class="topic-card" href="/features/portfolio-audit/">
+          <span class="topic-kicker">持仓风控</span>
+          <strong>AI 持仓四维体检与调仓对比 →</strong>
+          <span>复用 24h 个股报告，排查多只持仓的隐性同板块扎堆。</span>
+        </a>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <strong>零 API Key 先试「量化速览」</strong>
+          <p>下载 v2.0.3 桌面端后，输入任意 6 位 A 股代码即可免费生成客观财务与拐点底座。</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/#download">下载 v2.0.3</a>
+          <a class="btn btn-secondary btn-sm" href="/guide/">配置大模型指南</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/compare/">对比聊天框</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/guide/">配置指南</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。请结合原始公告与财报独立决策并自担风险。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

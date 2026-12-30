@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雪球 / 淘股吧 / 知识星球 / X 大 V 自动复盘与共识提炼 — easy-stock</title>
+  <meta name="description" content="easy-stock 大 V 复盘日记工作区：内置浏览器桥接免手抄 Cookie 同步雪球、淘股吧与 X，内嵌官方 zsxq-cli 接入知识星球，清洗公众号正文入库，由 AI 提炼四层每日共识与分歧、推演持仓明日预期，并按深交所日历推送飞书/钉钉群。">
+  <meta property="og:title" content="5 平台大 V 自动复盘与每日观点共识 — easy-stock">
+  <meta property="og:description" content="免手抄 Cookie 本地同步雪球/淘股吧/知识星球/X/公众号，提炼四层共识、个人 Markdown 日记与次日验证剧本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://easy-stock.org/features/daily-review/">
+  <meta property="og:image" content="https://easy-stock.org/images/readme-daily-consensus-2026-12.webp">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/features/daily-review/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://easy-stock.org/features/daily-review/#article",
+        "headline": "雪球 / 淘股吧 / 知识星球 / X 大 V 自动复盘与每日共识提炼",
+        "description": "详解 easy-stock 多平台 A 股复盘文章清洗归档、四层共识与分歧提炼、持仓明日预期、个人 Markdown 日记和飞书/钉钉卡片推送机制。",
+        "url": "https://easy-stock.org/features/daily-review/",
+        "image": "https://easy-stock.org/images/readme-daily-consensus-2026-12.webp",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-30",
+        "author": { "@id": "https://easy-stock.org/#organization" },
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "大 V 自动复盘与共识", "item": "https://easy-stock.org/features/daily-review/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "同步雪球、淘股吧和 X 需要自己打开开发者工具复制 Cookie 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。easy-stock 内置了浏览器登录桥接窗口，在对应官方登录页完成登录和验证码后点击右下角「我已完成登录」即可，后续按计划自动增量同步。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "知识星球的登录凭据安全吗？为什么部分星球不能同步？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "安装包内嵌知识星球官方 zsxq-cli，扫码授权后凭据由官方 CLI 存入系统钥匙串，easy-stock 不保存明文 Token。读取权限由星主按星球开通，只有星主开放接口并被检测为「可同步」的星球才会拉取。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/compare/">对比聊天框</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/guide/">配置指南</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 v2.0.3</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回首页</a>
+        <a href="/compare/">对比通用大模型</a>
+        <a href="/faq/">完整常见问题</a>
+        <a href="/guide/">安装与配置指南</a>
+        <a href="/features/stock-research/">AI 个股估值与排雷</a>
+        <a href="/features/portfolio-audit/">持仓四维体检与调仓</a>
+        <a href="/features/market-resonance/">资金共振与智能盯盘</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="专题目录">
+      <p class="guide-toc-title">专题导航</p>
+      <a href="#sources" class="active">1. 5 大平台本地接入</a>
+      <a href="#consensus">2. 四层共识与分歧提炼</a>
+      <a href="#next-day">3. 持仓明日预期与个人日记</a>
+      <a href="#push">4. 深交所日历卡片推送</a>
+      <a href="#related">相关专题</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>功能专题</span>
+        <span aria-hidden="true">/</span>
+        <span>大 V 自动复盘与共识</span>
+      </nav>
+
+      <p class="eyebrow">FEATURE · 大 V 复盘与每日共识（v2.0.3）</p>
+      <h1>雪球 / 淘股吧 / 知识星球 / X / 公众号大 V 自动复盘与共识提炼</h1>
+      <p class="guide-lead">
+        每天盘后在五六个 App 之间翻十几个作者的复盘长帖，既费时间又容易只记住最后看过的一家之言。<strong>easy-stock 在你本机自动同步并清洗 5 大平台的关注作者文章，按四层框架汇总跨作者共识与分歧，衔接「持仓明日预期」与个人 Markdown 复盘日记，每条结论都能点回原帖逐句对照。</strong>
+      </p>
+
+      <div class="shot-frame">
+        <img src="/images/readme-auto-review-2026-12.webp" width="2560" height="1600" data-lightbox data-caption="AI 复盘日记：多平台大 V 文章自动同步、正文清洗归档、个人 Markdown 日记与单篇 AI 提炼。" alt="easy-stock 大 V 复盘日记与个人 Markdown 日记界面">
+        <div class="shot-caption">
+          <span>大 V 复盘日记：左侧归档多平台清洗后的原帖与个人复盘日记（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="sources">1. 5 大内容源的本地清洗与归档方式</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>平台</th><th>接入方式</th><th>隐私与安全边界</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>雪球</strong></td><td>内置浏览器桥接登录一次，粘贴作者主页链接定时增量同步。</td><td>免手抄 Cookie，文章清洗后仅存入本机 SQLite。</td></tr>
+            <tr><td><strong>淘股吧</strong></td><td>内置浏览器桥接完成官方验证后定时拉取作者最新复盘帖。</td><td>不经任何中转服务器，支持一键跳回原帖核对。</td></tr>
+            <tr><td><strong>知识星球</strong></td><td>内嵌官方 <code>zsxq-cli</code> 扫码授权，自动检测「可同步」星球。</td><td>凭据由官方 CLI 存入系统钥匙串，仅读取星主开放权限的星球。</td></tr>
+            <tr><td><strong>X（Twitter）</strong></td><td>粘贴单条含 <code>/status/</code> 帖子直导，或内置登录后按 <code>@账号</code> 批量订阅。</td><td>同步后的图文要点集中归档在本地。</td></tr>
+            <tr><td><strong>微信公众号</strong></td><td>在导入栏粘贴公开文章链接，自动剥离杂乱排版清洗入库。</td><td>保留原始链接与发布日期，便于长期全文检索。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="consensus">2. 四层跨作者「每日共识」：先看共同判断，再看核心分歧</h2>
+      <p>把多位风格不同的作者喂给 AI 时，最怕变成流水账摘要。easy-stock 强制按买方复盘的四个层次汇总当日多位大 V 观点，并把<strong>共识</strong>和<strong>分歧</strong>分开呈现：</p>
+      <ul>
+        <li><strong>周期位置</strong>：各位作者对当前处于情绪启动、主升、高潮、强分歧还是退潮阶段的共同判断与分歧点。</li>
+        <li><strong>资金定价</strong>：今日增量资金和核心承接集中在哪些容量方向、高标抱团或权重护盘上。</li>
+        <li><strong>方向竞争</strong>：哪条主线在加强、哪条支线在兑现、板块间是否存在跷跷板切换。</li>
+        <li><strong>次日验证剧本</strong>：明天开盘竞价与前 30 分钟具体盯什么锚点来证伪或确认今晚的推演。</li>
+      </ul>
+
+      <div class="shot-frame">
+        <img src="/images/readme-daily-consensus-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="每日共识：AI 跨作者四层市场框架、核心分歧、次日验证剧本与持仓明日预期推演。" alt="easy-stock 每日共识与次日验证剧本界面">
+        <div class="shot-caption">
+          <span>每日共识视图：跨作者四层框架、分歧对照与次日盘面验证剧本（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="next-day">3. 持仓明日预期推演 + 离线防丢个人 Markdown 日记</h2>
+      <ul>
+        <li><strong>一键衔接持仓明日预期</strong>：生成当日共识后，直接结合你保存的 A 股持仓组合与当日盘面事实，推演每只持仓明天的预期承接、风险点与观察条件。</li>
+        <li><strong>个人 Markdown 复盘日记</strong>：内置实时预览与自动防丢草稿保护，自己每天写的盘后复盘和从大 V 处提炼的结论留在同一本地库里，随时按日期或关键词检索回顾。</li>
+      </ul>
+
+      <h2 id="push">4. 深交所交易日历调度与飞书 / 钉钉卡片推送</h2>
+      <p>在「系统设置 → 消息通知」中填入飞书或钉钉自定义机器人 Webhook（支持安全加签），并设定每晚同步时间。系统会自动按<strong>深交所官方交易日历</strong>跳过周末与法定休市日，在每个交易日前一晚完成同步、共识提炼，并以卡片式 Markdown 自动推送到你的个人群。</p>
+
+      <h2 id="related">继续阅读其他核心专题</h2>
+      <div class="topic-cards">
+        <a class="topic-card" href="/features/portfolio-audit/">
+          <span class="topic-kicker">持仓风控</span>
+          <strong>AI 持仓四维体检与调仓对比 →</strong>
+          <span>将每日复盘与多只持仓的集中度、相关性体检联动起来。</span>
+        </a>
+        <a class="topic-card" href="/features/market-resonance/">
+          <span class="topic-kicker">行情与心法</span>
+          <strong>16 项资金共振视图与 21 位游资心法 →</strong>
+          <span>对照次日盘中四维共振与连板情绪验证昨晚的复盘剧本。</span>
+        </a>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <strong>3 分钟搭好你的本机自动复盘流水线</strong>
+          <p>按配置指南打开内置登录窗口，无需手抄 Cookie 即可定时归档雪球、淘股吧、知识星球与 X。</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/guide/#review-platforms">查看接入步骤</a>
+          <a class="btn btn-secondary btn-sm" href="/#download">下载 v2.0.3</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/compare/">对比聊天框</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/guide/">配置指南</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。第三方作者观点可能存在滞后或偏差，请独立判断并自担风险。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

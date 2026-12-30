@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 股 16 项资金共振视图、国家队资金流、智能盯盘与 21 位游资心法 — easy-stock</title>
+  <meta name="description" content="了解 easy-stock 免 API Key 即可直接使用的 A 股行情与监控底座：16 项行情资金视图、盘中与多周期日 K 四维共振扫描、国家队宽基资金流、龙虎榜、两融与期指多空、监控中心智能雷达、连板情绪周期、等权题材 K 线与 21 位游资心法库。">
+  <meta property="og:title" content="A 股资金共振、国家队资金与智能盯盘 — easy-stock">
+  <meta property="og:description" content="免 API Key 直接使用的 16 项 A 股市场结构视图、四维共振扫描、监控雷达与 21 位游资心法库，并支持一键交给 AI 解读。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://easy-stock.org/features/market-resonance/">
+  <meta property="og:image" content="https://easy-stock.org/images/readme-market-overview-2026-12.webp">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/features/market-resonance/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://easy-stock.org/features/market-resonance/#article",
+        "headline": "A 股 16 项资金共振视图、国家队资金流、智能盯盘与 21 位游资心法",
+        "description": "全面介绍 easy-stock 免 API Key 可直接使用的 A 股市场微观结构视图、四维共振扫描、监控中心智能雷达、短线连板情绪与游资心法知识库。",
+        "url": "https://easy-stock.org/features/market-resonance/",
+        "image": "https://easy-stock.org/images/readme-market-overview-2026-12.webp",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-30",
+        "author": { "@id": "https://easy-stock.org/#organization" },
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "资金共振与智能盯盘", "item": "https://easy-stock.org/features/market-resonance/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "这 16 项行情视图、监控中心和连板题材需要大模型 API Key 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "全部不需要。行情总览 16 项视图、监控中心智能雷达、短线连板、趋势题材和 21 位游资心法原文均不消耗大模型 Token，安装后即可直接看盘；当你点击任意页面右上角「交给 AI 解读」或使用 Agent 研读时，才会调用你配置的大模型。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "四维共振扫描是用来干什么的？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "四维共振支持盘中分时与多周期日 K 两种口径，用于对比任意两只 A 股或指数之间的领涨、同频、跟涨与跷跷板关系，并可一键在全市场自动扫描与目标标的同频共振的关联个股。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/compare/">对比聊天框</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/guide/">配置指南</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 v2.0.3</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回首页</a>
+        <a href="/compare/">对比通用大模型</a>
+        <a href="/faq/">完整常见问题</a>
+        <a href="/guide/">安装与配置指南</a>
+        <a href="/features/stock-research/">AI 个股估值与排雷</a>
+        <a href="/features/daily-review/">大 V 自动复盘与共识</a>
+        <a href="/features/portfolio-audit/">持仓四维体检与调仓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="专题目录">
+      <p class="guide-toc-title">专题导航</p>
+      <a href="#views-16" class="active">1. 16 项行情与资金视图</a>
+      <a href="#monitor">2. 监控中心与智能雷达</a>
+      <a href="#ladder-theme">3. 短线连板与等权题材</a>
+      <a href="#mastery">4. 21 位游资心法库</a>
+      <a href="#related">相关专题</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>功能专题</span>
+        <span aria-hidden="true">/</span>
+        <span>资金共振与智能盯盘</span>
+      </nav>
+
+      <p class="eyebrow">FEATURE · A 股看盘底座 + 一键 AI 解读（v2.0.3）</p>
+      <h1>A 股 16 项资金共振视图、国家队资金流、智能盯盘与 21 位游资心法</h1>
+      <p class="guide-lead">
+        好的 AI 投研不能脱离盘面微观结构空谈基本面。<strong>easy-stock 内置 16 项 A 股行情与资金结构视图、盘中/日 K 四维共振扫描、监控中心智能雷达、连板情绪周期、等权题材 K 线与 21 位游资心法库——全部免 API Key 直接打开即用，且任意数据视图右上角支持一键「交给 AI 解读」。</strong>
+      </p>
+
+      <div class="shot-frame">
+        <img src="/images/readme-market-overview-2026-12.webp" width="2560" height="1600" data-lightbox data-caption="行情总览：16 项 A 股市场与资金结构视图（含四维共振对比、国家队宽基资金观察、融资融券、期指机构多空单与龙虎榜），右上角支持一键交给 AI 解读。" alt="easy-stock 行情总览 16 项 A 股资金视图界面">
+        <div class="shot-caption">
+          <span>行情总览：16 项 A 股资金与市场结构视图（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="views-16">1. 行情总览 16 项 A 股数据视图清单</h2>
+      <p>左侧导航将 A 股盘前、盘中与盘后最常交叉核对的数据收拢为三大类 16 项视图，全部由 6 路多源降级通道供数：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>分类</th><th>包含视图</th><th>核心用途</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>市场总览</strong></td>
+              <td>财联社快讯、市场核心指数、<strong>盘中分时 &amp; 多周期日 K 四维共振</strong></td>
+              <td>快速把握消息面与核心指数状态；对比任意个股或指数的领涨、同频、跟涨与跷跷板关系，并全市场自动扫描共振标的。</td>
+            </tr>
+            <tr>
+              <td><strong>资金结构</strong></td>
+              <td>资金流向、<strong>国家队宽基资金观察</strong>（支持 CSV 导出）、行业趋势强度、行业资金、题材概念、个股资金、<strong>融资融券余额</strong>、<strong>股指期货机构多空单</strong>、<strong>龙虎榜</strong></td>
+              <td>拆解宽基护盘申赎资金、两融杠杆节奏、期指机构净持仓以及龙虎榜游资与机构席位动向。</td>
+            </tr>
+            <tr>
+              <td><strong>研究信号</strong></td>
+              <td>公告雷达、机构观点与研报、产业透视、题材库</td>
+              <td>直查最新公司公告、机构研报与产业链映射关系，一键把当前数据视图带入 AI 对话继续追问。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="monitor">2. 监控中心：异动预警、智能雷达、规则触发与关注仓</h2>
+      <p>监控中心将日常盯盘拆成四块独立面板，避免错过关键节点：</p>
+      <ul>
+        <li><strong>智能雷达</strong>：自动合并持仓、关注仓与规则标的去重扫描，逐只给出机会 / 风险 / 观察净分与迷你分时走势。</li>
+        <li><strong>异动预警</strong>：按交易所异常波动口径追踪临近与触发异动监管线的个股，减少被动踩坑。</li>
+        <li><strong>触发与规则 / 关注仓</strong>：追踪自选池主力资金流，自定义价格、涨跌幅与止盈止损规则，触发即弹出本机桌面提醒并可同步推送飞书/钉钉群。</li>
+      </ul>
+
+      <div class="shot-frame">
+        <img src="/images/readme-monitor-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="监控中心：智能雷达净分扫描、迷你分时走势、交易所异动预警与规则触发。" alt="easy-stock 监控中心智能雷达界面">
+        <div class="shot-caption">
+          <span>监控中心：智能雷达自动评估持仓与关注仓净分（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="ladder-theme">3. 短线连板情绪周期 &amp; 等权题材指数 K 线</h2>
+      <p>针对 A 股短线与趋势主线轮动特征，软件单独提供两套高频工作区：</p>
+      <ul>
+        <li><strong>短线连板</strong>：同屏查看涨停池、连板梯队、连板主线拆解、昨日涨停溢价反馈、封板晋级率，以及连续情绪周期时间轴（高潮/主升、启动/修复、强分歧与退潮）。</li>
+        <li><strong>趋势题材雷达</strong>：按主线强度与上涨宽度排序板块，绘制日/周/月<strong>等权题材指数 K 线</strong>（避免单只大权重股失真），并列出板块内部个股领导力梯队。</li>
+      </ul>
+
+      <div class="shot-frame">
+        <img src="/images/readme-short-term-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="短线连板：情绪历史时间轴、连板梯队、连板主线拆解、昨日反馈与封板晋级率。" alt="easy-stock 短线连板情绪周期界面">
+        <div class="shot-caption">
+          <span>短线连板工作区：情绪周期曲线与封板晋级率（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="mastery">4. 游资心法库：21 位 A 股游资原始体系同步至 AI Agent</h2>
+      <p>收录炒股养家、ASKING、职业炒手、赵老哥、退学炒股、92 科比、著名刺客、徐翔、瑞鹤仙、龙飞虎、丁一熊等 21 位知名 A 股游资人物的交易理念原文、主题标签（情绪周期、龙头战法、打板、仓位管理、弱市风控）与深度研读报告。你可以沉淀本地个人学习笔记，也可一键同步给本地 AI Agent 知识库，让 AI 在复盘与对话中结合经典心法辅助对照当日盘面。</p>
+
+      <div class="shot-frame">
+        <img src="/images/readme-trading-mastery-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="游资心法库：21 位游资人物原文资料、主题标签、深度研读报告与一键同步 Agent 知识库。" alt="easy-stock 21 位游资心法库界面">
+        <div class="shot-caption">
+          <span>游资心法库：21 位游资体系原文与 AI Agent 知识库同步（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="related">继续阅读其他核心专题</h2>
+      <div class="topic-cards">
+        <a class="topic-card" href="/features/stock-research/">
+          <span class="topic-kicker">个股深度研究</span>
+          <strong>AI 个股估值、单季拐点与买方排雷 →</strong>
+          <span>把共振与资金异动筛出的标的，直接送入买方基本面估值与排雷流程。</span>
+        </a>
+        <a class="topic-card" href="/features/daily-review/">
+          <span class="topic-kicker">盘后复盘</span>
+          <strong>5 平台大 V 自动复盘与每日共识 →</strong>
+          <span>把盘中市场结构与晚间大 V 复盘共识放进同一套本机研究闭环。</span>
+        </a>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <strong>下载即可免 API Key 体验全部 16 项行情视图</strong>
+          <p>支持 macOS 与 Windows，零开发环境依赖，随时按需接入自己的大模型 API 开启 AI 解读。</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/#download">下载 v2.0.3</a>
+          <a class="btn btn-secondary btn-sm" href="/faq/">查看完整 FAQ</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/compare/">对比聊天框</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/guide/">配置指南</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。行情与资金数据可能存在延迟或偏差，请独立决策并自担风险。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

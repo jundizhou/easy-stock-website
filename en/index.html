@@ -21,6 +21,101 @@
   </script>
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://easy-stock.org/#organization",
+        "name": "easy-stock",
+        "url": "https://easy-stock.org/",
+        "logo": "https://easy-stock.org/images/logo.png",
+        "sameAs": [
+          "https://github.com/jundizhou/easy-stock",
+          "https://gitee.com/zhoujundi/easy-stock"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://easy-stock.org/en/#website",
+        "url": "https://easy-stock.org/en/",
+        "name": "easy-stock — AI Equity Research Workbench for China A-Shares",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://easy-stock.org/en/#software",
+        "name": "easy-stock",
+        "description": "Local AI equity research workbench built for China A-shares on macOS and Windows. Deterministic Go pipelines compute filings, F10 margins, and 16 market-flow views first; your own LLM API runs buy-side valuation, red-flag checks, cross-author review consensus, and 4D portfolio audits.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "macOS (Apple Silicon, Intel), Windows 64-bit",
+        "softwareVersion": "2.0.3",
+        "url": "https://easy-stock.org/en/",
+        "downloadUrl": "https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3",
+        "codeRepository": "https://github.com/jundizhou/easy-stock",
+        "license": "https://github.com/jundizhou/easy-stock/blob/main/LICENSE",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free for personal learning, research, and non-commercial use under PolyForm Noncommercial License 1.0.0; Bring-Your-Own-Key LLM APIs with zero markup."
+        },
+        "screenshot": [
+          "https://easy-stock.org/images/readme-stock-analysis-2026-12.webp",
+          "https://easy-stock.org/images/readme-ai-dashboard-2026-12.webp",
+          "https://easy-stock.org/images/readme-daily-consensus-2026-12.webp",
+          "https://easy-stock.org/images/readme-portfolio-inspection-2026-12.webp",
+          "https://easy-stock.org/images/readme-market-overview-2026-12.webp"
+        ],
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://easy-stock.org/en/#intro-video",
+        "name": "easy-stock China A-Share AI Equity Research Walkthrough",
+        "description": "2m 30s product walkthrough with Mandarin voiceover, synced Chinese subtitles, and English captions covering all 12 real v2.0.3 desktop screens.",
+        "thumbnailUrl": "https://easy-stock.org/video/intro-poster.webp?v=ashareai20261230",
+        "contentUrl": "https://easy-stock.org/video/easy-stock-intro.mp4?v=ashareai20261230",
+        "uploadDate": "2026-12-30T00:00:00+08:00",
+        "duration": "PT2M30S",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the desktop interface in English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The desktop app interface is primarily Chinese because it targets mainland China A-shares and localized Chinese financial sources. The English Quick Start includes a complete UI glossary for all workspaces."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What license does it use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Source-available under PolyForm Noncommercial License 1.0.0 (not OSI open source). Free for personal learning, research, and non-commercial use; commercial use requires separate written permission."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it place trades or cover US stocks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It focuses on mainland China A-shares and is strictly an AI research, monitoring, and information-organization workbench — never automated trading."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,9 +130,9 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#intro-video">Walkthrough</a>
-        <a href="#workspaces">AI Workspaces</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#download">Download</a>
+        <a href="#workspaces">Workspaces</a>
+        <a href="/en/compare/">Compare</a>
+        <a href="/en/faq/">FAQ</a>
         <a href="/en/guide/">Quick Start</a>
         <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
@@ -60,8 +155,10 @@
         <a href="#intro-video">A-Share AI Research Film</a>
         <a href="#workspaces">All 9 Workspaces (12 Screens)</a>
         <a href="#capabilities">Full Capability Map</a>
-        <a href="#download">Download v2.0.3</a>
+        <a href="/en/compare/">Compare vs. Chatbots</a>
+        <a href="/en/faq/">FAQ</a>
         <a href="/en/guide/">English Quick Start</a>
+        <a href="#download">Download v2.0.3</a>
         <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="/" lang="zh-CN">简体中文版</a>
       </nav>
@@ -438,6 +535,8 @@
             </div>
           </details>
         </div>
+
+        <p class="faq-more"><a href="/en/faq/">Read the full FAQ</a> · <a href="/en/compare/">Compare vs. generic AI chatbots →</a></p>
       </div>
     </section>
   </main>
@@ -450,7 +549,10 @@
           <span>easy-stock</span>
         </a>
         <div class="footer-links">
+          <a href="/en/compare/">Compare</a>
+          <a href="/en/faq/">FAQ</a>
           <a href="/en/guide/">Quick Start</a>
+          <a href="/llms.txt">llms.txt</a>
           <a href="/" lang="zh-CN">简体中文</a>
           <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://gitee.com/zhoujundi/easy-stock" target="_blank" rel="noopener">Gitee ↗</a>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 股 AI 投研常见问题百科（FAQ） — easy-stock</title>
+  <meta name="description" content="关于 easy-stock A 股 AI 投研工作台的 16 个高频问题解答：费用与开源许可、免 API Key 功能、支持的大模型、Token 成本、财报数据来源、雪球/知识星球复盘、持仓隐私安全与合规边界。">
+  <meta property="og:title" content="easy-stock 常见问题百科（FAQ）">
+  <meta property="og:description" content="16 个核心问题直答：费用与非商业协议、DeepSeek/Kimi 接入、免 Key 模块、隐私归属与绝不自动下单底线。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://easy-stock.org/faq/">
+  <meta property="og:image" content="https://easy-stock.org/video/intro-poster.webp?v=ashareai20261230">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/faq/">
+  <link rel="alternate" hreflang="zh-CN" href="https://easy-stock.org/faq/">
+  <link rel="alternate" hreflang="en" href="https://easy-stock.org/en/faq/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://easy-stock.org/faq/#webpage",
+        "url": "https://easy-stock.org/faq/",
+        "name": "easy-stock A 股 AI 投研常见问题百科",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-30",
+        "isPartOf": { "@id": "https://easy-stock.org/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "常见问题", "item": "https://easy-stock.org/faq/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "easy-stock 是什么软件？核心解决什么问题？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "easy-stock 是一款面向中国大陆 A 股的本地 AI 投研工作台（支持 macOS 与 Windows）。它通过“先由程序算清财报、F10 与盘面资金事实，再由自选大模型做买方估值、反证与排雷”的架构，解决通用大模型聊股票时口径缺失、算错数字和结论无法溯源的问题。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "easy-stock 收费吗？采用什么开源/许可协议？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "个人学习、研究与非商业使用免费。项目源码公开在 GitHub（jundizhou/easy-stock），采用 PolyForm Noncommercial License 1.0.0 源码可用非商业协议（非 OSI 商业开源协议）；企业部署、付费服务、SaaS 或二次销售等商业用途须先获得作者书面授权。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "不填大模型 API Key 能使用哪些功能？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "行情总览全部 16 项 A 股市场与资金视图（含盘中与日 K 四维共振扫描、国家队宽基资金流、龙虎榜、两融余额、期指机构多空单、公告雷达与题材库）、监控中心、短线连板、趋势题材雷达、21 位游资心法原文以及个股「量化速览」均不需要 API Key，下载安装后即可直接使用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "easy-stock 支持自动交易、券商下单或量化实盘吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不支持。easy-stock 严格定位为 A 股 AI 投研、复盘归档、监控提醒与持仓风险排查工具，不对接任何券商交易接口，绝不代用户自动下单，也不构成投资建议或收益承诺。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些大模型？网页版会员能当 API Key 用吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持 DeepSeek、Kimi（月之暗面）、通义千问、MiniMax、智谱 GLM、硅基流动、OpenAI、Anthropic 及任意 OpenAI 兼容接口。注意网页版或 App 会员不等于 API 余额，需要在对应模型服务商的开放平台单独小额充值并创建 API Key。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI 调用费用贵吗？怎么查看每个模块花了多少 Token？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "软件本身不对大模型调用做任何抽成，费用按实际用量直接由模型服务商扣除。客户端侧边栏内置独立的「Token 统计」工作台，可按日/月、按个股分析/复盘/持仓巡检/总控台/AI 对话模块和具体模型透明核对消耗，同时支持复用 24 小时内有效个股报告减少重复支出。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "内置的 Hermes 和 Codex 双运行时有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "安装包已同时打包 Hermes 与 Codex 两个本地 AI Agent 运行时，用户无需额外配置环境即可在 AI 对话与研究任务中按需选用，并按会话独立控制工具权限、思考强度、自定义 Skills、MCP 扩展与 21 位游资心法知识库。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A 股行情和财报数据从哪里来？数据源挂了怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "easy-stock 内置通达信、东方财富、新浪、腾讯、财联社、开盘啦等 6 路公开数据通道，支持健康状态实时探测与自动降级兜底；所有财报单季拆算、PS-TTM、EV/Sales 和共振指标均由本地 Go 后端确定性计算，避免模型猜数。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 AI 个股分析不会直接用静态 PE 给所有股票估值？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不同发展阶段的 A 股公司适用估值框架不同。easy-stock 会先按 5 类公司原型自动路由估值模型——例如高研发、尚未释放利润的成长股走 PS / EV-Sales 与 SOTP 分部估值，成熟盈利股看 PE / PB 与分红，并结合保守/基准/乐观三情景区间和周期对齐技术压力位给出买方判断。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "大 V 自动复盘支持哪些平台？需要手动复制 Cookie 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持雪球、淘股吧、知识星球、X（Twitter）以及微信公众号文章链接清洗。雪球、淘股吧和 X 通过客户端内置登录窗口完成登录与验证码校验，无需手抄 Cookie；知识星球通过内置官方 zsxq-cli 扫码授权，凭据由官方 CLI 存入操作系统钥匙串。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "知识星球接入后，为什么有些星球无法同步？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "知识星球的数据读取接口权限由星主按星球独立开通。在「自动订阅与每日同步」中点击「检测我的星球」后，只有星主已开放对应读取权限、标记为「可同步」的星球才可以定时拉取；easy-stock 严格遵循官方 CLI 权限，不绕过平台限制。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "我的持仓明细、复盘日记和 API Key 会上传到云端服务器吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。easy-stock 采用 Electron + 本地 Go 后端 + 本地 SQLite 架构，没有云端账号体系，不向作者或第三方云端上传你的持仓方案、个人复盘日记、大 V 归档正文或 API Key。只有当你主动发起 AI 分析时，才会把当前研究上下文直接发送给你自己配置的大模型 API 服务商。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "安装 easy-stock 需要本机提前装 Go、Node.js 或 Python 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。macOS（Apple Silicon M1–M4 / Intel）和 Windows 64 位安装包均已打包 Go 后端、Hermes / Codex 运行时与官方 zsxq-cli，约 585–600 MB，下载安装即可开箱使用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持飞书和钉钉推送吗？非交易日会乱推吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。在「系统设置 → 消息通知」中配置飞书或钉钉自定义机器人 Webhook（支持安全加签），即可将大 V 每日共识、持仓定时巡检和监控中心预警以卡片式 Markdown 推送到群聊。定时任务接入深交所交易日历，休市日不会无效推送。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "国内从 GitHub 下载安装包慢怎么解决？升级会丢数据吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "国内可访问 Gitee 发行版镜像（gitee.com/zhoujundi/easy-stock/releases）或在 QQ 交流群 422158208 获取分流信息，并用官方 SHA256SUMS.txt 核对安装包哈希。升级前请先退出旧版本，本地数据库、研究报告与复盘日记都会自动保留。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "桌面端支持英文界面吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "客户端界面以简体中文为主，因为产品深度服务中国大陆 A 股市场结构与中文财报、公告和复盘信源。官网与快速入门文档提供完整英文版及中英界面词汇对照表（easy-stock.org/en/guide/）。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/compare/">对比聊天框</a>
+        <a class="active" href="/faq/">常见问题</a>
+        <a href="/guide/">配置指南</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/en/faq/" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 v2.0.3</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回首页</a>
+        <a href="/compare/">对比通用大模型</a>
+        <a href="/faq/">完整常见问题</a>
+        <a href="/guide/">安装与配置指南</a>
+        <a href="/features/stock-research/">AI 个股估值与排雷</a>
+        <a href="/features/daily-review/">大 V 自动复盘与共识</a>
+        <a href="/features/portfolio-audit/">持仓四维体检与调仓</a>
+        <a href="/features/market-resonance/">资金共振与智能盯盘</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="FAQ 目录">
+      <p class="guide-toc-title">问题分类</p>
+      <a href="#positioning" class="active">1. 定位、费用与合规</a>
+      <a href="#models">2. 大模型与 Token</a>
+      <a href="#data">3. A 股数据与估值</a>
+      <a href="#reviews-privacy">4. 复盘接入与隐私</a>
+      <a href="#install">5. 安装、推送与升级</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>常见问题百科</span>
+      </nav>
+
+      <p class="eyebrow">FAQ · 16 项高频核验问答（v2.0.3）</p>
+      <h1>easy-stock A 股 AI 投研常见问题</h1>
+      <p class="guide-lead">
+        把用户在下载前最关心的 16 个问题按模块整理清楚：费用与协议边界、免 Key 可用范围、大模型配置、数据源降级、多平台大 V 同步及本地隐私保护。
+      </p>
+
+      <h2 id="positioning">1. 定位、费用与合规边界</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>easy-stock 是什么软件？核心解决什么问题？</summary>
+          <div class="faq-body">
+            easy-stock 是一款面向中国大陆 A 股的本地 AI 投研工作台（支持 macOS 与 Windows）。它通过「先由程序算清财报、F10 与盘面资金事实，再由自选大模型做买方估值、反证与排雷」的架构，解决通用大模型聊股票时口径缺失、算错数字和结论无法溯源的问题。想看逐项对比可阅读 <a href="/compare/">通用大模型 vs easy-stock</a>。
+          </div>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>easy-stock 收费吗？采用什么开源/许可协议？</summary>
+          <div class="faq-body">
+            个人学习、研究与非商业使用免费。项目源码公开在 <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub</a>，采用 <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a> 源码可用非商业协议（非 OSI 商业开源协议）；企业部署、付费服务、SaaS 或二次销售等商业用途须先获得作者书面授权。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>不填大模型 API Key 能使用哪些功能？</summary>
+          <div class="faq-body">
+            行情总览全部 16 项 A 股市场与资金视图（含盘中与日 K 四维共振扫描、国家队宽基资金流、龙虎榜、两融余额、期指机构多空单、公告雷达与题材库）、监控中心、短线连板、趋势题材雷达、21 位游资心法原文以及个股「量化速览」均不需要 API Key，下载安装后即可直接使用。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>easy-stock 支持自动交易、券商下单或量化实盘吗？</summary>
+          <div class="faq-body">
+            不支持。easy-stock 严格定位为 A 股 AI 投研、复盘归档、监控提醒与持仓风险排查工具，不对接任何券商交易接口，绝不代用户自动下单，也不构成投资建议或收益承诺。
+          </div>
+        </details>
+      </div>
+
+      <h2 id="models">2. 大模型接入、双运行时与 Token 成本</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>支持哪些大模型？网页版会员能当 API Key 用吗？</summary>
+          <div class="faq-body">
+            支持 DeepSeek、Kimi（月之暗面）、通义千问、MiniMax、智谱 GLM、硅基流动、OpenAI、Anthropic 及任意 OpenAI 兼容接口。注意网页版或 App 会员不等于 API 余额，需要在对应模型服务商的开放平台单独小额充值并创建 API Key（详细步骤见 <a href="/guide/#model-api">配置指南</a>）。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>AI 调用费用贵吗？怎么查看每个模块花了多少 Token？</summary>
+          <div class="faq-body">
+            软件本身不对大模型调用做任何抽成，费用按实际用量直接由模型服务商扣除。客户端侧边栏内置独立的「Token 统计」工作台，可按日/月、按个股分析/复盘/持仓巡检/总控台/AI 对话模块和具体模型透明核对消耗，同时持仓巡检自动复用 24 小时内有效个股报告，减少重复支出。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>内置的 Hermes 和 Codex 双运行时有什么区别？</summary>
+          <div class="faq-body">
+            安装包已同时打包 Hermes 与 Codex 两个本地 AI Agent 运行时，用户无需额外配置环境即可在 AI 对话与研究任务中按需选用，并按会话独立控制工具权限、思考强度、自定义 Skills、MCP 扩展与 21 位游资心法知识库。
+          </div>
+        </details>
+      </div>
+
+      <h2 id="data">3. A 股数据源、估值框架与排雷机制</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>A 股行情和财报数据从哪里来？数据源挂了怎么办？</summary>
+          <div class="faq-body">
+            easy-stock 内置通达信、东方财富、新浪、腾讯、财联社、开盘啦等 6 路公开数据通道，支持健康状态实时探测与自动降级兜底；所有财报单季拆算、PS-TTM、EV/Sales 和共振指标均由本地 Go 后端确定性计算，避免模型猜数。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>为什么 AI 个股分析不会直接用静态 PE 给所有股票估值？</summary>
+          <div class="faq-body">
+            不同发展阶段的 A 股公司适用估值框架不同。easy-stock 会先按 5 类公司原型自动路由估值模型——例如高研发、尚未释放利润的成长股走 PS / EV-Sales 与 SOTP 分部估值，成熟盈利股看 PE / PB 与分红，并结合保守/基准/乐观三情景区间和周期对齐技术压力位给出买方判断。详见 <a href="/features/stock-research/">AI 个股估值与排雷专题</a>。
+          </div>
+        </details>
+      </div>
+
+      <h2 id="reviews-privacy">4. 大 V 复盘同步与本地隐私安全</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>大 V 自动复盘支持哪些平台？需要手动复制 Cookie 吗？</summary>
+          <div class="faq-body">
+            支持雪球、淘股吧、知识星球、X（Twitter）以及微信公众号文章链接清洗。雪球、淘股吧和 X 通过客户端内置登录窗口完成登录与验证码校验，无需手抄 Cookie；知识星球通过内置官方 <code>zsxq-cli</code> 扫码授权，凭据由官方 CLI 存入操作系统钥匙串。详见 <a href="/features/daily-review/">大 V 自动复盘专题</a>。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>知识星球接入后，为什么有些星球无法同步？</summary>
+          <div class="faq-body">
+            知识星球的数据读取接口权限由星主按星球独立开通。在「自动订阅与每日同步」中点击「检测我的星球」后，只有星主已开放对应读取权限、标记为「可同步」的星球才可以定时拉取；easy-stock 严格遵循官方 CLI 权限，不绕过平台限制。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>我的持仓明细、复盘日记和 API Key 会上传到云端服务器吗？</summary>
+          <div class="faq-body">
+            不会。easy-stock 采用 Electron + 本地 Go 后端 + 本地 SQLite 架构，没有云端账号体系，不向作者或第三方云端上传你的持仓方案、个人复盘日记、大 V 归档正文或 API Key。只有当你主动发起 AI 分析时，才会把当前研究上下文直接发送给你自己配置的大模型 API 服务商。
+          </div>
+        </details>
+      </div>
+
+      <h2 id="install">5. 安装、消息推送、镜像下载与界面语言</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>安装 easy-stock 需要本机提前装 Go、Node.js 或 Python 吗？</summary>
+          <div class="faq-body">
+            不需要。macOS（Apple Silicon M1–M4 / Intel）和 Windows 64 位安装包均已打包 Go 后端、Hermes / Codex 运行时与官方 <code>zsxq-cli</code>，约 585–600 MB，下载安装即可开箱使用。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>支持飞书和钉钉推送吗？非交易日会乱推吗？</summary>
+          <div class="faq-body">
+            支持。在「系统设置 → 消息通知」中配置飞书或钉钉自定义机器人 Webhook（支持安全加签），即可将大 V 每日共识、持仓定时巡检和监控中心预警以卡片式 Markdown 推送到群聊。定时任务接入深交所交易日历，休市日不会无效推送。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>国内从 GitHub 下载安装包慢怎么解决？升级会丢数据吗？</summary>
+          <div class="faq-body">
+            国内可访问 <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee 发行版镜像</a> 或在 <a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 交流群 422158208</a> 获取分流信息，并用官方 <code>SHA256SUMS.txt</code> 核对安装包哈希。升级前请先退出旧版本，本地数据库、研究报告与复盘日记都会自动保留。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>桌面端支持英文界面吗？</summary>
+          <div class="faq-body">
+            客户端界面以简体中文为主，因为产品深度服务中国大陆 A 股市场结构与中文财报、公告和复盘信源。官网与快速入门文档提供完整英文版及中英界面词汇对照表（<a href="/en/guide/">English Quick Start</a>）。
+          </div>
+        </details>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <strong>还有没覆盖到的问题？</strong>
+          <p>可以查看最短配置指南，或直接在 GitHub Issues / QQ 群 422158208 反馈。</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/guide/">安装与配置指南</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/jundizhou/easy-stock/issues/new/choose" target="_blank" rel="noopener">GitHub 反馈 ↗</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/compare/">对比聊天框</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/guide/">配置指南</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/en/faq/" lang="en">English</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。请结合原始公告与财报独立决策并自担风险。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

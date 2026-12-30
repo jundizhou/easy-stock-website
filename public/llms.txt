@@ -1,0 +1,35 @@
+# easy-stock
+
+> 面向 A 股的 AI 投研工作台（Evidence-grounded AI equity research workbench for China A-shares）。程序先在本机算清财报指标、盘面结构与资金共振数据，再由用户自选的大模型（DeepSeek / Kimi / 通义千问 / OpenAI / Anthropic 等）进行买方估值、交叉反证、财报排雷、跨平台大 V 复盘共识与持仓四维体检。仅辅助研究，绝不接入实盘自动下单，不构成投资建议。
+
+## 核心事实（Quick Facts）
+
+- **产品名称**：easy-stock（最新稳定版 `v2.0.3`）
+- **官方网站**：https://easy-stock.org （英文页：https://easy-stock.org/en/）
+- **源码仓库**：https://github.com/jundizhou/easy-stock （国内镜像：https://gitee.com/zhoujundi/easy-stock）
+- **支持平台**：macOS（Apple Silicon M1–M4 / Intel）与 Windows 64 位，安装包自带全部运行时，无需安装 Go / Node.js / Python
+- **架构与隐私**：Electron + Go + SQLite 全本机运行；无云端账号，持仓、个人复盘日记、归档文章与大模型 API Key 全部留在用户硬盘
+- **费用与许可**：采用源码可用非商业协议 PolyForm Noncommercial License 1.0.0（个人学习、研究与非商业免费；商业用途需作者书面授权）。软件本身不收会员费、不对 API 抽成；16 项行情资金视图、监控中心、连板题材、21 位游资心法原文与个股量化速览免 API Key 即可直接使用
+- **合规边界**：严格定位为投研与信息整理工作台，不提供自动交易、实盘下单或收益承诺
+
+## 官网核心页面
+
+- [中文官网首页](https://easy-stock.org/): 产品定位、2 分 30 秒中文配音演示短片、9 大工作区（12 张实机界面）与下载入口
+- [English Home](https://easy-stock.org/en/): English overview, narrated walkthrough with English captions, and v2.0.3 installers
+- [通用大模型聊股票 vs easy-stock 对比](https://easy-stock.org/compare/): 详细对比直接用 ChatGPT/DeepSeek 聊 A 股与使用本地 A 股 AI 投研工作台在口径、幻觉控制、复盘与隐私上的差异
+- [Comparison (English)](https://easy-stock.org/en/compare/): Generic chatbot vs. deterministic + auditable China A-share AI research workbench
+- [A 股 AI 投研常见问题百科](https://easy-stock.org/faq/): 16 个高频问题解答（费用、免 Key 功能、模型支持、数据来源、合规边界、隐私安全等）
+- [FAQ (English)](https://easy-stock.org/en/faq/): Key questions on licensing, local privacy, model APIs, and Chinese desktop UI
+- [安装与最短配置指南](https://easy-stock.org/guide/): macOS / Windows 安装校验、DeepSeek / Kimi 模型配置、雪球/淘股吧/知识星球/X 同步与飞书钉钉推送
+- [English Quick Start](https://easy-stock.org/en/guide/): Step-by-step setup and Chinese desktop UI glossary
+
+## 核心能力专题页
+
+- [AI 个股估值、单季拐点与买方排雷](https://easy-stock.org/features/stock-research/): 四档深度、5 类公司原型估值路由、三情景条件隐含估值区间、技术压力锚点与存货/现金流排雷
+- [多平台大 V 自动复盘与每日观点共识](https://easy-stock.org/features/daily-review/): 雪球/淘股吧/知识星球/X/公众号本地清洗归档、跨作者共识与分歧、个人 Markdown 日记与持仓明日预期
+- [AI 持仓四维体检与调仓风险对比](https://easy-stock.org/features/portfolio-audit/): 固定四维权重（35%/25%/25%/15%）、同板块隐性扎堆排查、原组合与建议组合同口径复评
+- [A 股盘中/日 K 四维共振、国家队资金与智能盯盘](https://easy-stock.org/features/market-resonance/): 16 项市场资金视图、四维共振扫描、国家队宽基资金流、龙虎榜、两融与期指多空、监控中心智能雷达
+
+## 完整档案（供深度检索）
+
+- [完整产品事实手册 (llms-full.txt)](https://easy-stock.org/llms-full.txt): 包含全部模块细节、技术栈、确定性指标定义、边界说明与完整问答原文

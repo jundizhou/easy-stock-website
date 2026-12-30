@@ -15,6 +15,34 @@
   </script>
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "@id": "https://easy-stock.org/en/guide/#howto",
+        "name": "How to Install and Configure easy-stock for China A-Share Research",
+        "description": "Download and verify easy-stock v2.0.3, explore zero-key A-share views, connect your own LLM API, and navigate the Chinese desktop UI.",
+        "inLanguage": "en",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Download and verify v2.0.3 installer checksums", "url": "https://easy-stock.org/en/guide/#install" },
+          { "@type": "HowToStep", "position": 2, "name": "Explore zero-key Market Overview, Monitor, and Ladder workspaces", "url": "https://easy-stock.org/en/guide/#no-key" },
+          { "@type": "HowToStep", "position": 3, "name": "Connect your own model API key in System Settings", "url": "https://easy-stock.org/en/guide/#connect-api" },
+          { "@type": "HowToStep", "position": 4, "name": "Use the Chinese UI glossary to navigate modules", "url": "https://easy-stock.org/en/guide/#ui-glossary" },
+          { "@type": "HowToStep", "position": 5, "name": "Run your first A-share research workflow", "url": "https://easy-stock.org/en/guide/#first-task" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://easy-stock.org/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Quick Start", "item": "https://easy-stock.org/en/guide/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,9 +57,10 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/en/">Home</a>
-        <a href="/en/#workspaces">Workspaces</a>
-        <a href="/en/#download">Download v2.0.3</a>
+        <a href="/en/compare/">Compare</a>
+        <a href="/en/faq/">FAQ</a>
         <a class="active" href="/en/guide/">Quick Start</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
 
       <div class="header-actions">
@@ -41,7 +70,19 @@
         </button>
         <a class="lang-link" href="/guide/" hreflang="zh-CN" lang="zh-CN">中文</a>
         <a class="btn btn-primary btn-sm header-cta" href="/en/#download">Download</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="Open menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="Mobile navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/compare/">Compare vs. Chatbots</a>
+        <a href="/en/faq/">FAQ</a>
+        <a href="/guide/" lang="zh-CN">中文安装与配置指南</a>
+      </nav>
     </div>
   </header>
 
@@ -131,10 +172,22 @@ Get-FileHash -Algorithm SHA256 .\easy-stock-v2.0.3-windows-x64-setup.exe</code><
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom">
-        <div><a href="/en/">← Back to easy-stock Home</a> · <a href="/guide/" lang="zh-CN">中文安装与配置指南</a></div>
-        <div>Disclaimer: Research and information organization only. Never places orders and is not investment advice.</div>
+      <div class="footer-top">
+        <a class="brand" href="/en/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/en/">Home</a>
+          <a href="/en/compare/">Compare</a>
+          <a href="/en/faq/">FAQ</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/guide/" lang="zh-CN">简体中文</a>
+        </div>
       </div>
+      <p class="footer-disclaimer">
+        Disclaimer: Research and information organization only. Never places orders and is not investment advice. Verify against original filings before making any decision.
+      </p>
     </div>
   </footer>
 </body>

@@ -1,5 +1,5 @@
 // Zero-dependency static site builder for easy-stock.org
-// Bundles hashed CSS/JS assets, copies public files, and verifies every local asset reference.
+// Bundles hashed CSS/JS assets, copies public files, validates local references and JSON-LD blocks.
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -14,6 +14,14 @@ const htmlEntries = [
   'en/index.html',
   'guide/index.html',
   'en/guide/index.html',
+  'compare/index.html',
+  'en/compare/index.html',
+  'faq/index.html',
+  'en/faq/index.html',
+  'features/stock-research/index.html',
+  'features/daily-review/index.html',
+  'features/portfolio-audit/index.html',
+  'features/market-resonance/index.html',
 ];
 
 function shortHash(buffer) {
@@ -33,6 +41,8 @@ await writeFile(path.join(distDir, 'assets', cssName), cssRaw);
 await writeFile(path.join(distDir, 'assets', jsName), jsRaw);
 
 const missingAssets = [];
+const invalidJsonLd = [];
+let jsonLdCount = 0;
 
 for (const entry of htmlEntries) {
   const srcPath = path.join(root, entry);
@@ -54,6 +64,16 @@ for (const entry of htmlEntries) {
       missingAssets.push(`${entry} -> ${match[1]}`);
     }
   }
+
+  // Validate every JSON-LD structured data block parses cleanly
+  for (const match of html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+    jsonLdCount += 1;
+    try {
+      JSON.parse(match[1]);
+    } catch (err) {
+      invalidJsonLd.push(`${entry}: ${err.message}`);
+    }
+  }
 }
 
 if (missingAssets.length > 0) {
@@ -61,5 +81,11 @@ if (missingAssets.length > 0) {
   process.exit(1);
 }
 
+if (invalidJsonLd.length > 0) {
+  console.error('Invalid JSON-LD blocks:\n' + invalidJsonLd.join('\n'));
+  process.exit(1);
+}
+
 console.log(`Built ${htmlEntries.length} pages to ${distDir}`);
 console.log(`Assets: /assets/${cssName}, /assets/${jsName}`);
+console.log(`Validated ${jsonLdCount} JSON-LD structured data blocks`);

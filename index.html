@@ -21,6 +21,118 @@
   </script>
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://easy-stock.org/#organization",
+        "name": "easy-stock",
+        "url": "https://easy-stock.org/",
+        "logo": "https://easy-stock.org/images/logo.png",
+        "sameAs": [
+          "https://github.com/jundizhou/easy-stock",
+          "https://gitee.com/zhoujundi/easy-stock"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://easy-stock.org/#website",
+        "url": "https://easy-stock.org/",
+        "name": "easy-stock — 面向 A 股的 AI 投研工作台",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://easy-stock.org/#software",
+        "name": "easy-stock",
+        "alternateName": "easy-stock A 股 AI 投研工作台",
+        "description": "面向中国大陆 A 股的本机 AI 投研工作台。先由本地 Go 程序对接 6 路数据源算清财报单季拐点、估值锚与 16 项市场资金共振指标，再由用户自选的大模型（DeepSeek / Kimi / 通义千问 / OpenAI / Anthropic 等）完成个股估值排雷、多平台大 V 每日共识、持仓四维巡检与双引擎 AI 对话。仅辅助研究，绝不自动下单。",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "macOS (Apple Silicon, Intel), Windows 64-bit",
+        "softwareVersion": "2.0.3",
+        "url": "https://easy-stock.org/",
+        "downloadUrl": "https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3",
+        "codeRepository": "https://github.com/jundizhou/easy-stock",
+        "license": "https://github.com/jundizhou/easy-stock/blob/main/LICENSE",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY",
+          "description": "个人学习、研究与非商业使用免费（PolyForm Noncommercial License 1.0.0）；大模型 API 由用户按需直连服务商，软件不抽成。"
+        },
+        "screenshot": [
+          "https://easy-stock.org/images/readme-stock-analysis-2026-12.webp",
+          "https://easy-stock.org/images/readme-ai-dashboard-2026-12.webp",
+          "https://easy-stock.org/images/readme-daily-consensus-2026-12.webp",
+          "https://easy-stock.org/images/readme-portfolio-inspection-2026-12.webp",
+          "https://easy-stock.org/images/readme-market-overview-2026-12.webp"
+        ],
+        "featureList": [
+          "确定性财务底座与四档 A 股 AI 个股买方研报（5 类原型估值路由、三情景条件隐含估值区间、排雷清单）",
+          "AI 总控台盘前/盘中/盘后定时巡查与 6 路数据源健康监控",
+          "雪球/淘股吧/知识星球/X/公众号 5 平台大 V 自动复盘、四层每日共识与个人 Markdown 复盘日记",
+          "AI 持仓四维体检（35%/25%/25%/15%）与原组合 vs 建议组合同口径调仓对比（绝不自动下单）",
+          "内置 Hermes 与 Codex 双 AI 运行时、21 位游资心法知识库、买方 SOTP 可视化看板与分模块 Token 统计账本",
+          "免 API Key 直接使用的 16 项行情资金视图、盘中/日 K 四维共振扫描、国家队宽基资金流、龙虎榜、两融期指、监控中心智能雷达与短线连板情绪周期"
+        ],
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://easy-stock.org/#intro-video",
+        "name": "easy-stock 面向 A 股的 AI 投研工作台中文实机解说",
+        "description": "2 分 30 秒中文配音与同步字幕产品演示，依次展示 AI 总控台、AI 个股估值排雷、5 平台大 V 共识复盘、AI 持仓四维巡检、16 项资金共振视图、监控中心、短线连板、21 位游资心法与 Hermes/Codex 双引擎。",
+        "thumbnailUrl": "https://easy-stock.org/video/intro-poster.webp?v=ashareai20261230",
+        "contentUrl": "https://easy-stock.org/video/easy-stock-intro.mp4?v=ashareai20261230",
+        "uploadDate": "2026-12-30T00:00:00+08:00",
+        "duration": "PT2M30S",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "这个 AI 投研软件收费吗？必须要买大模型 API 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "个人学习、研究与非商业使用免费（PolyForm Noncommercial 1.0.0）。行情总览 16 项资金与共振视图、监控中心、趋势题材、短线连板、21 位游资心法原文和个股「量化速览」均不需要大模型 API Key；只有跑 AI 个股深度研判、持仓巡检、大 V 共识提炼和 AI 对话时，才需要在设置里填入你自己的 DeepSeek / Kimi / 通义千问 / OpenAI 等 Key，并可在「Token 统计」里随时核对消耗。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "国内从 GitHub 下载安装包慢怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以先看 Gitee 发行版镜像和下载校验说明，或在 QQ 交流群 422158208 询问群友镜像。无论通过什么方式下载，建议用页面上的 SHA256SUMS.txt 核对一下文件哈希。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持自动交易或量化实盘下单吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不支持。软件专注 A 股 AI 投研、客观财报核算、复盘归档、监控提醒与持仓风险排查，不对接券商交易接口，也绝不会自动下单。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以用于公司、团队或商业服务吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不可以未经授权直接商用。项目采用源码可用的非商业协议（PolyForm Noncommercial 1.0.0），企业部署、付费服务、SaaS 或二次销售请先通过 GitHub 联系作者取得书面授权。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -35,9 +147,9 @@
 
       <nav class="nav-links" aria-label="主导航">
         <a href="#intro-video">产品演示</a>
-        <a href="#workspaces">AI 投研界面</a>
-        <a href="#capabilities">完整能力</a>
-        <a href="#download">下载</a>
+        <a href="#workspaces">投研界面</a>
+        <a href="/compare/">对比聊天框</a>
+        <a href="/faq/">常见问题</a>
         <a href="/guide/">配置指南</a>
         <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
@@ -60,8 +172,10 @@
         <a href="#intro-video">A 股 AI 投研中文解说</a>
         <a href="#workspaces">九大 AI 投研与看盘界面</a>
         <a href="#capabilities">完整功能清单</a>
-        <a href="#download">下载 v2.0.3</a>
+        <a href="/compare/">对比通用大模型聊天框</a>
+        <a href="/faq/">完整常见问题（16 问）</a>
         <a href="/guide/">安装与配置指南</a>
+        <a href="#download">下载 v2.0.3</a>
         <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
         <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee 国内镜像 ↗</a>
       </nav>
@@ -445,6 +559,35 @@
             </ul>
           </div>
         </div>
+
+        <div class="geo-strip">
+          <div class="geo-strip-head">
+            <h3>按模块深入了解实现口径与工作流</h3>
+            <a href="/compare/">对比通用大模型聊 A 股 →</a>
+          </div>
+          <div class="topic-cards">
+            <a class="topic-card" href="/features/stock-research/">
+              <span class="topic-kicker">专题 01 · 个股估值排雷</span>
+              <strong>A 股 AI 个股估值、单季拐点与买方排雷 →</strong>
+              <span>四档深度、5 类企业原型估值路由、三情景隐含区间与截止日门控补证。</span>
+            </a>
+            <a class="topic-card" href="/features/daily-review/">
+              <span class="topic-kicker">专题 02 · 大 V 自动复盘</span>
+              <strong>雪球 / 淘股吧 / 知识星球 / X 大 V 共识提炼 →</strong>
+              <span>免手抄 Cookie 同步 5 平台、四层共识框架、个人 Markdown 日记与群推送。</span>
+            </a>
+            <a class="topic-card" href="/features/portfolio-audit/">
+              <span class="topic-kicker">专题 03 · 持仓风控体检</span>
+              <strong>AI 持仓四维体检、隐性扎堆排查与调仓对比 →</strong>
+              <span>固定权重 35%/25%/25%/15%、24h 报告复用与同证据快照复评（绝不下单）。</span>
+            </a>
+            <a class="topic-card" href="/features/market-resonance/">
+              <span class="topic-kicker">专题 04 · 免 Key 看盘底座</span>
+              <strong>16 项资金共振视图、国家队资金与 21 位游资心法 →</strong>
+              <span>盘中/日 K 四维共振扫描、监控中心智能雷达与短线连板情绪周期。</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -565,6 +708,8 @@
             </div>
           </details>
         </div>
+
+        <p class="faq-more"><a href="/faq/">查看完整 16 项常见问题百科（模型、Token、数据源与隐私安全） →</a></p>
       </div>
     </section>
   </main>
@@ -577,12 +722,18 @@
           <span>easy-stock</span>
         </a>
         <div class="footer-links">
+          <a href="/compare/">对比聊天框</a>
+          <a href="/faq/">常见问题</a>
           <a href="/guide/">配置指南</a>
+          <a href="/features/stock-research/">个股研究</a>
+          <a href="/features/daily-review/">大 V 复盘</a>
+          <a href="/features/portfolio-audit/">持仓体检</a>
+          <a href="/features/market-resonance/">资金共振</a>
+          <a href="/llms.txt">llms.txt</a>
           <a href="/en/" lang="en">English</a>
           <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://gitee.com/zhoujundi/easy-stock" target="_blank" rel="noopener">Gitee ↗</a>
           <a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 群 422158208 ↗</a>
-          <a href="https://github.com/jundizhou/easy-stock/issues/new/choose" target="_blank" rel="noopener">问题反馈 ↗</a>
           <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">许可协议 ↗</a>
         </div>
       </div>

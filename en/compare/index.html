@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generic AI Chatbots vs. easy-stock China A-Share Research Workbench — easy-stock</title>
+  <meta name="description" content="Side-by-side comparison of asking generic AI chatboxes (ChatGPT, DeepSeek web) about China A-shares versus using easy-stock's deterministic local AI equity research workbench.">
+  <meta property="og:title" content="Generic AI Chatbots vs. easy-stock for China A-Shares">
+  <meta property="og:description" content="Why deterministic filings, archetype valuation routing, 16 live A-share market-flow views, and local privacy beat pasting snippets into a chat box.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://easy-stock.org/en/compare/">
+  <meta property="og:image" content="https://easy-stock.org/images/readme-stock-analysis-2026-12.webp">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/en/compare/">
+  <link rel="alternate" hreflang="zh-CN" href="https://easy-stock.org/compare/">
+  <link rel="alternate" hreflang="en" href="https://easy-stock.org/en/compare/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://easy-stock.org/en/compare/#webpage",
+        "url": "https://easy-stock.org/en/compare/",
+        "name": "Generic AI Chatbots vs. easy-stock China A-Share Research Workbench",
+        "description": "Detailed 10-point comparison between asking a general-purpose AI chatbot about China A-shares and running easy-stock locally.",
+        "inLanguage": "en",
+        "dateModified": "2026-12-30",
+        "isPartOf": { "@id": "https://easy-stock.org/en/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://easy-stock.org/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Comparison", "item": "https://easy-stock.org/en/compare/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why use easy-stock instead of just pasting A-share numbers into ChatGPT or DeepSeek?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generic chatbots often mix stale quarters, miscalculate sequential inflections, apply static PE multiples to R&D-heavy growth companies, and echo user bias. easy-stock first runs deterministic Go pipelines across 6 data providers to compute 4-quarter inflections, F10 margins, PS-TTM, EV/Sales, net cash, and 16 market-flow views, then hands verified evidence snapshots to your chosen LLM for buy-side red-flag checks, cross-author reviews, and 4D portfolio audits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does easy-stock lock me into a proprietary model or subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. easy-stock is free for personal non-commercial use under PolyForm Noncommercial License 1.0.0 and uses Bring-Your-Own-Key (BYOK) model APIs including DeepSeek, Kimi, Qwen, MiniMax, GLM, OpenAI, Anthropic, and OpenAI-compatible endpoints. You pay your provider directly with zero markup and can inspect per-module usage in the built-in Token Usage ledger."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a class="active" href="/en/compare/">Compare</a>
+        <a href="/en/faq/">FAQ</a>
+        <a href="/en/guide/">Quick Start</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/compare/" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/en/#download">Download</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="Open menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="Mobile navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/compare/">Compare vs. Chatbots</a>
+        <a href="/en/faq/">FAQ</a>
+        <a href="/en/guide/">English Quick Start</a>
+        <a href="/compare/" lang="zh-CN">查看中文版对比</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="On this page">
+      <p class="guide-toc-title">On this page</p>
+      <a href="#summary" class="active">Short Answer</a>
+      <a href="#matrix">10-Point Comparison</a>
+      <a href="#when-to-use">When to Use Which</a>
+      <a href="#faq">Common Questions</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Comparison</span>
+      </nav>
+
+      <p class="eyebrow">COMPARISON · VERIFIED AGAINST v2.0.3</p>
+      <h1>Generic AI chatbots vs. easy-stock for China A-share research</h1>
+      <p class="guide-lead">
+        The difference comes down to architecture: <strong>generic chatboxes ask an LLM to gather patchy facts and judge them at the same time; easy-stock computes China A-share filings, valuation anchors, and 16 market-flow views deterministically on your disk first, then routes verified snapshots to your chosen model for structured buy-side analysis.</strong>
+      </p>
+
+      <div id="summary" class="callout">
+        <strong>Not a replacement model:</strong> easy-stock works alongside your preferred LLM API (DeepSeek, Kimi, Qwen, OpenAI, Anthropic, or compatible endpoints). It supplies the deterministic A-share accounting layer, multi-platform review archive, portfolio audit framework, and local SQLite privacy layer.
+      </div>
+
+      <h2 id="matrix">10-Point Comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Generic Web Chatbot (ChatGPT / DeepSeek Web)</th>
+              <th>easy-stock (Local A-Share AI Workbench)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Financial &amp; F10 Data</strong></td>
+              <td>Relies on training cutoffs or ad-hoc web search; easily misses segment/regional margins and recent filings.</td>
+              <td>6-provider fallback (TDX, Eastmoney, Sina, Tencent, CLS, Kaipanla) fetches multi-period statements, F10 breakdowns, and R&amp;D ratios locally.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Quarterly Inflection Math</strong></td>
+              <td>LLMs routinely slip when subtracting cumulative quarterly reports or computing net cash.</td>
+              <td>Deterministic Go code calculates 4-quarter inflections, PS-TTM, EV/Sales, net cash, and peer medians before any LLM call runs.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Valuation Framework</strong></td>
+              <td>Defaults to blunt static PE even for high-R&amp;D growth stocks or cyclical earners.</td>
+              <td>Routes across 5 company archetypes (PS / EV-Sales &amp; SOTP for R&amp;D growth; PE / PB &amp; yield for mature earners) with 3-scenario conditional valuation ranges.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Red Flags &amp; Counterevidence</strong></td>
+              <td>Prone to confirming the prompt's bias without explicit invalidation criteria.</td>
+              <td>Separates thesis, opposing evidence, confirmation/invalidation triggers, horizon-aligned technical anchors, and inventory/cash-flow red flags.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Cutoff-Gated Web Checks</strong></td>
+              <td>Web search mixes dates freely, leaking post-cutoff data during historical review.</td>
+              <td>Deep mode performs at most 2 bounded web checks gated by <code>date &lt;= cutoff_at</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Multi-Platform Review Archive</strong></td>
+              <td>Manual copy-paste from Xueqiu, TaoGuba, Knowledge Planet, X, and WeChat every evening.</td>
+              <td>Automated local ingestion via built-in browser bridge and bundled <code>zsxq-cli</code>, 4-layer cross-author consensus, next-day portfolio expectations, and local Markdown journal.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Portfolio Risk &amp; Overlap</strong></td>
+              <td>Hard to audit 10 holdings simultaneously for hidden sector crowding and correlation.</td>
+              <td>Multi-plan portfolio audits with fixed 4D weights (35% / 25% / 25% / 15%), hidden crowding checks, and side-by-side rebalancing reviews (never places orders).</td>
+            </tr>
+            <tr>
+              <td><strong>8. Market Microstructure</strong></td>
+              <td>Text-only — blind to intraday resonance, broad-index institutional flows, margin balance, and Dragon-Tiger seats.</td>
+              <td>16 live A-share market-flow views, intraday &amp; daily K-line 4D resonance scans, limit-up ladder, theme candlesticks, Monitoring Center, and 21 playbooks — all usable with zero API key plus one-click "Ask AI".</td>
+            </tr>
+            <tr>
+              <td><strong>9. Privacy &amp; Key Ownership</strong></td>
+              <td>Holdings, cost basis, and notes live in third-party cloud chat logs.</td>
+              <td>Electron + Go + SQLite runs strictly on your disk with zero cloud accounts; holdings, journals, and API keys stay local.</td>
+            </tr>
+            <tr>
+              <td><strong>10. Cost Transparency</strong></td>
+              <td>Separate web subscriptions with opaque usage limits.</td>
+              <td>Free for personal non-commercial use (PolyForm Noncommercial 1.0.0), zero API markup, plus a per-module Token Usage ledger.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="when-to-use">When to Use Which</h2>
+      <ul>
+        <li><strong>Stick with a web chatbot</strong> if you only need occasional financial definitions, quick translation, or casual macro Q&amp;A on mobile.</li>
+        <li><strong>Use easy-stock</strong> if you actively research China A-shares, want verifiable accounting baselines before LLM commentary, follow multiple Chinese market commentators, monitor intraday resonance and capital flows, or audit multi-stock A-share portfolios privately on macOS/Windows.</li>
+        <li><strong>Not built for</strong> automated brokerage execution, guaranteed stock picks, or unlicensed commercial/SaaS redistribution. Note that the desktop UI is primarily Chinese (with an <a href="/en/guide/">English UI glossary</a>).</li>
+      </ul>
+
+      <h2 id="faq">Common Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why use easy-stock instead of just pasting A-share numbers into ChatGPT or DeepSeek?</summary>
+          <div class="faq-body">
+            Because computing A-share accounting ratios, F10 margins, 4-quarter inflections, and 16 live market-flow views deterministically before LLM reasoning eliminates arithmetic drift and ties every AI conclusion back to verifiable local snapshots.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does easy-stock lock me into a proprietary model or subscription?</summary>
+          <div class="faq-body">
+            No. You bring your own API key (DeepSeek, Kimi, Qwen, MiniMax, GLM, OpenAI, Anthropic, or any OpenAI-compatible provider) and pay your model provider directly. All 16 Market Overview views, Monitoring Center, Ladder, Theme Radar, Playbook texts, and Quantitative Preview work with zero API key.
+          </div>
+        </details>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <strong>Try the zero-key baseline first</strong>
+          <p>Download v2.0.3 for macOS or Windows and inspect live A-share views before connecting any API key.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/en/#download">Download v2.0.3</a>
+          <a class="btn btn-secondary btn-sm" href="/en/guide/">English Quick Start</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/en/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/en/">Home</a>
+          <a href="/en/compare/">Compare</a>
+          <a href="/en/faq/">FAQ</a>
+          <a href="/en/guide/">Quick Start</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/compare/" lang="zh-CN">简体中文</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Disclaimer: Research and information organization only. Never places orders and is not investment advice. Verify against original filings before making any decision.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 股持仓四维体检、隐性扎堆排查与调仓对比 — easy-stock</title>
+  <meta name="description" content="了解 easy-stock 的 AI 持仓巡检与调仓优化工作区：支持保存多套 A 股组合、固定四维权重（35%/25%/25%/15%）、自动复用 24h 个股报告、排查隐性同板块扎堆，并在同一证据快照下对比原组合与建议组合（绝不自动下单）。">
+  <meta property="og:title" content="A 股持仓四维体检与调仓风险对比 — easy-stock">
+  <meta property="og:description" content="固定四维权重体检、隐性产业链扎堆排查、原组合 vs 建议组合同口径复评，所有持仓留在本机硬盘。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://easy-stock.org/features/portfolio-audit/">
+  <meta property="og:image" content="https://easy-stock.org/images/readme-portfolio-inspection-2026-12.webp">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/features/portfolio-audit/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://easy-stock.org/features/portfolio-audit/#article",
+        "headline": "A 股持仓四维体检、隐性扎堆排查与调仓对比",
+        "description": "介绍 easy-stock 如何在本地对多只 A 股持仓执行固定四维权重体检、历史相关性排查以及同证据快照下的调仓对比。",
+        "url": "https://easy-stock.org/features/portfolio-audit/",
+        "image": "https://easy-stock.org/images/readme-portfolio-inspection-2026-12.webp",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-30",
+        "author": { "@id": "https://easy-stock.org/#organization" },
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "AI 持仓四维体检与调仓", "item": "https://easy-stock.org/features/portfolio-audit/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "AI 持仓巡检和调仓优化会帮我自动买卖股票吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "绝不会。软件不对接任何券商交易接口，调仓对比只在同一份证据快照下呈现原组合与建议组合的风险结构差异，供用户独立判断参考。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "巡检 10 只持仓会消耗大量 Token 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "持仓巡检会自动检测并复用 24 小时内已经生成过的有效个股分析报告，避免对同一只股票重复调用大模型，同时可在「Token 统计」中查看每次巡检的明细消耗。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/compare/">对比聊天框</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/guide/">配置指南</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 v2.0.3</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回首页</a>
+        <a href="/compare/">对比通用大模型</a>
+        <a href="/faq/">完整常见问题</a>
+        <a href="/guide/">安装与配置指南</a>
+        <a href="/features/stock-research/">AI 个股估值与排雷</a>
+        <a href="/features/daily-review/">大 V 自动复盘与共识</a>
+        <a href="/features/market-resonance/">资金共振与智能盯盘</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="专题目录">
+      <p class="guide-toc-title">专题导航</p>
+      <a href="#weights" class="active">1. 固定四维权重体检</a>
+      <a href="#crowding">2. 排查隐性扎堆与相关性</a>
+      <a href="#rebalance">3. 原组合 vs 建议组合复评</a>
+      <a href="#multi-plan">4. 多套方案与定时巡检</a>
+      <a href="#related">相关专题</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>功能专题</span>
+        <span aria-hidden="true">/</span>
+        <span>AI 持仓四维体检与调仓</span>
+      </nav>
+
+      <p class="eyebrow">FEATURE · 持仓 AI 巡检与调仓对比（v2.0.3）</p>
+      <h1>A 股持仓四维体检、隐性扎堆排查与调仓对比</h1>
+      <p class="guide-lead">
+        单只股票研究得再细，如果把五只“看似不同行业、实则同受一条上游链条或同一风格因子驱动”的股票放进同一个账户，回撤到来时会一起杀跌。<strong>easy-stock 的持仓巡检用固定四维权重体检整个 A 股组合，排查隐性扎堆与相关性风险，并在同一份证据快照下对比原组合与建议组合——全部持仓留在本机硬盘，绝不自动下单。</strong>
+      </p>
+
+      <div class="shot-frame">
+        <img src="/images/readme-portfolio-inspection-2026-12.webp" width="2560" height="1600" data-lightbox data-caption="AI 持仓巡检：四维固定权重评分、同板块集中度与历史相关性排查。" alt="easy-stock AI 持仓四维巡检实机界面">
+        <div class="shot-caption">
+          <span>持仓四维巡检界面：固定权重评分、隐性扎堆提示与逐只风险审视（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="weights">1. 为什么采用固定四维权重（35% / 25% / 25% / 15%）？</h2>
+      <p>如果每次让 AI 随意打分，标准会随提示词和当日行情漂移，无法横向对比不同日期的组合健康度。easy-stock 将持仓体检拆成四项固定权重：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>体检维度</th><th>固定权重</th><th>核查重点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>持仓逻辑</strong></td><td>35%</td><td>每只持仓的最新单季拐点、估值安全边际与原买入假设是否依然成立。</td></tr>
+            <tr><td><strong>组合结构</strong></td><td>25%</td><td>行业/产业链集中度、风格因子暴露、单票仓位上限与现金缓冲比例。</td></tr>
+            <tr><td><strong>风险管理</strong></td><td>25%</td><td>历史收益相关性矩阵、财报排雷项、交易所异动临近度与高回撤隐患。</td></tr>
+            <tr><td><strong>策略匹配</strong></td><td>15%</td><td>当前持仓结构与用户自设风格（如稳健波段、成长进攻或防守均衡）是否一致。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="crowding">2. 重点揪出“表面分散、实际扎堆”的隐性风险</h2>
+      <p>许多个人投资者买了 6–8 只股票，以为已经做好了分散，但回撤时往往全线同涨同跌。本地 Go 后端会先计算组合内任意两只 A 股的历史相关性与产业链/题材重合度，把高度联动的仓位直接高亮给模型与用户，避免在不知情的情况下把 60% 仓位压在同一条链条上。</p>
+
+      <h2 id="rebalance">3. 原组合 vs 建议组合：同口径复评 + 锁死总仓位边界</h2>
+      <p>在「调仓优化对比」视图中，系统不会只丢给你几句笼统建议，而是在<strong>完全相同的客观数据与证据快照</strong>下，对原有持仓和调整后持仓按同一套四维标准重新跑一遍复评，对照呈现：</p>
+      <ul>
+        <li>减仓、替换或新增标的的明确理由与触发条件；</li>
+        <li>调整前后组合在行业集中度、相关性与四维评分上的变化；</li>
+        <li><strong>严格锁死总股票仓位与现金边界</strong>，不擅自加杠杆或突破你设定的仓位红线。</li>
+      </ul>
+
+      <div class="shot-frame">
+        <img src="/images/readme-portfolio-optimization-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 调仓对比：同一证据快照下对照原持仓与建议持仓，严格锁死总仓位边界。" alt="easy-stock AI 调仓优化对比实机界面">
+        <div class="shot-caption">
+          <span>调仓优化对比：同口径对照原组合与建议组合的风险变化（点击放大）</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+
+      <h2 id="multi-plan">4. 多套方案管理、24h 报告复用与定时群推送</h2>
+      <ul>
+        <li><strong>多套组合并行</strong>：可分别保存实盘主仓、观察模拟仓等不同方案（单方案最多 10 只 A 股），互不干扰。</li>
+        <li><strong>自动复用 24h 个股报告</strong>：如果过去 24 小时内你已经对某只持仓跑过个股深度研报，持仓巡检会自动复用该报告结果，省去重复 Token 消耗。</li>
+        <li><strong>按方案独立定时推送</strong>：可为重要持仓方案开启定时 AI 巡检，在交易日收盘后自动推送飞书/钉钉卡片摘要。</li>
+      </ul>
+
+      <div class="callout warn">
+        <strong>隐私与合规说明：</strong>你的持仓代码、成本价与仓位比例只保存在本机 SQLite 数据库中，无云端账号上传；软件绝不接入券商实盘下单，所有体检与对比仅作研究参考。
+      </div>
+
+      <h2 id="related">继续阅读其他核心专题</h2>
+      <div class="topic-cards">
+        <a class="topic-card" href="/features/stock-research/">
+          <span class="topic-kicker">个股底座</span>
+          <strong>AI 个股估值、单季拐点与买方排雷 →</strong>
+          <span>了解被持仓巡检自动复用的单只个股深度研报如何生成。</span>
+        </a>
+        <a class="topic-card" href="/features/market-resonance/">
+          <span class="topic-kicker">盘中监控</span>
+          <strong>监控中心智能雷达与异动预警 →</strong>
+          <span>自动把持仓池纳入盘中智能雷达扫描与规则止盈止损提醒。</span>
+        </a>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <strong>在本机完成第一次持仓体检</strong>
+          <p>下载 v2.0.3 并配置自有大模型 Key，数据与持仓明细全程留在你的硬盘里。</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/#download">下载 v2.0.3</a>
+          <a class="btn btn-secondary btn-sm" href="/compare/">对比通用聊天框</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/compare/">对比聊天框</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/guide/">配置指南</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。请独立决策并自担风险。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

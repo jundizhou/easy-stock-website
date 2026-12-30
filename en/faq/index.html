@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frequently Asked Questions — easy-stock China A-Share AI Research Workbench</title>
+  <meta name="description" content="Answers to key questions about easy-stock v2.0.3: PolyForm Noncommercial license, zero-key A-share features, BYOK model APIs, local SQLite privacy, dual runtimes, and Chinese UI glossary.">
+  <meta property="og:title" content="easy-stock FAQ (English)">
+  <meta property="og:description" content="Licensing, local privacy, model APIs, zero-key A-share modules, and compliance boundaries for easy-stock v2.0.3.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://easy-stock.org/en/faq/">
+  <meta property="og:image" content="https://easy-stock.org/video/intro-poster.webp?v=ashareai20261230">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/en/faq/">
+  <link rel="alternate" hreflang="zh-CN" href="https://easy-stock.org/faq/">
+  <link rel="alternate" hreflang="en" href="https://easy-stock.org/en/faq/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://easy-stock.org/en/faq/#webpage",
+        "url": "https://easy-stock.org/en/faq/",
+        "name": "easy-stock Frequently Asked Questions",
+        "inLanguage": "en",
+        "dateModified": "2026-12-30",
+        "isPartOf": { "@id": "https://easy-stock.org/en/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://easy-stock.org/en/" },
+          { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://easy-stock.org/en/faq/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is easy-stock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "easy-stock is a local AI equity research workbench built for China A-shares on macOS and Windows. Deterministic Go code computes filings, F10 segment margins, and 16 live market-flow views first; your own LLM API then runs auditable buy-side valuation, red-flag checks, multi-platform review consensus, and 4D portfolio audits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is easy-stock free? What license does it use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "easy-stock is free for personal learning, research, and non-commercial use. Its source code is public on GitHub under the PolyForm Noncommercial License 1.0.0 (source-available, not an OSI commercial open-source license). Commercial, enterprise, or SaaS usage requires separate written permission from the author."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which modules work without any LLM API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All 16 Market Overview views (4D intraday & daily K-line resonance, National Team broad-index flows, margin balance, index-futures positioning, Dragon-Tiger list, filing radar, theme library), Monitoring Center, Limit-Up Ladder, Theme Radar, all 21 trader playbooks, and stock Quantitative Preview work with zero API key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which LLM providers are supported and how is token usage tracked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "easy-stock supports DeepSeek, Kimi, Qwen, MiniMax, GLM, SiliconFlow, OpenAI, Anthropic, and any OpenAI-compatible API. You pay your provider directly with zero markup and can inspect daily or monthly consumption per module and model in the built-in Token Usage ledger."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does easy-stock place trades or connect to brokerage execution APIs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. easy-stock is strictly for A-share research, monitoring, and information organization. It never connects to brokerage execution, never places orders, and does not provide investment advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my holdings, review journals, and API keys stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everything stays on your local disk in SQLite via the local Electron + Go desktop architecture. There are no cloud accounts, and your holdings, notes, archived articles, and keys are never uploaded to any easy-stock server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need Go, Node.js, or Python installed beforehand?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The macOS (Apple Silicon / Intel) and Windows x64 installers bundle the Go backend, Hermes and Codex AI runtimes, and the official zsxq-cli tool (~585–600 MB self-contained)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the desktop interface available in English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The desktop UI is primarily Chinese because it focuses on mainland China A-shares and Chinese financial filings and sources. The English Quick Start at easy-stock.org/en/guide/ provides a full UI glossary."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/compare/">Compare</a>
+        <a class="active" href="/en/faq/">FAQ</a>
+        <a href="/en/guide/">Quick Start</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/faq/" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/en/#download">Download</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="Open menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="Mobile navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/compare/">Compare vs. Chatbots</a>
+        <a href="/en/faq/">FAQ</a>
+        <a href="/en/guide/">English Quick Start</a>
+        <a href="/faq/" lang="zh-CN">查看中文版 FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="FAQ sections">
+      <p class="guide-toc-title">Topics</p>
+      <a href="#basics" class="active">1. Product &amp; License</a>
+      <a href="#models-privacy">2. Models &amp; Privacy</a>
+      <a href="#setup">3. Setup &amp; UI</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>FAQ</span>
+      </nav>
+
+      <p class="eyebrow">FAQ · VERIFIED AGAINST v2.0.3</p>
+      <h1>Frequently Asked Questions</h1>
+      <p class="guide-lead">
+        Direct answers on positioning, licensing, zero-key A-share capabilities, Bring-Your-Own-Key model APIs, local privacy, and installation.
+      </p>
+
+      <h2 id="basics">1. Product Scope, Licensing &amp; Compliance</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is easy-stock?</summary>
+          <div class="faq-body">
+            easy-stock is a local AI equity research workbench built for China A-shares on macOS and Windows. Deterministic Go code computes filings, F10 segment margins, and 16 live market-flow views first; your own LLM API then runs auditable buy-side valuation, red-flag checks, multi-platform review consensus, and 4D portfolio audits. See <a href="/en/compare/">Comparison vs. generic chatbots</a>.
+          </div>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Is easy-stock free? What license does it use?</summary>
+          <div class="faq-body">
+            easy-stock is free for personal learning, research, and non-commercial use. Its source code is public on <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub</a> under the <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a> (source-available, not an OSI commercial open-source license). Commercial, enterprise, or SaaS usage requires separate written permission from the author.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which modules work without any LLM API key?</summary>
+          <div class="faq-body">
+            All 16 Market Overview views (4D intraday &amp; daily K-line resonance, National Team broad-index flows, margin balance, index-futures positioning, Dragon-Tiger list, filing radar, theme library), Monitoring Center, Limit-Up Ladder, Theme Radar, all 21 trader playbooks, and stock Quantitative Preview work with zero API key.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does easy-stock place trades or connect to brokerage execution APIs?</summary>
+          <div class="faq-body">
+            No. easy-stock is strictly for A-share research, monitoring, and information organization. It never connects to brokerage execution, never places orders, and does not provide investment advice.
+          </div>
+        </details>
+      </div>
+
+      <h2 id="models-privacy">2. Model APIs, Token Costs &amp; Local Privacy</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Which LLM providers are supported and how is token usage tracked?</summary>
+          <div class="faq-body">
+            easy-stock supports DeepSeek, Kimi, Qwen, MiniMax, GLM, SiliconFlow, OpenAI, Anthropic, and any OpenAI-compatible API. You pay your provider directly with zero markup and can inspect daily or monthly consumption per module and model in the built-in Token Usage ledger.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where are my holdings, review journals, and API keys stored?</summary>
+          <div class="faq-body">
+            Everything stays on your local disk in SQLite via the local Electron + Go desktop architecture. There are no cloud accounts, and your holdings, notes, archived articles, and keys are never uploaded to any easy-stock server.
+          </div>
+        </details>
+      </div>
+
+      <h2 id="setup">3. Installation &amp; Interface Language</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do I need Go, Node.js, or Python installed beforehand?</summary>
+          <div class="faq-body">
+            No. The macOS (Apple Silicon / Intel) and Windows x64 installers bundle the Go backend, Hermes and Codex AI runtimes, and the official <code>zsxq-cli</code> tool (~585–600 MB self-contained).
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is the desktop interface available in English?</summary>
+          <div class="faq-body">
+            The desktop UI is primarily Chinese because it focuses on mainland China A-shares and Chinese financial filings and sources. The <a href="/en/guide/">English Quick Start</a> provides a full UI glossary.
+          </div>
+        </details>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <strong>Ready to inspect v2.0.3 locally?</strong>
+          <p>Review the Chinese UI glossary and setup steps, or download the self-contained desktop installer.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/en/#download">Download v2.0.3</a>
+          <a class="btn btn-secondary btn-sm" href="/en/guide/">English Quick Start</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/en/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/en/">Home</a>
+          <a href="/en/compare/">Compare</a>
+          <a href="/en/faq/">FAQ</a>
+          <a href="/en/guide/">Quick Start</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/faq/" lang="zh-CN">简体中文</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Disclaimer: Research and information organization only. Never places orders and is not investment advice. Verify against original filings before making any decision.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
