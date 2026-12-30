@@ -1,44 +1,47 @@
 WEBVTT
 
-00:00:00.650 --> 00:00:14.000
-A-share AI research fails when models invent numbers. easy-stock computes verified filings first, then cross-checks with AI.
+00:00:00.350 --> 00:00:06.120
+A-share AI research fails when models miss accounting rules or invent numbers.
 
-00:00:14.300 --> 00:00:25.050
+00:00:06.290 --> 00:00:12.230
+Meet easy-stock: an evidence-grounded AI equity research workbench for China A-shares.
+
+00:00:12.630 --> 00:00:23.280
 Start in the AI Cockpit: scheduled patrols, 6-provider data health, sentiment trends, and portfolio risk alerts.
 
-00:00:25.390 --> 00:00:38.590
+00:00:23.450 --> 00:00:36.520
 Deterministic code computes 4-quarter inflections and net cash first, then AI delivers 3-scenario valuation, resistance anchors, and red flags.
 
-00:00:38.920 --> 00:00:47.930
+00:00:36.680 --> 00:00:45.600
 Syncs Xueqiu, TaoGuba, Knowledge Planet, X, and WeChat posts automatically alongside a local Markdown journal.
 
-00:00:48.280 --> 00:00:58.730
+00:00:45.760 --> 00:00:56.110
 AI extracts cross-author consensus, next-day portfolio expectations, and pushes card digests to Feishu or DingTalk on trading days.
 
-00:00:59.060 --> 00:01:06.760
+00:00:56.280 --> 00:01:03.900
 Fixed-weight 4D AI portfolio audit spots hidden sector crowding and cross-holding correlation immediately.
 
-00:01:07.090 --> 00:01:12.880
+00:01:04.080 --> 00:01:09.830
 Compares original vs. proposed rebalancing under locked exposure bounds — research only, never places orders.
 
-00:01:13.200 --> 00:01:30.250
+00:01:10.000 --> 00:01:26.630
 16 A-share Market Overview views — 4D resonance scans, National Team flows, Dragon-Tiger list & futures — with one-click Ask AI.
 
-00:01:30.600 --> 00:01:41.270
+00:01:26.800 --> 00:01:37.360
 Monitoring Center scores holdings and watchlists via Intelligent Radar, tracks exchange abnormal thresholds, and sends live alerts.
 
-00:01:41.580 --> 00:01:48.660
+00:01:37.520 --> 00:01:44.530
 Limit-Up Ladder tracks consecutive boards, mainline breakdown, promotion rates, and sentiment history.
 
-00:01:48.980 --> 00:01:54.680
+00:01:44.720 --> 00:01:50.360
 Theme Radar ranks mainline strength, breadth, and equal-weight sector index candlesticks.
 
-00:01:55.010 --> 00:02:02.810
+00:01:50.520 --> 00:01:58.240
 21 classic A-share trader playbooks with structured study reports synced into your AI Agent knowledge base.
 
-00:02:03.120 --> 00:02:16.130
+00:01:58.400 --> 00:02:11.290
 Bundled Hermes & Codex dual runtimes with Skills, MCP, exportable SOTP valuation cards, and a per-module Token Usage ledger.
 
-00:02:16.710 --> 00:02:28.570
-Everything runs privately on your disk — holdings, journals, and keys stay yours. Visit easy-stock.org to start.
+00:02:11.370 --> 00:02:19.440
+Holdings, journals, and keys stay on your disk. Visit easy-stock.org to start.
 
