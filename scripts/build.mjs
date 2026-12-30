@@ -46,7 +46,7 @@ for (const entry of htmlEntries) {
   await writeFile(outPath, html, 'utf8');
 
   // Verify local asset paths referenced in HTML exist in dist/
-  for (const match of html.matchAll(/(?:src|href|poster)="(\/(?:images|fonts|assets|video)\/[^"?#]+)"/g)) {
+  for (const match of html.matchAll(/(?:src|href|poster)="(\/(?:images|fonts|assets|video)\/[^"?#]+)(?:[?#][^"]*)?"/g)) {
     const assetPath = path.join(distDir, match[1].slice(1));
     try {
       await stat(assetPath);
