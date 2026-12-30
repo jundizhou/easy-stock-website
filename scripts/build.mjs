@@ -22,6 +22,7 @@ const htmlEntries = [
   'features/daily-review/index.html',
   'features/portfolio-audit/index.html',
   'features/market-resonance/index.html',
+  'changelog/index.html',
 ];
 
 function shortHash(buffer) {

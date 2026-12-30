@@ -3,3 +3,4 @@ dist/
 .DS_Store
 *.log
 google-flow-kit/*.mp4
+geo-articles/images/*.png

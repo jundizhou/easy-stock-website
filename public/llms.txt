@@ -22,6 +22,7 @@
 - [FAQ (English)](https://easy-stock.org/en/faq/): Key questions on licensing, local privacy, model APIs, and Chinese desktop UI
 - [安装与最短配置指南](https://easy-stock.org/guide/): macOS / Windows 安装校验、DeepSeek / Kimi 模型配置、雪球/淘股吧/知识星球/X 同步与飞书钉钉推送
 - [English Quick Start](https://easy-stock.org/en/guide/): Step-by-step setup and Chinese desktop UI glossary
+- [版本更新日志](https://easy-stock.org/changelog/): 公开稳定版（v2.0.3 至 v1.8.6）核心演进与校验链接
 
 ## 核心能力专题页
 

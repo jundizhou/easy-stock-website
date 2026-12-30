@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>版本更新日志（Changelog） — easy-stock A 股 AI 投研工作台</title>
+  <meta name="description" content="easy-stock 面向 A 股的 AI 投研工作台公开版本更新记录：涵盖 v2.0.3 分时四维共振与侧栏重构、v2.0.2 买方可视化仪表盘、v2.0.1 桌面端修复、v2.0.0 买方估值体系与 v1.8.6 涨跌停精度修正。">
+  <meta property="og:title" content="easy-stock 版本更新日志">
+  <meta property="og:description" content="持续迭代的 A 股 AI 投研工作台公开版本记录，附各版本 macOS 与 Windows 安装包链接。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://easy-stock.org/changelog/">
+  <meta property="og:image" content="https://easy-stock.org/images/readme-ai-dashboard-2026-12.webp">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://easy-stock.org/changelog/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://easy-stock.org/changelog/#webpage",
+        "url": "https://easy-stock.org/changelog/",
+        "name": "easy-stock 版本更新日志",
+        "description": "easy-stock A 股 AI 投研工作台公开稳定版发布记录（v2.0.3 至 v1.8.6）。",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-31",
+        "isPartOf": { "@id": "https://easy-stock.org/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "更新日志", "item": "https://easy-stock.org/changelog/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/compare/">对比聊天框</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/guide/">配置指南</a>
+        <a class="active" href="/changelog/">更新日志</a>
+        <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 v2.0.3</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回首页</a>
+        <a href="/compare/">对比通用大模型</a>
+        <a href="/faq/">完整常见问题</a>
+        <a href="/guide/">安装与配置指南</a>
+        <a href="/features/stock-research/">AI 个股估值与排雷</a>
+        <a href="/features/daily-review/">大 V 自动复盘与共识</a>
+        <a href="/features/portfolio-audit/">持仓四维体检与调仓</a>
+        <a href="/features/market-resonance/">资金共振与智能盯盘</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="版本目录">
+      <p class="guide-toc-title">版本历史</p>
+      <a href="#v2-0-3" class="active">v2.0.3（最新）</a>
+      <a href="#v2-0-2">v2.0.2</a>
+      <a href="#v2-0-1">v2.0.1</a>
+      <a href="#v2-0-0">v2.0.0</a>
+      <a href="#v1-8-6">v1.8.6</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>更新日志</span>
+      </nav>
+
+      <p class="eyebrow">CHANGELOG · 同步自 GitHub Releases</p>
+      <h1>easy-stock 版本更新日志</h1>
+      <p class="guide-lead">
+        记录公开稳定版的核心演进。升级前退出旧版本即可保留全部本机数据、研究报告与个人复盘日记；完整历史可查看 <a href="https://github.com/jundizhou/easy-stock/releases" target="_blank" rel="noopener">GitHub Releases ↗</a>。
+      </p>
+
+      <h2 id="v2-0-3">v2.0.3 · 2026-12-28（当前稳定版）</h2>
+      <ul>
+        <li><strong>盘中分时四维共振对比与自动同业扫描</strong>：行情工作区新增盘中分时四维共振分析，支持自动扫描全市场同业与关联标的，并将主要 A 股宽基指数纳入统一排序，盘中直观识别领涨、同频与资金共振方向。</li>
+        <li><strong>行情主源与批量连接池隔离</strong>：优化原始 K 线主链与后台批量行情连接池隔离，避免后台批量扫描抢占前台交互查询通道，提升行情与 K 线响应稳定性。</li>
+        <li><strong>桌面端侧边栏交互重构</strong>：默认窗口提升至 <code>1360×880</code>，导航按「AI 投研 / 市场与盯盘」清晰分组；选中工作区自动收窄为图标轨，悬停即以磨砂浮层滑出，支持 <code>⌘B / Ctrl+B</code> 快捷键切换。</li>
+      </ul>
+      <p><a href="https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3" target="_blank" rel="noopener">查看 v2.0.3 完整发布说明与 SHA256 校验 ↗</a></p>
+
+      <h2 id="v2-0-2">v2.0.2 · 2026-12-28</h2>
+      <ul>
+        <li><strong>AI 对话买方可视化仪表盘</strong>：新增 KPI 卡片、SOTP 分部估值拆解条与营收/利润拐点双轴图，在 AI 对话中提问个股自动锚定本机财务数据，并支持按会话粒度控制工具权限。</li>
+        <li><strong>全站 11 页界面与暗黑主题重构</strong>：补齐全局深浅双主题语义 Token，重构 AI 总控台、大 V 复盘、个股分析、持仓巡检、短线连板、游资心法与监控中心的信息层级与响应式布局。</li>
+      </ul>
+      <p><a href="https://github.com/jundizhou/easy-stock/releases/tag/v2.0.2" target="_blank" rel="noopener">查看 v2.0.2 发布说明 ↗</a></p>
+
+      <h2 id="v2-0-1">v2.0.1 · 2026-12-25</h2>
+      <ul>
+        <li><strong>修复桌面端 WebSocket 鉴权回归</strong>：放行打包客户端精确 <code>Origin: file://</code> 本地握手并保持跨站拦截不变，同时修复 Windows 下 Hermes 子进程 <code>PATH</code> 大小写去重。</li>
+        <li><strong>适配短线连板涨停池新版接口</strong>：支持新静态快照与动态接口双重兜底，恢复数据源健康探测与连板数据稳定拉取。</li>
+        <li><strong>优化总控台长标题显示</strong>：支持自动换行展示，避免盘面定调被省略号截断。</li>
+      </ul>
+      <p><a href="https://github.com/jundizhou/easy-stock/releases/tag/v2.0.1" target="_blank" rel="noopener">查看 v2.0.1 发布说明 ↗</a></p>
+
+      <h2 id="v2-0-0">v2.0.0 · 2026-12-24（买方估值与可靠性大版本）</h2>
+      <ul>
+        <li><strong>买方级个股深度研究与估值体系</strong>：引入 F10 分产品与地区毛利率、研发费用与资产负债表采集，程序确定性算死近 4 季单季拐点、<code>PS-TTM</code>、<code>EV/Sales</code>、净现金与同业中位数；按 5 类企业原型路由估值框架，深度模式新增最多 2 次严格遵循 <code>date &lt;= cutoff_at</code> 截止日门控的联网补证，并上线买方排雷清单。</li>
+        <li><strong>持仓巡检、大 V 复盘与总控台稳定性修复</strong>：支持异常重跑保留已完成片段、修复作者别名归并与持仓相关性计算、补齐巡检看门狗超时与取消能力。</li>
+        <li><strong>运行时与本机安全加固</strong>：内置双运行时升级至 Codex 与 Hermes 新版本，加固本机 API 来源校验、凭据隔离与桌面单实例锁，新增 AI 对话切页保活。</li>
+      </ul>
+      <p><a href="https://github.com/jundizhou/easy-stock/releases/tag/v2.0.0" target="_blank" rel="noopener">查看 v2.0.0 发布说明 ↗</a></p>
+
+      <h2 id="v1-8-6">v1.8.6 · 2026-12-20</h2>
+      <ul>
+        <li><strong>统一涨跌停价四舍五入精度</strong>：行情监控与筛选器采用统一精确口径，避免相差一分钱导致的误判。</li>
+        <li><strong>巡查简报历史数值显式标注</strong>：引用上次巡查读数强制标明「上次 / 较上次」，避免混淆历史与当前盘面。</li>
+        <li><strong>模型连接预设更新</strong>：优化 OpenAI、Anthropic 与 MiniMax 兼容通道的默认模型和思考强度配置。</li>
+      </ul>
+      <p><a href="https://github.com/jundizhou/easy-stock/releases/tag/v1.8.6" target="_blank" rel="noopener">查看 v1.8.6 发布说明 ↗</a></p>
+
+      <div class="cta-band">
+        <div>
+          <strong>升级到最新稳定版 v2.0.3</strong>
+          <p>Windows 支持应用内更新；macOS 退出旧版本后覆盖安装，本地数据自动保留。</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/#download">下载 v2.0.3</a>
+          <a class="btn btn-secondary btn-sm" href="/guide/">安装与校验指南</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/compare/">对比聊天框</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/guide/">配置指南</a>
+          <a href="/changelog/">更新日志</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。请独立决策并自担风险。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

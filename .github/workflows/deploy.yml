@@ -35,3 +35,8 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=easy-stock-website --branch=main
+
+      - name: Notify IndexNow (Bing / ChatGPT Search)
+        if: success() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: sleep 10 && node scripts/indexnow.mjs
