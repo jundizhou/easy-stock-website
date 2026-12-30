@@ -1,0 +1,65 @@
+// Zero-dependency local development & preview server.
+import http from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const useDist = process.argv.includes('--dist');
+const baseDir = useDist ? path.join(root, 'dist') : root;
+const port = Number(process.env.PORT || 4321);
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+};
+
+async function resolveFile(urlPath) {
+  const clean = decodeURIComponent(urlPath.split('?')[0]);
+  const candidates = [];
+  if (clean.endsWith('/')) {
+    candidates.push(path.join(baseDir, clean, 'index.html'));
+  } else {
+    candidates.push(path.join(baseDir, clean));
+    candidates.push(path.join(baseDir, clean, 'index.html'));
+  }
+  if (!useDist) {
+    candidates.push(path.join(root, 'public', clean));
+  }
+  for (const file of candidates) {
+    const resolved = path.resolve(file);
+    if (!resolved.startsWith(root)) continue;
+    try {
+      const info = await stat(resolved);
+      if (info.isFile()) return resolved;
+    } catch {
+      // continue
+    }
+  }
+  return null;
+}
+
+const server = http.createServer(async (req, res) => {
+  const target = await resolveFile(req.url || '/');
+  if (!target) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('404 Not Found');
+    return;
+  }
+  const ext = path.extname(target).toLowerCase();
+  res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+  res.end(await readFile(target));
+});
+
+server.listen(port, '127.0.0.1', () => {
+  console.log(`Serving ${useDist ? 'dist/' : 'source'} at http://127.0.0.1:${port}`);
+});

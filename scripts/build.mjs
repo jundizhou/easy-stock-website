@@ -1,0 +1,65 @@
+// Zero-dependency static site builder for easy-stock.org
+// Bundles hashed CSS/JS assets, copies public files, and verifies every local asset reference.
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const distDir = path.join(root, 'dist');
+const publicDir = path.join(root, 'public');
+
+const htmlEntries = [
+  'index.html',
+  'en/index.html',
+  'guide/index.html',
+  'en/guide/index.html',
+];
+
+function shortHash(buffer) {
+  return createHash('sha256').update(buffer).digest('hex').slice(0, 10);
+}
+
+await rm(distDir, { recursive: true, force: true });
+await mkdir(path.join(distDir, 'assets'), { recursive: true });
+await cp(publicDir, distDir, { recursive: true });
+
+// Hash & write CSS and JS assets for immutable edge caching
+const cssRaw = await readFile(path.join(root, 'src/styles/main.css'));
+const jsRaw = await readFile(path.join(root, 'src/scripts/main.js'));
+const cssName = `main.${shortHash(cssRaw)}.css`;
+const jsName = `main.${shortHash(jsRaw)}.js`;
+await writeFile(path.join(distDir, 'assets', cssName), cssRaw);
+await writeFile(path.join(distDir, 'assets', jsName), jsRaw);
+
+const missingAssets = [];
+
+for (const entry of htmlEntries) {
+  const srcPath = path.join(root, entry);
+  const outPath = path.join(distDir, entry);
+  let html = await readFile(srcPath, 'utf8');
+  html = html
+    .replaceAll('/src/styles/main.css', `/assets/${cssName}`)
+    .replaceAll('/src/scripts/main.js', `/assets/${jsName}`);
+
+  await mkdir(path.dirname(outPath), { recursive: true });
+  await writeFile(outPath, html, 'utf8');
+
+  // Verify local asset paths referenced in HTML exist in dist/
+  for (const match of html.matchAll(/(?:src|href)="(\/(?:images|fonts|assets)\/[^"?#]+)"/g)) {
+    const assetPath = path.join(distDir, match[1].slice(1));
+    try {
+      await stat(assetPath);
+    } catch {
+      missingAssets.push(`${entry} -> ${match[1]}`);
+    }
+  }
+}
+
+if (missingAssets.length > 0) {
+  console.error('Missing local assets:\n' + missingAssets.join('\n'));
+  process.exit(1);
+}
+
+console.log(`Built ${htmlEntries.length} pages to ${distDir}`);
+console.log(`Assets: /assets/${cssName}, /assets/${jsName}`);

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>easy-stock — Local Desktop AI Research Workbench for China A-Shares, HK Stocks &amp; ETFs</title>
+  <meta name="description" content="Local desktop AI research workbench for China A-shares, Hong Kong stocks, and ETFs. Deterministic financial math, archetype-routed valuation and SOTP, buy-side red flags, portfolio audits, and multi-platform post-market reviews.">
+  <meta property="og:title" content="easy-stock — Local Desktop AI Research Workbench">
+  <meta property="og:description" content="Deterministic financial math first, auditable AI research second. Download v2.0.3 for macOS and Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://easy-stock.org/en/">
+  <meta property="og:image" content="https://easy-stock.org/images/readme-ai-dashboard-2026-12.webp">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://easy-stock.org/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://easy-stock.org/">
+  <link rel="alternate" hreflang="en" href="https://easy-stock.org/en/">
+  <link rel="alternate" hreflang="x-default" href="https://easy-stock.org/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/" aria-label="easy-stock English home">
+        <img src="/images/logo.png" width="32" height="32" alt="">
+        <span class="brand-meta">
+          <span>easy-stock</span>
+          <span class="brand-sub">AI STOCK LAB</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#method">Methodology</a>
+        <a href="#workspaces">Workspaces</a>
+        <a href="#architecture">Local-First</a>
+        <a href="#download">Download v2.0.3</a>
+        <a href="/en/guide/">Quick Start</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg class="icon-sun" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-pill" href="/" hreflang="zh-CN" lang="zh-CN" aria-label="切换到简体中文">中文</a>
+        <a class="icon-btn" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm header-cta" href="#download">Download</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="Mobile navigation">
+        <a href="#method">Methodology</a>
+        <a href="#workspaces">Workspaces</a>
+        <a href="#architecture">Local-First</a>
+        <a href="#download">Download v2.0.3</a>
+        <a href="/en/guide/">English Quick Start</a>
+        <a href="/" lang="zh-CN">简体中文版</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-center">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>v2.0.3 Stable · China A-Shares, HK Stocks &amp; ETFs · macOS &amp; Windows</span>
+          </div>
+          <h1>Deterministic math first.<br><span class="gradient-text">Auditable AI research second.</span></h1>
+          <p class="hero-lead">
+            Unite market themes, limit-up ladders, buy-side valuation and red-flag research, multi-platform post-market reviews, and portfolio audits in one local desktop app — with data kept on your machine and every conclusion linked back to primary sources.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#download">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download v2.0.3
+            </a>
+            <a class="btn btn-secondary" href="/en/guide/">English Quick Start →</a>
+            <a class="btn btn-ghost" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          <p class="hero-subnote">All runtimes bundled (no Go / Node / Python setup) · Desktop UI is primarily Chinese · Quantitative Preview needs no API key</p>
+
+          <div class="trust-strip">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Local SQLite archive</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Bring your own model API</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Source-available (Non-Commercial)</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Research only · Never places orders</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="app-window">
+            <div class="window-bar">
+              <div class="window-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="hero-view-tabs" role="tablist" aria-label="Switch hero preview">
+                <button type="button" class="hero-view-tab active" role="tab" aria-selected="true" data-hero-view="dashboard">AI Cockpit</button>
+                <button type="button" class="hero-view-tab" role="tab" aria-selected="false" data-hero-view="canvas">Valuation Canvas</button>
+                <button type="button" class="hero-view-tab" role="tab" aria-selected="false" data-hero-view="research">Stock Research</button>
+              </div>
+              <span class="window-hint">Click image to zoom</span>
+            </div>
+            <div class="window-viewport">
+              <img
+                src="/images/readme-ai-dashboard-2026-12.webp"
+                width="2560" height="1600"
+                data-hero-img="dashboard"
+                data-lightbox
+                data-caption="AI Cockpit: scheduled market patrols, verified narrative summaries, sentiment curves, and portfolio health at a glance (historical UI example)."
+                alt="easy-stock AI Cockpit workspace"
+              >
+              <img
+                src="/images/readme-ai-chat-2026-12.webp"
+                width="2560" height="1600"
+                loading="lazy"
+                hidden
+                data-hero-img="canvas"
+                data-lightbox
+                data-caption="Local AI Chat & Buy-Side Canvas: SOTP valuation breakdown, revenue/margin inflection charts, and scenario checks (historical UI example)."
+                alt="easy-stock local AI chat valuation canvas"
+              >
+              <img
+                src="/images/readme-stock-analysis-2026-12.webp"
+                width="2560" height="1600"
+                loading="lazy"
+                hidden
+                data-hero-img="research"
+                data-lightbox
+                data-caption="Stock, HK & ETF Research: deterministic F10 margins, 4-quarter inflections, archetype valuation, and red-flag checks (historical UI example)."
+                alt="easy-stock stock research screen"
+              >
+            </div>
+            <div class="window-caption">
+              <span data-hero-caption>AI Cockpit: scheduled market patrols, verified narrative summaries, sentiment curves, and portfolio health at a glance (historical UI example).</span>
+              <span>v2.0.3 · Chinese App UI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">METHODOLOGY · WHY NOT PASTE SNIPPETS INTO A CHATBOT</p>
+          <h2>Deterministic code for the numbers. AI for structured verification.</h2>
+          <p>Quotes, F10 segment margins, filings, and local commentator reviews live across separate terminals and platforms. easy-stock runs deterministic financial math locally first, then asks your model to cross-check both sides of a thesis.</p>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="pipeline-card">
+            <span class="pipeline-num">STEP 01</span>
+            <h3>Compute Hard Metrics</h3>
+            <p>Pulls multi-period financials, F10 segment margins, R&amp;D ratios, 4-quarter single-quarter inflections, net cash, and peer medians deterministically.</p>
+          </article>
+          <article class="pipeline-card">
+            <span class="pipeline-num">STEP 02</span>
+            <h3>Route Valuation Archetypes</h3>
+            <p>Routes across 5 company archetypes — using <code>PS / EV-Sales</code> and SOTP for high-R&amp;D growth names, and <code>PE / PB</code> plus yield for mature earners.</p>
+          </article>
+          <article class="pipeline-card">
+            <span class="pipeline-num">STEP 03</span>
+            <h3>Check Red Flags &amp; Sources</h3>
+            <p>Separates supporting facts, counterevidence, invalidation triggers, and inventory/cash-flow red flags — with cutoff-gated web verification in Deep mode.</p>
+          </article>
+          <article class="pipeline-card">
+            <span class="pipeline-num">STEP 04</span>
+            <h3>Audit the Full Portfolio</h3>
+            <p>Reuses valid 24h reports across mixed A-share, HK, and ETF holdings, checks correlation/concentration, and compares original vs. proposed weights.</p>
+          </article>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <span class="compare-tag muted">Generic Chatbot Workflow</span>
+            <h3>Manual copy-paste, unverified numbers</h3>
+            <ul class="compare-list">
+              <li><span class="mark-no">✕</span><span>Slow manual gathering across quote apps, filings, Xueqiu, TaoGuba, and WeChat.</span></li>
+              <li><span class="mark-no">✕</span><span>Prone to hallucinated figures, stale periods, or naive static-PE comparisons.</span></li>
+              <li><span class="mark-no">✕</span><span>One-sided commentary without counterevidence, invalidation rules, or source timestamps.</span></li>
+              <li><span class="mark-no">✕</span><span>Single-ticker chats miss portfolio concentration and cross-holding correlation risk.</span></li>
+            </ul>
+          </div>
+          <div class="compare-card highlight">
+            <span class="compare-tag brand">easy-stock Local Workbench</span>
+            <h3>Verifiable evidence, repeatable workflow</h3>
+            <ul class="compare-list">
+              <li><span class="mark-yes">✓</span><span>Automated data ingestion &amp; multi-platform review archiving stored in local SQLite.</span></li>
+              <li><span class="mark-yes">✓</span><span>Go engine calculates quarterly inflections, PS-TTM, EV/Sales, and peer medians before AI runs.</span></li>
+              <li><span class="mark-yes">✓</span><span>Structured thesis, opposing evidence, red-flag checklist, and verifiable source timestamps.</span></li>
+              <li><span class="mark-yes">✓</span><span>Four-dimensional portfolio audit with locked exposure boundaries — never places orders.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspaces" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">WORKSPACES · SIX INTEGRATED MODULES</p>
+          <h2>Built for pre-market, intraday, and post-market research.</h2>
+          <p>Select a module to inspect real v2.0.3 desktop screenshots (Chinese interface). Click any screenshot to open full-screen zoom.</p>
+        </div>
+
+        <div class="workspace-shell">
+          <div class="workspace-nav" role="tablist" aria-label="Workspace switcher">
+            <button type="button" class="ws-tab active" role="tab" aria-selected="true" data-ws-target="ws-stock">
+              <div class="ws-tab-top"><span class="ws-tab-title">Stock, HK &amp; ETF Research</span><span class="ws-tab-badge">Buy-Side</span></div>
+              <p class="ws-tab-desc">Deterministic math, 5 valuation archetypes, SOTP, and red-flag checklists</p>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-review">
+              <div class="ws-tab-top"><span class="ws-tab-title">Post-Market Review &amp; Consensus</span><span class="ws-tab-badge">Multi-Source</span></div>
+              <p class="ws-tab-desc">Xueqiu, TaoGuba, Knowledge Planet, WeChat, and X archiving + daily consensus</p>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-portfolio">
+              <div class="ws-tab-top"><span class="ws-tab-title">Portfolio Audit &amp; Rebalancing</span><span class="ws-tab-badge">4D Scoring</span></div>
+              <p class="ws-tab-desc">Mixed A-share/HK/ETF portfolio audit and paired weight comparison</p>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-market">
+              <div class="ws-tab-top"><span class="ws-tab-title">Limit-Up Ladder &amp; Theme Radar</span><span class="ws-tab-badge">Microstructure</span></div>
+              <p class="ws-tab-desc">Sentiment curves, promotion rates, mainline breadth, and theme candles</p>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-cockpit">
+              <div class="ws-tab-top"><span class="ws-tab-title">AI Cockpit &amp; Scheduled Patrols</span><span class="ws-tab-badge">Intraday</span></div>
+              <p class="ws-tab-desc">Session-aware patrols, capital flow shifts, and actionable risk alerts</p>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-chat">
+              <div class="ws-tab-top"><span class="ws-tab-title">Local AI Chat &amp; Wisdom Library</span><span class="ws-tab-badge">Dual Runtime</span></div>
+              <p class="ws-tab-desc">Bundled Hermes &amp; Codex runtimes, valuation canvases, Skills, and MCP tools</p>
+            </button>
+          </div>
+
+          <div class="workspace-panels">
+            <div class="ws-panel" id="ws-stock" role="tabpanel">
+              <div class="ws-panel-head">
+                <div>
+                  <h3>A-Share, Hong Kong Stock &amp; ETF Research</h3>
+                  <p class="ws-panel-lead">Configure research purpose (Observe / New Position / Holding), horizon, and depth — Quantitative Preview runs with zero model calls; Quick, Standard, and Deep expand progressively.</p>
+                </div>
+              </div>
+              <div class="ws-shot-frame">
+                <img src="/images/readme-stock-analysis-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="Stock research screen showing thesis, deterministic financial baseline, valuation routing, and red-flag checks." alt="Stock research screen">
+              </div>
+              <div class="ws-points">
+                <div class="ws-point"><strong>Deterministic Baseline</strong><span>Computes 4-quarter inflections, F10 margins, R&amp;D trends, PS-TTM, EV/Sales, and net cash first.</span></div>
+                <div class="ws-point"><strong>Archetype Valuation</strong><span>Matches high-R&amp;D growth companies to PS/SOTP and mature businesses to PE/PB &amp; yield.</span></div>
+                <div class="ws-point"><strong>Cutoff-Gated Deep Search</strong><span>Deep mode permits up to 2 sandboxed web checks strictly gated to <code>date &lt;= cutoff_at</code>.</span></div>
+              </div>
+            </div>
+
+            <div class="ws-panel" id="ws-review" role="tabpanel" hidden>
+              <div class="ws-panel-head">
+                <div>
+                  <h3>Automated Post-Market Review &amp; Daily Consensus</h3>
+                  <p class="ws-panel-lead">Sync followed Xueqiu, TaoGuba, Knowledge Planet (via bundled <code>zsxq-cli</code>), X profiles, and WeChat links locally, then distill cross-author consensus and disagreements.</p>
+                </div>
+                <div class="subview-switch" data-subview-group>
+                  <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="rev-diary">Review Diary</button>
+                  <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="rev-consensus">Daily Consensus</button>
+                </div>
+              </div>
+              <div class="ws-shot-frame">
+                <img src="/images/readme-auto-review-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="rev-diary" data-lightbox data-caption="Review Diary: multi-platform article syncing, local cleaning, and AI thesis extraction." alt="Review diary interface">
+                <img src="/images/readme-daily-consensus-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="rev-consensus" data-lightbox data-caption="Daily Consensus: four-layer market frame, disagreements, and next-session verification playbook." alt="Daily consensus interface">
+              </div>
+              <div class="ws-points">
+                <div class="ws-point"><strong>Local Full-Text Archive</strong><span>Browser bridges and official CLI sync posts cleanly without manual cookie copying.</span></div>
+                <div class="ws-point"><strong>Consensus &amp; Disagreements</strong><span>Highlights shared themes, conflicting views, and verifiable next-session conditions.</span></div>
+                <div class="ws-point"><strong>Calendar-Aware Push</strong><span>Schedules runs on the Shenzhen Exchange calendar and pushes Markdown digests to Feishu/DingTalk.</span></div>
+              </div>
+            </div>
+
+            <div class="ws-panel" id="ws-portfolio" role="tabpanel" hidden>
+              <div class="ws-panel-head">
+                <div>
+                  <h3>Portfolio Inspection &amp; Paired Rebalancing</h3>
+                  <p class="ws-panel-lead">Save multiple mixed A-share, HK, and ETF portfolios (up to 10 positions per plan), reusing valid 24h stock reports to audit portfolio-level risks.</p>
+                </div>
+                <div class="subview-switch" data-subview-group>
+                  <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="port-inspect">Inspection</button>
+                  <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="port-opt">Rebalancing</button>
+                </div>
+              </div>
+              <div class="ws-shot-frame">
+                <img src="/images/readme-portfolio-inspection-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="port-inspect" data-lightbox data-caption="Portfolio Inspection: fixed-weight 4D scores, theme concentration, and per-holding evidence." alt="Portfolio inspection screen">
+                <img src="/images/readme-portfolio-optimization-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="port-opt" data-lightbox data-caption="Rebalancing Comparison: paired evaluation of current vs. proposed weights under locked exposure bounds." alt="Portfolio rebalancing comparison screen">
+              </div>
+              <div class="ws-points">
+                <div class="ws-point"><strong>Fixed 4D Weighting</strong><span>Holding Thesis 35% · Structure 25% · Risk Management 25% · Strategy Fit 15%.</span></div>
+                <div class="ws-point"><strong>Correlation &amp; Concentration</strong><span>Surfaces overlapping sector bets, high cross-correlation, and single-name drawdown exposure.</span></div>
+                <div class="ws-point"><strong>Research Only</strong><span>Locks total equity/cash bounds during comparison and never executes live trades.</span></div>
+              </div>
+            </div>
+
+            <div class="ws-panel" id="ws-market" role="tabpanel" hidden>
+              <div class="ws-panel-head">
+                <div>
+                  <h3>Limit-Up Ladder &amp; Trend Theme Radar</h3>
+                  <p class="ws-panel-lead">Read China's market microstructure first — from consecutive limit-up ladders and sentiment cycles to mainline theme strength and index candlesticks.</p>
+                </div>
+                <div class="subview-switch" data-subview-group>
+                  <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="mkt-ladder">Limit-Up Ladder</button>
+                  <button type="button" class="subview-btn" aria-pressed="false" data-subview-target="mkt-theme">Theme Radar</button>
+                </div>
+              </div>
+              <div class="ws-shot-frame">
+                <img src="/images/readme-short-term-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="mkt-ladder" data-lightbox data-caption="Limit-Up Ladder: sentiment timeline, promotion rates, prior-session follow-through, and tier board." alt="Limit-up ladder screen">
+                <img src="/images/readme-theme-radar-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="mkt-theme" data-lightbox data-caption="Theme Radar: mainline strength ranking, leadership ladders, and daily/weekly/monthly theme candlesticks." alt="Theme radar screen">
+              </div>
+              <div class="ws-points">
+                <div class="ws-point"><strong>Sentiment Cycle Curve</strong><span>Maps expansion, repair, divergence, and contraction phases across trading sessions.</span></div>
+                <div class="ws-point"><strong>Theme Index Candles</strong><span>Tracks equal-weight theme indices alongside constituent stock leadership tiers.</span></div>
+                <div class="ws-point"><strong>Watchlist Alerts</strong><span>Pairs with Monitoring Center for anomaly radar and stop-loss / take-profit rules.</span></div>
+              </div>
+            </div>
+
+            <div class="ws-panel" id="ws-cockpit" role="tabpanel" hidden>
+              <div class="ws-panel-head">
+                <div>
+                  <h3>AI Cockpit &amp; Session-Aware Patrols</h3>
+                  <p class="ws-panel-lead">Get a unified market and portfolio briefing as soon as you open the app, with automated pre-market, intraday, and post-market patrol snapshots.</p>
+                </div>
+              </div>
+              <div class="ws-shot-frame">
+                <img src="/images/readme-ai-dashboard-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI Cockpit unifying verified narratives, patrol history, sentiment curves, and portfolio health." alt="AI Cockpit screen">
+              </div>
+              <div class="ws-points">
+                <div class="ws-point"><strong>Fact-Checked Narratives</strong><span>Summarizes only loaded objective snapshots with explicit data provenance and timestamps.</span></div>
+                <div class="ws-point"><strong>Actionable Risk Queue</strong><span>Highlights elevated portfolio risks, breadth deterioration, and broken limit-up streaks.</span></div>
+                <div class="ws-point"><strong>Multi-Source Resilience</strong><span>Monitors all 6 market data adapters with automatic fallback when an upstream source degrades.</span></div>
+              </div>
+            </div>
+
+            <div class="ws-panel" id="ws-chat" role="tabpanel" hidden>
+              <div class="ws-panel-head">
+                <div>
+                  <h3>Local AI Chat (Hermes + Codex) &amp; Trading Wisdom</h3>
+                  <p class="ws-panel-lead">Bundles both Hermes and Codex runtimes with shared model profiles, reasoning controls, local Skills, MCP tools, and interactive buy-side valuation canvases.</p>
+                </div>
+              </div>
+              <div class="ws-shot-frame">
+                <img src="/images/readme-ai-chat-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="Local AI Chat featuring visual SOTP valuation canvas, charts, Skills, and MCP tools." alt="Local AI chat workspace">
+              </div>
+              <div class="ws-points">
+                <div class="ws-point"><strong>Dual Agent Runtimes</strong><span>Switch between bundled Hermes and Codex runtimes while keeping all history on your disk.</span></div>
+                <div class="ws-point"><strong>Visual Valuation Canvas</strong><span>Renders SOTP breakdowns, inflection charts, and bear/base/bull cards exportable as images.</span></div>
+                <div class="ws-point"><strong>Extensible Skills &amp; MCP</strong><span>Add custom local research Skills or connect local MCP servers for domain workflows.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">LOCAL-FIRST &amp; ECOSYSTEM</p>
+          <h2>Your disk. Your model keys. Your rules.</h2>
+          <p>No cloud account required and no third-party custody of your watchlists, portfolios, or credentials.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Local Desktop Architecture</h3>
+            <p>Electron desktop shell bundling a Go backend and SQLite database, hardened with single-instance locking, local origin checks, and credential isolation.</p>
+            <div class="chip-row">
+              <span class="chip">Go + SQLite</span>
+              <span class="chip">Electron + React</span>
+              <span class="chip">Zero Cloud Account</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+            </div>
+            <h3>Bring Your Own Model API (BYOK)</h3>
+            <p>Connect your preferred provider directly and pay your provider's standard API rates. Market Overview, Theme Radar, Limit-Up Ladder, and Quantitative Preview require no key.</p>
+            <div class="chip-row">
+              <span class="chip">OpenAI</span>
+              <span class="chip">Anthropic</span>
+              <span class="chip">DeepSeek</span>
+              <span class="chip">Kimi / Qwen</span>
+              <span class="chip">OpenAI-Compatible</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">DOWNLOAD · VERIFIED BASELINE v2.0.3</p>
+          <h2>Download easy-stock for Desktop</h2>
+          <p>Self-contained installers (~585–600 MB) bundling Go, Hermes, Codex, and <code>zsxq-cli</code>. No developer toolchain needed.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card" data-os="macos-arm64">
+            <span class="dl-rec-badge">Recommended</span>
+            <div>
+              <h3 class="dl-platform">macOS · Apple Silicon</h3>
+              <p class="dl-arch">For M1, M2, M3 &amp; M4 Macs</p>
+              <div class="dl-file">easy-stock-v2.0.3-macos-arm64.dmg</div>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-arm64.dmg">Download macOS ARM64 ↓</a>
+          </div>
+
+          <div class="dl-card" data-os="macos-x64">
+            <span class="dl-rec-badge">Recommended</span>
+            <div>
+              <h3 class="dl-platform">macOS · Intel</h3>
+              <p class="dl-arch">For Intel-based Macs</p>
+              <div class="dl-file">easy-stock-v2.0.3-macos-x64.dmg</div>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-x64.dmg">Download macOS Intel ↓</a>
+          </div>
+
+          <div class="dl-card" data-os="windows">
+            <span class="dl-rec-badge">Recommended</span>
+            <div>
+              <h3 class="dl-platform">Windows · x64</h3>
+              <p class="dl-arch">Windows 10 / 11 (64-bit) with in-app updates</p>
+              <div class="dl-file">easy-stock-v2.0.3-windows-x64-setup.exe</div>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-windows-x64-setup.exe">Download Windows Setup ↓</a>
+          </div>
+        </div>
+
+        <div class="dl-meta-bar">
+          <div class="dl-links">
+            <a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a>
+            <a href="https://github.com/jundizhou/easy-stock/releases/latest" target="_blank" rel="noopener">Latest GitHub Release ↗</a>
+            <a href="https://gitee.com/zhoujundi/easy-stock/releases" target="_blank" rel="noopener">Gitee Mirror ↗</a>
+            <a href="/en/guide/">English Quick Start →</a>
+          </div>
+          <div class="hash-box">
+            <span>shasum -a 256 ./easy-stock-v2.0.3-macos-arm64.dmg</span>
+            <button type="button" class="copy-btn" data-copy-text="shasum -a 256 ./easy-stock-v2.0.3-macos-arm64.dmg" data-copied-label="Copied">Copy command</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">FAQ</p>
+          <h2>Before you download</h2>
+        </div>
+
+        <div class="faq-wrap">
+          <details class="faq-item" open>
+            <summary>Is the desktop app available in English?</summary>
+            <div class="faq-body">
+              The desktop interface is primarily Chinese because it targets China A-shares, Hong Kong stocks, and localized Chinese market data sources. This website, the <a href="/en/guide/">English Quick Start</a>, and the repository documentation include step-by-step UI translations to help English speakers navigate setup.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is easy-stock free and open source?</summary>
+            <div class="faq-body">
+              The code is <strong>source-available</strong> under <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a> (not OSI open source). Personal learning, research, and non-commercial uses are permitted for free; any commercial use requires separate written permission from the copyright holder. AI calls use your own model API key and are billed directly by your provider.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it support US stocks or automated trading?</summary>
+            <div class="faq-body">
+              No. Research focuses on mainland China A-shares, Hong Kong stocks, and ETFs. The app is strictly a local research and information-organization workbench — it never connects to a broker and never places orders.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/en/">
+            <img src="/images/logo.png" width="30" height="30" alt="">
+            <span>easy-stock</span>
+          </a>
+          <p>Local desktop AI research workbench for China A-shares, Hong Kong stocks, and ETFs. Deterministic math first, auditable AI reasoning second.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#method">Methodology</a></li>
+            <li><a href="#workspaces">Workspaces</a></li>
+            <li><a href="#architecture">Local-First</a></li>
+            <li><a href="#download">Download v2.0.3</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="/en/guide/">English Quick Start</a></li>
+            <li><a href="/guide/">中文安装与配置指南</a></li>
+            <li><a href="https://github.com/jundizhou/easy-stock/blob/main/README_EN.md" target="_blank" rel="noopener">GitHub README ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://gitee.com/zhoujundi/easy-stock" target="_blank" rel="noopener">Gitee Mirror ↗</a></li>
+            <li><a href="https://github.com/jundizhou/easy-stock/issues/new/choose" target="_blank" rel="noopener">Issues &amp; Feedback ↗</a></li>
+            <li><a href="/" lang="zh-CN">简体中文官网</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 easy-stock · License: <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener" style="text-decoration:underline">PolyForm Noncommercial License 1.0.0</a></div>
+        <div>Disclaimer: For research, learning, and information organization only. Never places orders and is not investment advice or a promise of returns. Market data, third-party articles, and AI outputs can be delayed, incomplete, or inaccurate — verify against primary filings and make independent decisions.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

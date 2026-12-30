@@ -1,0 +1,12 @@
+{
+  "name": "easy-stock-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official bilingual website for easy-stock (easy-stock.org)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/dev.mjs --dist"
+  }
+}

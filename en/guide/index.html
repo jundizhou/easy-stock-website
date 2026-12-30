@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Quick Start — easy-stock</title>
+  <meta name="description" content="Install easy-stock v2.0.3 on macOS or Windows, explore zero-key market modules, connect your own model API, and navigate the Chinese UI.">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://easy-stock.org/en/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://easy-stock.org/guide/">
+  <link rel="alternate" hreflang="en" href="https://easy-stock.org/en/guide/">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/">
+        <img src="/images/logo.png" width="32" height="32" alt="">
+        <span class="brand-meta">
+          <span>easy-stock</span>
+          <span class="brand-sub">AI STOCK LAB</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/#workspaces">Workspaces</a>
+        <a href="/en/#download">Download v2.0.3</a>
+        <a class="active" href="/en/guide/">Quick Start</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-pill" href="/guide/" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/en/#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="Guide navigation">
+      <p class="guide-toc-title">On this page</p>
+      <a href="#install" class="active">1. Download &amp; Install</a>
+      <a href="#no-key">2. Explore Without a Key</a>
+      <a href="#connect-api">3. Connect a Model API</a>
+      <a href="#ui-glossary">4. Chinese UI Glossary</a>
+      <a href="#first-task">5. First Research Task</a>
+    </aside>
+
+    <article class="guide-article">
+      <p class="eyebrow">ENGLISH QUICK START · VERIFIED AGAINST v2.0.3</p>
+      <h1>Run your first research task</h1>
+      <p class="guide-lead">
+        Desktop installers bundle the Go backend, Hermes and Codex runtimes, and <code>zsxq-cli</code> — no Go, Node.js, or Python installation is required. All data stays on your local disk.
+      </p>
+
+      <div class="callout">
+        <strong>Language note:</strong> The desktop UI is primarily Chinese because it targets China A-shares, Hong Kong stocks, and localized Chinese financial sources. Use the glossary below to navigate settings and workspaces quickly.
+      </div>
+
+      <h2 id="install">1. Download &amp; Verify v2.0.3</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Installer</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>macOS Apple Silicon</td><td><a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-arm64.dmg"><code>easy-stock-v2.0.3-macos-arm64.dmg</code></a></td><td>Drag to Applications</td></tr>
+            <tr><td>macOS Intel</td><td><a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-macos-x64.dmg"><code>easy-stock-v2.0.3-macos-x64.dmg</code></a></td><td>Drag to Applications</td></tr>
+            <tr><td>Windows x64</td><td><a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/easy-stock-v2.0.3-windows-x64-setup.exe"><code>easy-stock-v2.0.3-windows-x64-setup.exe</code></a></td><td>Supports in-app updates</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Verify installer checksums against <a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>:</p>
+      <pre><code># macOS
+shasum -a 256 ./easy-stock-v2.0.3-macos-arm64.dmg
+
+# Windows PowerShell
+Get-FileHash -Algorithm SHA256 .\easy-stock-v2.0.3-windows-x64-setup.exe</code></pre>
+
+      <h2 id="no-key">2. Explore Immediately Without an API Key</h2>
+      <p>Before adding any model key, you can open and inspect:</p>
+      <ul>
+        <li><strong>行情总览</strong> (Market Overview): core indices, news flashes, sector flows, and filings.</li>
+        <li><strong>趋势题材</strong> (Theme Radar) &amp; <strong>短线连板</strong> (Limit-Up Ladder): market breadth, sentiment cycles, and theme candlesticks.</li>
+        <li><strong>个股分析 → 量化速览</strong> (Quantitative Preview): deterministic financial ratios, quarterly inflections, and valuation benchmarks with zero AI calls.</li>
+      </ul>
+
+      <h2 id="connect-api">3. Connect Your Own Model API</h2>
+      <ol>
+        <li>Open <strong>系统设置</strong> (System Settings) in the bottom-left sidebar.</li>
+        <li>Navigate to <strong>Hermes 模型运行时</strong> (Hermes Model Runtime) and click <strong>新增配置</strong> (Add Configuration).</li>
+        <li>Choose your provider (OpenAI, Anthropic, DeepSeek, Kimi, Qwen, MiniMax, or OpenAI-Compatible), paste your API key, and select a model.</li>
+        <li>Click <strong>保存并测试连接</strong> (Save &amp; Test Connection) until the green status confirms availability.</li>
+      </ol>
+
+      <h2 id="ui-glossary">4. Key Chinese UI Labels</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Chinese Label</th><th>English Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>AI 总控台</code></td><td>AI Cockpit (scheduled patrols &amp; summary dashboard)</td></tr>
+            <tr><td><code>大V复盘日记</code></td><td>Post-Market Review Diary (multi-platform syncing &amp; daily consensus)</td></tr>
+            <tr><td><code>个股分析</code></td><td>Stock, HK &amp; ETF Research</td></tr>
+            <tr><td><code>持仓AI巡检</code></td><td>Portfolio AI Inspection &amp; Rebalancing Comparison</td></tr>
+            <tr><td><code>AI 对话</code></td><td>Local AI Chat (Hermes / Codex + visual valuation canvas)</td></tr>
+            <tr><td><code>监控中心</code> / <code>短线连板</code> / <code>趋势题材</code></td><td>Monitoring Center / Limit-Up Ladder / Theme Radar</td></tr>
+            <tr><td><code>系统设置</code></td><td>System Settings (API keys, sources, notifications, logs)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="first-task">5. Run Your First Research Workflow</h2>
+      <p>Open <strong>个股分析</strong>, enter a 6-digit China A-share ticker (e.g., <code>600519</code>), a 5-digit Hong Kong ticker (e.g., <code>00700</code>), or an ETF ticker, choose your horizon and depth, and start the analysis. Inspect the thesis, opposing evidence, red-flag checklist, and linked source timestamps.</p>
+      <p>For the full English guide with extended troubleshooting, see <a href="https://github.com/jundizhou/easy-stock/blob/main/docs/quick-start.en.md" target="_blank" rel="noopener">docs/quick-start.en.md on GitHub ↗</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div><a href="/en/">← Back to easy-stock Home</a> · <a href="/guide/" lang="zh-CN">中文安装与配置指南</a></div>
+        <div>Disclaimer: Research and information organization only. Never places orders and is not investment advice.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
