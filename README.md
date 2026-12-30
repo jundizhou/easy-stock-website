@@ -17,12 +17,9 @@ npm run build     # 生成带内容哈希的生产静态产物到 dist/
 npm run preview   # 预览 dist/ 生产构建
 ```
 
-## Cloudflare Pages 部署配置
+## 自动部署（GitHub Actions → Cloudflare Pages）
 
-- **Framework preset**: `None`
-- **Build command**: `npm run build`
-- **Build output directory**: `dist`
-- **Production branch**: `main`
+仓库已配置 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)。每次推送到 `main` 分支，GitHub Actions 会自动执行 `npm run build` 并将 `dist/` 发布到 Cloudflare Pages 项目 `easy-stock-website`（绑定域名 `https://easy-stock.org`）。
 
 ## 升级安装包版本
 
