@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>easy-stock — A 股、港股与 ETF 本地桌面投研工具</title>
-  <meta name="description" content="把行情共振、国家队 ETF、盯盘预警、财报排雷、大 V 复盘、21 位游资心法与持仓体检收进一款本地桌面软件。支持 macOS 与 Windows。">
-  <meta property="og:title" content="easy-stock — A 股、港股与 ETF 本地桌面投研工具">
-  <meta property="og:description" content="11 大本地工作区、16 项市场资金视图，数据留在硬盘，每条结论可点回原文和财报。下载 v2.0.3 桌面版。">
+  <title>easy-stock — 面向 A 股的 AI 投研工作台</title>
+  <meta name="description" content="面向 A 股的 AI 投研工作台：先由程序算清财报拐点、估值基准与 16 项市场资金共振数据，再由 AI 完成个股排雷、大 V 复盘共识、持仓四维巡检与买方估值看板。全本机运行，数据与密钥留在本机。">
+  <meta property="og:title" content="easy-stock — 面向 A 股的 AI 投研工作台">
+  <meta property="og:description" content="先算清事实、再交叉核验的 A 股 AI 投研工作台。涵盖 AI 个股估值排雷、大 V 每日共识、持仓四维体检与 16 项市场资金共振视图。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://easy-stock.org/">
-  <meta property="og:image" content="https://easy-stock.org/video/intro-poster.webp?v=flowfull20261230">
+  <meta property="og:image" content="https://easy-stock.org/video/intro-poster.webp?v=ashareai20261230">
   <meta name="theme-color" content="#faf9f6">
   <link rel="canonical" href="https://easy-stock.org/">
   <link rel="alternate" hreflang="zh-CN" href="https://easy-stock.org/">
@@ -35,7 +35,7 @@
 
       <nav class="nav-links" aria-label="主导航">
         <a href="#intro-video">产品演示</a>
-        <a href="#workspaces">功能界面</a>
+        <a href="#workspaces">AI 投研界面</a>
         <a href="#capabilities">完整能力</a>
         <a href="#download">下载</a>
         <a href="/guide/">配置指南</a>
@@ -48,7 +48,7 @@
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
-        <a class="btn btn-primary btn-sm header-cta" href="#download">下载桌面版</a>
+        <a class="btn btn-primary btn-sm header-cta" href="#download">下载客户端</a>
         <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -57,8 +57,8 @@
 
     <div class="mobile-drawer" data-mobile-drawer>
       <nav aria-label="移动端菜单">
-        <a href="#intro-video">中文解说短片</a>
-        <a href="#workspaces">九大核心界面（12 张实机图）</a>
+        <a href="#intro-video">A 股 AI 投研中文解说</a>
+        <a href="#workspaces">九大 AI 投研与看盘界面</a>
         <a href="#capabilities">完整功能清单</a>
         <a href="#download">下载 v2.0.3</a>
         <a href="/guide/">安装与配置指南</a>
@@ -73,18 +73,18 @@
     <section class="hero">
       <div class="container">
         <div class="hero-top">
-          <p class="hero-meta">v2.0.3 · macOS / Windows · 面向 A 股、港股与 ETF · 11 大本地工作区</p>
-          <h1>把散在各处的行情、财报、盯盘和大 V 复盘，收进一个本地桌面软件。</h1>
+          <p class="hero-meta">v2.0.3 · A 股 AI 投研工作台 · macOS / Windows 本机运行</p>
+          <h1>面向 A 股的 AI 投研工作台。</h1>
           <p class="hero-lead">
-            从 16 项市场资金视图（国家队 ETF、盘中/日 K 四维共振、龙虎榜、两融与期指多空）到智能雷达盯盘、个股财报估值排雷、多平台大 V 共识、持仓四维体检与 21 位游资心法库——先由本机程序把客观指标和原文算清存好，再交给你自己的大模型交叉核验。
+            把个股买方估值与排雷、多平台大 V 每日共识、持仓四维体检与调仓推演，连同 16 项市场资金共振视图和智能雷达盯盘放进同一套 AI 投研流程。程序先算清财报与盘面事实，再交给你的大模型做拆解、反证与推演，每条结论都能点回财报和原文。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#download">下载 v2.0.3 安装包</a>
-            <a class="btn btn-secondary" href="#capabilities">查看完整功能清单</a>
+            <a class="btn btn-primary" href="#download">下载 v2.0.3 开始 AI 投研</a>
+            <a class="btn btn-secondary" href="#capabilities">查看完整能力清单</a>
             <a class="btn btn-secondary" href="/guide/">配置指南</a>
           </div>
           <p class="hero-footnote">
-            安装包自带全部运行时，无需配置 Go / Node / Python。行情总览、盘中共振、监控中心、短线连板、趋势题材、游资心法原文与个股量化速览不填 API Key 也能直接用。仅辅助研究，绝不自动下单。
+            开箱即用，无需配置开发环境；数据、持仓与模型密钥全留本机硬盘。行情共振、国家队资金观察、监控中心、连板题材、21 位游资心法原文与个股量化速览免 API Key 即可直接体验。仅辅助研究，绝不自动下单。
           </p>
         </div>
 
@@ -95,111 +95,133 @@
               data-intro-video
               playsinline
               preload="none"
-              poster="/video/intro-poster.webp?v=flowfull20261230"
-              aria-label="easy-stock 完整功能中文配音产品介绍短片"
+              poster="/video/intro-poster.webp?v=ashareai20261230"
+              aria-label="easy-stock A 股 AI 投研工作台中文配音介绍短片"
             >
-              <source src="/video/easy-stock-intro.mp4?v=flowfull20261230" type="video/mp4">
-              当前浏览器不支持 HTML5 视频，可 <a href="/video/easy-stock-intro.mp4?v=flowfull20261230">直接下载 MP4</a>。
+              <source src="/video/easy-stock-intro.mp4?v=ashareai20261230" type="video/mp4">
+              当前浏览器不支持 HTML5 视频，可 <a href="/video/easy-stock-intro.mp4?v=ashareai20261230">直接下载 MP4</a>。
             </video>
-            <button type="button" class="video-play-cover" data-video-cover aria-label="播放产品介绍视频">
+            <button type="button" class="video-play-cover" data-video-cover aria-label="播放 A 股 AI 投研产品介绍视频">
               <span class="play-circle" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               </span>
-              <span class="play-label" data-video-duration-label>播放 2 分 24 秒完整功能中文解说</span>
+              <span class="play-label" data-video-duration-label>播放 2 分 30 秒 A 股 AI 投研实机解说</span>
             </button>
           </div>
 
           <div class="video-chapters" aria-label="视频章节快速跳转">
-            <button type="button" class="chapter-btn active" data-chapter-time="0"><span class="chapter-time">00:00</span> 开场与总控台</button>
-            <button type="button" class="chapter-btn" data-chapter-time="24"><span class="chapter-time">00:24</span> 个股估值排雷</button>
-            <button type="button" class="chapter-btn" data-chapter-time="37"><span class="chapter-time">00:37</span> 大 V 与个人复盘</button>
-            <button type="button" class="chapter-btn" data-chapter-time="58"><span class="chapter-time">00:58</span> 持仓体检调仓</button>
-            <button type="button" class="chapter-btn" data-chapter-time="72"><span class="chapter-time">01:12</span> 资金共振与盯盘</button>
-            <button type="button" class="chapter-btn" data-chapter-time="98"><span class="chapter-time">01:38</span> 连板、心法与对话</button>
+            <button type="button" class="chapter-btn active" data-chapter-time="0"><span class="chapter-time">00:00</span> AI 总控台</button>
+            <button type="button" class="chapter-btn" data-chapter-time="25"><span class="chapter-time">00:25</span> AI 个股估值排雷</button>
+            <button type="button" class="chapter-btn" data-chapter-time="39"><span class="chapter-time">00:39</span> AI 大 V 共识与复盘</button>
+            <button type="button" class="chapter-btn" data-chapter-time="59"><span class="chapter-time">00:59</span> AI 持仓体检调仓</button>
+            <button type="button" class="chapter-btn" data-chapter-time="73"><span class="chapter-time">01:13</span> 资金共振与盯盘</button>
+            <button type="button" class="chapter-btn" data-chapter-time="101"><span class="chapter-time">01:41</span> 连板、心法与双引擎</button>
           </div>
           <p class="video-note">含中文配音与同步字幕：开场与收尾由 Google Flow 制作，中段完整展示 12 张真实桌面端界面（历史截图演示），不构成投资建议。</p>
         </div>
       </div>
     </section>
 
-    <!-- What it actually solves (Calm editorial 3-column) -->
+    <!-- AI Research Architecture (Calm editorial 3-column) -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">设计思路</p>
-          <h2>为什么做成本地桌面软件，而不是一个网页聊天框？</h2>
-          <p>直接把零散截图或几段财报贴给通用大模型，容易漏掉口径、编造数字，也很难回头核查。我们把最容易出错的采集、算账和盯盘环节拆给确定性程序先做。</p>
+          <p class="section-kicker">AI 投研方法</p>
+          <h2>靠谱的 A 股 AI 投研，先算清事实，再让模型做判断。</h2>
+          <p>直接把零散截图或几段财报贴给通用聊天框，模型容易漏口径、编数字，也只会顺着你的预设说话。easy-stock 把买方投研拆成确定性取数、结构化反证与本地留痕三个环节。</p>
         </div>
 
         <div class="pillars-grid">
           <article class="pillar">
             <span class="pillar-num">01</span>
-            <h3>行情、资金与财务指标先由本地程序算死</h3>
-            <p>内置 6 路数据源降级兜底，自动拉取多期财报、F10 主营与地区毛利率、研发费用、盘中/日 K 共振、国家队 ETF 申赎和两融期指数据，确定性算出近 4 季单季拐点、PS-TTM、EV/Sales 与账面净现金，不靠模型猜数。</p>
+            <h3>先算清客观底座，不让 AI 猜数字</h3>
+            <p>内置 6 路数据源降级兜底，先由确定性程序拉取多期财报、F10 主营与地区毛利率、研发费用、盘中/日 K 共振、国家队宽基资金流和两融期指，算死近 4 季单季拐点、PS-TTM、EV/Sales 与账面净现金，再交给大模型研判。</p>
           </article>
           <article class="pillar">
             <span class="pillar-num">02</span>
-            <h3>按公司原型选估值，附三情景与排雷清单</h3>
-            <p>高研发成长股走 PS / EV-Sales 与分部估值（SOTP），成熟盈利股看 PE / PB 与分红；给出三情景条件隐含估值区间、周期对齐技术压力锚点，把支持依据、反证、失效条件和存货/现金流排雷分开写清。</p>
+            <h3>买方估值框架 + 反证与排雷机制</h3>
+            <p>按 5 类公司原型自动匹配估值方式（高研发成长股走 PS / EV-Sales 与分部估值 SOTP，盈利股看 PE / PB 与分红），输出三情景条件隐含估值区间与技术压力锚点，并强制分开写清支持依据、反证、失效条件和存货/现金流排雷。</p>
           </article>
           <article class="pillar">
             <span class="pillar-num">03</span>
-            <h3>文章、日记、持仓与 Token 账单全留本机</h3>
-            <p>没有云端账号，不上传你的持仓、复盘笔记和 API Key。雪球、淘股吧、知识星球、X 与公众号原文清洗存在本地 SQLite，并配套按模块统计的 Token 用量账本，花在哪个功能清清楚楚。</p>
+            <h3>自带双引擎 Agent，且全程本机留痕</h3>
+            <p>内置 Hermes 与 Codex 双运行时、21 位游资心法知识库、自定义 Skills / MCP 与分模块 Token 账本；所有研究证据、持仓、复盘日记与你的模型 Key 都留在本机 SQLite，不上云、不抽成。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Workspaces (Mobile-first horizontal tab bar covering all 12 real screenshots) -->
+    <!-- Workspaces (AI Research-first order, covering all 12 real screenshots) -->
     <section id="workspaces" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">功能界面 · 全量 12 张实机画面</p>
-          <h2>九大核心工作区，点图可放大看细节。</h2>
-          <p>手机端可左右滑动下方标签切换模块，轻点任意截图可全屏查看高清桌面画面。</p>
+          <p class="section-kicker">AI 投研工作区 · 全量 12 张实机界面</p>
+          <h2>从盘前巡查到盘后复盘，九大 A 股 AI 投研与看盘界面。</h2>
+          <p>点击标签切换模块（手机端支持横向滑动），轻点任意实机截图可全屏放大查看细节。</p>
         </div>
 
         <div class="ws-tabs-bar" role="tablist" aria-label="切换产品工作区">
-          <button type="button" class="ws-tab active" role="tab" aria-selected="true" data-ws-target="ws-stock">个股与 ETF</button>
-          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-review">大 V 与复盘</button>
-          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-portfolio">持仓体检</button>
+          <button type="button" class="ws-tab active" role="tab" aria-selected="true" data-ws-target="ws-stock">AI 个股研报</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-cockpit">AI 总控台</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-review">AI 大 V 复盘</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-portfolio">AI 持仓巡检</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-chat">AI 对话与看板</button>
           <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-overview">行情总览</button>
           <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-monitor">监控中心</button>
           <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-market">连板与题材</button>
-          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-cockpit">AI 总控台</button>
           <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-mastery">游资心法</button>
-          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-ws-target="ws-chat">AI 对话与 Token</button>
         </div>
 
-        <!-- 1. Stock & ETF Research -->
+        <!-- 1. AI Stock Research -->
         <div class="ws-panel" id="ws-stock" role="tabpanel">
           <div class="ws-panel-top">
             <div>
-              <h3>个股、港股与 ETF 买方研究</h3>
-              <p>按「观察 / 新开仓 / 已有持仓（可填成本）」与「超短 / 波段 / 中期」选定目标，内置独立 ETF 专项分析与方向跟踪，提供量化速览（零模型调用）、快速、标准和深度四档。</p>
+              <h3>AI A 股买方深度研究与财报排雷</h3>
+              <p>按「观察 / 新开仓 / 已有持仓（可填成本）」与「超短 / 波段 / 中期」定制研究视角，提供量化速览（零模型调用）、快速、标准和深度四档。</p>
             </div>
           </div>
           <div class="shot-frame">
-            <img src="/images/readme-stock-analysis-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="个股分析界面：单季拐点、PS-TTM / EV-Sales 估值锚、三情景条件隐含估值区间、技术压力锚点与存货/现金流排雷。" alt="easy-stock 个股分析界面">
+            <img src="/images/readme-stock-analysis-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 个股分析界面：单季拐点、PS-TTM / EV-Sales 估值锚、三情景条件隐含估值区间、技术压力锚点与存货/现金流排雷。" alt="easy-stock AI 个股分析界面">
             <div class="shot-caption">
-              <span>个股与 ETF 专项研究 · 支持 6 位 A 股、5 位港股及场内 ETF</span>
+              <span>A 股买方研究 · 输入 6 位代码或简称，先算客观财报再交 AI 深度研判</span>
               <span>点击放大</span>
             </div>
           </div>
           <div class="ws-facts">
-            <div class="ws-fact"><strong>量化速览免 Key</strong>不调用大模型也能秒出近 4 季拐点、F10 毛利率与同业分位。</div>
-            <div class="ws-fact"><strong>三情景与技术锚点</strong>同步给出保守/基准/乐观条件隐含估值区间与周期对齐技术压力位。</div>
+            <div class="ws-fact"><strong>先定量后 AI</strong>不填 Key 可秒跑量化速览；接入模型后基于已算清的财报与同业分位做深度研判。</div>
+            <div class="ws-fact"><strong>三情景与技术锚点</strong>输出保守/基准/乐观条件隐含估值区间与周期对齐技术压力位。</div>
             <div class="ws-fact"><strong>排雷与截止日补证</strong>核验存货、现金流背离与再融资摊薄；深度模式最多 2 次截止日门控联网补证。</div>
           </div>
         </div>
 
-        <!-- 2. Auto Review & Personal Journal -->
+        <!-- 2. AI Cockpit -->
+        <div class="ws-panel" id="ws-cockpit" role="tabpanel" hidden>
+          <div class="ws-panel-top">
+            <div>
+              <h3>AI 总控台 · 盘前 / 盘中 / 盘后自动巡查</h3>
+              <p>打开软件先看一屏 AI 盘面综述：定时巡查留存历史快照、已核对数值的市场定调、情绪周期曲线、持仓健康度与高风险待办提醒。</p>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img src="/images/readme-ai-dashboard-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 总控台：盘前/盘中/盘后定时巡查、已核对数值的盘面摘要、情绪走势与持仓健康度。" alt="AI 总控台界面">
+            <div class="shot-caption">
+              <span>每条 AI 综述均标注数据源与采集时间，6 路多源健康状态实时可见</span>
+              <span>点击放大</span>
+            </div>
+          </div>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>分时段自动巡查</strong>盘前、盘中与盘后定时留存快照，纵向回看全天盘面逻辑演变。</div>
+            <div class="ws-fact"><strong>风险事项置顶</strong>持仓异动、跌停扩散或高位断板直接汇总到右侧待处理栏。</div>
+            <div class="ws-fact"><strong>6 路多源降级</strong>通达信、东方财富、新浪、腾讯、财联社等通道自动容错，避免 AI 断粮。</div>
+          </div>
+        </div>
+
+        <!-- 3. AI Auto Review & Personal Journal -->
         <div class="ws-panel" id="ws-review" role="tabpanel" hidden>
           <div class="ws-panel-top">
             <div>
-              <h3>大 V 自动复盘、每日共识与个人复盘日记</h3>
-              <p>自动同步关注的雪球、淘股吧、知识星球与 X 作者主页，也支持粘贴微信公众号文章链接导入；同时内置个人 Markdown 复盘日记，并可结合当日复盘一键推演「持仓明日预期」。</p>
+              <h3>AI 大 V 自动复盘、每日共识与持仓明日预期</h3>
+              <p>自动同步雪球、淘股吧、知识星球与 X 作者主页，支持粘贴微信公众号文章清洗入库；由 AI 提炼跨作者共识与分歧、一键推演「持仓明日预期」，并内置个人 Markdown 复盘日记。</p>
             </div>
             <div class="subview-switch" data-subview-group>
               <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="rev-diary">复盘日记</button>
@@ -207,26 +229,26 @@
             </div>
           </div>
           <div class="shot-frame">
-            <img src="/images/readme-auto-review-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="rev-diary" data-lightbox data-caption="复盘日记：多平台大 V 文章自动同步、正文清洗归档、个人 Markdown 日记与单篇提炼。" alt="复盘日记界面">
-            <img src="/images/readme-daily-consensus-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="rev-consensus" data-lightbox data-caption="每日共识：跨作者四层市场框架、核心分歧、次日验证剧本与持仓明日预期推演。" alt="每日共识界面">
+            <img src="/images/readme-auto-review-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="rev-diary" data-lightbox data-caption="AI 复盘日记：多平台大 V 文章自动同步、正文清洗归档、个人 Markdown 日记与单篇 AI 提炼。" alt="复盘日记界面">
+            <img src="/images/readme-daily-consensus-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="rev-consensus" data-lightbox data-caption="每日共识：AI 跨作者四层市场框架、核心分歧、次日验证剧本与持仓明日预期推演。" alt="每日共识界面">
             <div class="shot-caption">
               <span>内置雪球/淘股吧/X 浏览器桥接、官方 zsxq-cli 与个人防丢复盘日记</span>
               <span>点击放大</span>
             </div>
           </div>
           <div class="ws-facts">
-            <div class="ws-fact"><strong>不用手抄 Cookie</strong>应用内置窗口登录一次即可定时增量同步，支持微信链接正文清洗。</div>
-            <div class="ws-fact"><strong>共识分歧 + 持仓明日预期</strong>按周期、资金、方向与方法四层梳理，一键衔接持仓次日推演。</div>
-            <div class="ws-fact"><strong>深交所日历卡片推送</strong>交易日前一晚定时跑完，以卡片式 Markdown 推送到飞书/钉钉群。</div>
+            <div class="ws-fact"><strong>5 平台自动清洗</strong>无需手抄 Cookie，登录一次定时增量同步，支持点回原帖逐句对照。</div>
+            <div class="ws-fact"><strong>共识分歧 + 明日预期</strong>按周期、资金、方向与方法四层汇总，一键衔接持仓次日盘面推演。</div>
+            <div class="ws-fact"><strong>深交所日历卡片推送</strong>交易日前一晚定时生成，以卡片式 Markdown 推送至飞书/钉钉群。</div>
           </div>
         </div>
 
-        <!-- 3. Portfolio Inspection & Optimization -->
+        <!-- 4. AI Portfolio Inspection & Optimization -->
         <div class="ws-panel" id="ws-portfolio" role="tabpanel" hidden>
           <div class="ws-panel-top">
             <div>
-              <h3>持仓四维巡检与调仓对比</h3>
-              <p>可保存多套 A 股 / 港股 / ETF 混合方案（单方案最多 10 只），自动复用 24 小时内有效个股报告，支持按方案独立配置定时巡检与飞书/钉钉群推送。</p>
+              <h3>AI 持仓四维巡检与调仓优化对比</h3>
+              <p>可保存多套 A 股持仓组合方案（单方案最多 10 只），自动复用 24 小时内有效个股报告，支持按方案独立配置定时 AI 巡检与飞书/钉钉推送。</p>
             </div>
             <div class="subview-switch" data-subview-group>
               <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="port-inspect">持仓巡检</button>
@@ -234,48 +256,70 @@
             </div>
           </div>
           <div class="shot-frame">
-            <img src="/images/readme-portfolio-inspection-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="port-inspect" data-lightbox data-caption="持仓巡检：四维固定权重评分、同板块集中度与历史相关性提醒。" alt="持仓巡检界面">
-            <img src="/images/readme-portfolio-optimization-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="port-opt" data-lightbox data-caption="调仓对比：同一证据快照下对照原持仓与建议持仓，严格锁死总仓位边界。" alt="持仓调仓对比界面">
+            <img src="/images/readme-portfolio-inspection-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="port-inspect" data-lightbox data-caption="AI 持仓巡检：四维固定权重评分、同板块集中度与历史相关性排查。" alt="持仓巡检界面">
+            <img src="/images/readme-portfolio-optimization-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="port-opt" data-lightbox data-caption="AI 调仓对比：同一证据快照下对照原持仓与建议持仓，严格锁死总仓位边界。" alt="持仓调仓对比界面">
             <div class="shot-caption">
               <span>仅作组合风险排查与研究参考，绝不接入实盘下单</span>
               <span>点击放大</span>
             </div>
           </div>
           <div class="ws-facts">
-            <div class="ws-fact"><strong>固定四维权重</strong>持仓逻辑 35%、组合结构 25%、风险管理 25%、策略匹配 15%。</div>
-            <div class="ws-fact"><strong>排查隐性扎堆</strong>一眼看出几只股票是否其实在赌同一条产业链或高度相关。</div>
-            <div class="ws-fact"><strong>原组合 vs 建议组合</strong>同次复评减仓、替换与新增方案，锁死股票/现金仓位上限。</div>
+            <div class="ws-fact"><strong>四维固定权重</strong>持仓逻辑 35%、组合结构 25%、风险管理 25%、策略匹配 15%。</div>
+            <div class="ws-fact"><strong>排查隐性扎堆</strong>识别表面分散、实际在赌同一条产业链或高度相关的仓位风险。</div>
+            <div class="ws-fact"><strong>原组合 vs 建议组合</strong>同口径复评减仓、替换与新增方案，锁死股票与现金仓位上限。</div>
           </div>
         </div>
 
-        <!-- 4. Market Overview & 16 Data Views (NEW) -->
-        <div class="ws-panel" id="ws-overview" role="tabpanel" hidden>
+        <!-- 5. AI Chat, Visual Valuation Canvas & Token Ledger -->
+        <div class="ws-panel" id="ws-chat" role="tabpanel" hidden>
           <div class="ws-panel-top">
             <div>
-              <h3>行情总览 · 16 项市场、资金与共振视图</h3>
-              <p>把日常看盘需要切换五六个网站的资金和结构数据收到一屏：财联社快讯、盘中与多周期日 K 四维共振对比、国家队宽基 ETF 净申购、龙虎榜、两融余额、期指机构多空单、公告雷达与产业题材库。</p>
+              <h3>AI 对话研究、买方估值看板与 Token 统计</h3>
+              <p>内置 Hermes 与 Codex 双 AI 运行时，按会话独立控制权限与思考强度，自动调用本机行情/财报工具、自定义 Skills 与 MCP；配套「Token 统计」工作台透明核算每个模块的消耗。</p>
             </div>
           </div>
           <div class="shot-frame">
-            <img src="/images/readme-market-overview-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="行情总览：左侧 16 项市场与资金结构导航（含盘中共振对比、国家队 ETF 观察、融资融券、机构多空单、龙虎榜与题材库），右上支持一键交给 AI 解读。" alt="行情总览界面">
+            <img src="/images/readme-ai-chat-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 对话工作区：SOTP 分部估值、营收与利润拐点图表、保守/基准/乐观情景测算卡片，支持一键导出高清长图。" alt="AI 对话界面">
             <div class="shot-caption">
-              <span>全套 16 项视图均免 API Key 直接浏览，任意页面可一键「交给 AI 解读」</span>
+              <span>所有会话、买方可视化卡片、自定义 Skill 与 Token 统计账单均保存在本机</span>
               <span>点击放大</span>
             </div>
           </div>
           <div class="ws-facts">
-            <div class="ws-fact"><strong>盘中 / 日 K 四维共振</strong>对比任意标的领涨、同频、跟涨与跷跷板关系，并自动扫描全市场共振标的。</div>
-            <div class="ws-fact"><strong>国家队 ETF 与期指两融</strong>跟踪核心宽基 ETF 净申购（支持 CSV 导出）、融资融券余额与股指期货机构多空单。</div>
+            <div class="ws-fact"><strong>买方可视化估值看板</strong>复杂 SOTP 分部估值、双轴拐点图与三情景测算一键导出高清长图。</div>
+            <div class="ws-fact"><strong>双运行时 + Skills / MCP</strong>Hermes 与 Codex 共享模型配置、21 位游资心法知识库与可扩展工具链。</div>
+            <div class="ws-fact"><strong>分模块 Token 账本</strong>按日/月、按个股分析/复盘/巡检/对话与模型清晰核算消耗，透明可控。</div>
+          </div>
+        </div>
+
+        <!-- 6. Market Overview & 16 Data Views -->
+        <div class="ws-panel" id="ws-overview" role="tabpanel" hidden>
+          <div class="ws-panel-top">
+            <div>
+              <h3>行情总览 · 16 项 A 股资金视图 + 一键「交给 AI 解读」</h3>
+              <p>聚合财联社快讯、盘中与多周期日 K 四维共振对比及全市场同频扫描、国家队宽基资金申赎观察、龙虎榜、两融余额、期指机构多空单、公告雷达与题材库；任意页面右上角均可一键交给 AI 深度解读。</p>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img src="/images/readme-market-overview-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="行情总览：左侧 16 项 A 股市场与资金结构导航（含盘中共振对比、国家队宽基资金观察、融资融券、机构多空单、龙虎榜与题材库），右上支持一键交给 AI 解读。" alt="行情总览界面">
+            <div class="shot-caption">
+              <span>16 项视图全部免 API Key 直接浏览，并可一键带证据喂给 AI 解读</span>
+              <span>点击放大</span>
+            </div>
+          </div>
+          <div class="ws-facts">
+            <div class="ws-fact"><strong>盘中 / 日 K 四维共振</strong>对比任意个股或指数领涨、同频、跟涨与跷跷板关系，全市场自动扫描共振标的。</div>
+            <div class="ws-fact"><strong>国家队资金与期指两融</strong>跟踪宽基指数护盘申赎资金（支持 CSV 导出）、融资融券余额与股指期货机构多空单。</div>
             <div class="ws-fact"><strong>龙虎榜与研究信号</strong>龙虎榜席位识别、行业/题材/个股资金流、公告雷达、机构研报、产业透视与题材库。</div>
           </div>
         </div>
 
-        <!-- 5. Monitor Center (NEW) -->
+        <!-- 7. Monitor Center -->
         <div class="ws-panel" id="ws-monitor" role="tabpanel" hidden>
           <div class="ws-panel-top">
             <div>
               <h3>盯盘监控中心 · 智能雷达与规则预警</h3>
-              <p>集「异动预警、智能雷达、触发与规则、关注仓」四屏于一体。自动把持仓、关注仓与规则标的去重入池扫描，无需紧盯屏幕，触发条件直接弹系统提醒并推送飞书/钉钉。</p>
+              <p>集「异动预警、智能雷达、触发与规则、关注仓」四屏于一体。自动扫描持仓、关注仓与规则标的并给出机会/风险净分，触发条件即弹出桌面提醒并同步推送飞书/钉钉。</p>
             </div>
           </div>
           <div class="shot-frame">
@@ -286,18 +330,18 @@
             </div>
           </div>
           <div class="ws-facts">
-            <div class="ws-fact"><strong>智能雷达扫描</strong>统一评估持仓、关注仓与规则池，每只标的给出机会/风险/观察净分与分时走势。</div>
-            <div class="ws-fact"><strong>交易所异动口径</strong>跟踪临近与触发交易所异常波动标准的个股，避免被动踩坑。</div>
-            <div class="ws-fact"><strong>规则提醒与主力资金</strong>自定义价格、涨跌幅与止盈止损规则，监控关注仓主力资金流向并弹窗推送。</div>
+            <div class="ws-fact"><strong>智能雷达扫描</strong>合并持仓、关注仓与规则池自动评估，逐只给出机会/风险/观察净分与分时走势。</div>
+            <div class="ws-fact"><strong>交易所异动口径</strong>跟踪临近与触发交易所异常波动标准的标的，减少被动踩坑。</div>
+            <div class="ws-fact"><strong>规则提醒与主力资金</strong>自定义价格、涨跌幅与止盈止损规则，监控关注仓主力资金流并即时推送。</div>
           </div>
         </div>
 
-        <!-- 6. Short-Term Ladder & Theme Radar -->
+        <!-- 8. Short-Term Ladder & Theme Radar -->
         <div class="ws-panel" id="ws-market" role="tabpanel" hidden>
           <div class="ws-panel-top">
             <div>
               <h3>短线连板情绪与趋势题材雷达</h3>
-              <p>把涨停池、连板梯队、连板主线拆解、封板晋级率、情绪周期曲线、主线题材强度和等权题材指数 K 线放在一起看。</p>
+              <p>同屏跟踪涨停池、连板梯队、连板主线拆解、封板晋级率、情绪周期曲线、主线题材强度和等权题材指数 K 线，并支持调用 AI 识别主线演变。</p>
             </div>
             <div class="subview-switch" data-subview-group>
               <button type="button" class="subview-btn active" aria-pressed="true" data-subview-target="mkt-ladder">短线连板</button>
@@ -308,7 +352,7 @@
             <img src="/images/readme-short-term-2026-12.webp" width="2560" height="1600" loading="lazy" data-subview-img="mkt-ladder" data-lightbox data-caption="短线连板：情绪时间轴、涨停与连板梯队、连板主线拆解、昨日反馈和封板晋级率。" alt="短线连板界面">
             <img src="/images/readme-theme-radar-2026-12.webp" width="2560" height="1600" loading="lazy" hidden data-subview-img="mkt-theme" data-lightbox data-caption="趋势题材：主线强度排行、上涨宽度、龙头梯队与日/周/月等权题材指数 K 线。" alt="趋势题材雷达界面">
             <div class="shot-caption">
-              <span>短线连板与趋势题材均无需配置 API Key 即可直接使用</span>
+              <span>短线连板与趋势题材免 API Key 即可使用，按需联动 AI 主线研判</span>
               <span>点击放大</span>
             </div>
           </div>
@@ -319,34 +363,12 @@
           </div>
         </div>
 
-        <!-- 7. AI Cockpit -->
-        <div class="ws-panel" id="ws-cockpit" role="tabpanel" hidden>
-          <div class="ws-panel-top">
-            <div>
-              <h3>AI 总控台与盘前 / 盘中 / 盘后定时巡查</h3>
-              <p>打开软件先看一屏摘要：今日盘面定调、定时巡查历史快照、情绪周期走势、持仓健康度与待处理的高风险提醒。</p>
-            </div>
-          </div>
-          <div class="shot-frame">
-            <img src="/images/readme-ai-dashboard-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="AI 总控台：盘前/盘中/盘后定时巡查、已核对数值的盘面摘要、情绪走势与持仓健康度。" alt="AI 总控台界面">
-            <div class="shot-caption">
-              <span>每张卡片均标明数据源与更新时间，6 路数据源健康状态实时可见</span>
-              <span>点击放大</span>
-            </div>
-          </div>
-          <div class="ws-facts">
-            <div class="ws-fact"><strong>按时段自动巡查</strong>盘前、盘中与盘后定时留存快照，方便横向回看全天盘面演变。</div>
-            <div class="ws-fact"><strong>待处理事项置顶</strong>持仓高风险、跌停扩散或高位断板直接提醒到右侧待办栏。</div>
-            <div class="ws-fact"><strong>6 路多源降级状态</strong>通达信、东方财富、新浪、腾讯、财联社等数据源健康状态一眼掌握，单源抖动自动兜底。</div>
-          </div>
-        </div>
-
-        <!-- 8. Trading Mastery Library (NEW) -->
+        <!-- 9. Trading Mastery Library -->
         <div class="ws-panel" id="ws-mastery" role="tabpanel" hidden>
           <div class="ws-panel-top">
             <div>
-              <h3>游资心法库 · 21 位游资原文与深度研读</h3>
-              <p>收录 21 位知名游资人物（炒股养家、ASKING、职业炒手、赵老哥、退学炒股、92 科比、著名刺客、徐翔、瑞鹤仙等）交易理念原文与深度研读报告，并自动同步给本地 Agent 知识库。</p>
+              <h3>游资心法库 · 21 位 A 股游资体系与 AI 辅助研读</h3>
+              <p>收录 21 位知名游资人物（炒股养家、ASKING、职业炒手、赵老哥、退学炒股、92 科比、著名刺客、徐翔、瑞鹤仙等）交易理念原文与深度研读报告，并自动同步给本地 AI Agent 知识库。</p>
             </div>
           </div>
           <div class="shot-frame">
@@ -358,90 +380,68 @@
           </div>
           <div class="ws-facts">
             <div class="ws-fact"><strong>21 位游资原始体系</strong>涵盖情绪周期、龙头战法、打板、仓位管理与弱市风控等主题标签。</div>
-            <div class="ws-fact"><strong>深度研读 + 学习笔记</strong>对照原文提炼可执行规则，在本地持续沉淀个人交易体系笔记。</div>
-            <div class="ws-fact"><strong>联动本地 Agent</strong>知识库自动同步，AI 对话与复盘时可直接调用游资心法框架辅助比对。</div>
-          </div>
-        </div>
-
-        <!-- 9. Local AI Chat & Token Usage -->
-        <div class="ws-panel" id="ws-chat" role="tabpanel" hidden>
-          <div class="ws-panel-top">
-            <div>
-              <h3>本地 AI 对话、买方估值看板与 Token 用量统计</h3>
-              <p>内置 Hermes 与 Codex 双运行时，按会话独立控制权限模式，共享模型配置、思考强度、本地 Skills 与 MCP 工具；侧边栏配套「Token 统计」工作台，透明核算每个模块与模型的消耗。</p>
-            </div>
-          </div>
-          <div class="shot-frame">
-            <img src="/images/readme-ai-chat-2026-12.webp" width="2560" height="1600" loading="lazy" data-lightbox data-caption="本地 AI 对话：SOTP 分部估值、营收与利润拐点图表、保守/基准/乐观情景测算卡片，支持一键导出高清长图。" alt="本地 AI 对话界面">
-            <div class="shot-caption">
-              <span>所有会话记录、自定义 Skill、MCP 配置与 Token 统计账单均保存在本机</span>
-              <span>点击放大</span>
-            </div>
-          </div>
-          <div class="ws-facts">
-            <div class="ws-fact"><strong>买方可视化估值看板</strong>复杂 SOTP 分部估值、双轴拐点图与三情景测算一键导出高清长图。</div>
-            <div class="ws-fact"><strong>双运行时 + 权限控制</strong>Hermes 与 Codex 按会话独立设置权限模式与思考强度，支持自定义 Skills 与 MCP。</div>
-            <div class="ws-fact"><strong>Token 分模块统计</strong>按日/月、按个股分析/复盘/巡检/对话等模块和模型清晰核算用量，不做黑盒消耗。</div>
+            <div class="ws-fact"><strong>深度研读 + 学习笔记</strong>对照原文提炼可执行规则，在本地持续沉淀个人交易体系。</div>
+            <div class="ws-fact"><strong>同步 AI Agent 知识库</strong>AI 对话与复盘时可直接引用游资心法框架辅助比对当日盘面。</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Full Capability Directory (Calm editorial 2x2 index of everything included) -->
+    <!-- Full Capability Directory (AI Research-first 2x2 editorial index) -->
     <section id="capabilities" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">完整能力一览</p>
-          <h2>一款桌面端里，已经内置的全部功能。</h2>
-          <p>按日常投研流程拆成四组：前两组（A / B）看盘与盯盘功能无需填任何大模型 API Key；后两组（C / D）接入你自己的模型 Key 即可开启深度研判。</p>
+          <h2>从 A 股 AI 深度研判到看盘数据底座，全流程内置。</h2>
+          <p>前两组（A / B）为接入自有模型 Key 后的核心 AI 投研链路；后两组（C / D）为 A 股看盘、资金共振与盯盘底座，免 API Key 即可直接使用。</p>
         </div>
 
         <div class="cap-grid">
           <div class="cap-group">
-            <p class="cap-tag">A · 看盘与资金结构（免 API Key）</p>
-            <h3>16 项行情总览 + 短线连板 + 趋势题材</h3>
+            <p class="cap-tag">A · AI 个股深度研究与定时巡查</p>
+            <h3>A 股买方研报 + 财报排雷 + AI 总控台</h3>
             <ul class="cap-list">
-              <li><strong>盘中分时 &amp; 多周期日 K 四维共振</strong>：对比任意两只股票/ETF/指数的领涨、同频、跟涨与跷跷板关系，并全市场自动扫描同频标的。</li>
-              <li><strong>国家队宽基 ETF 净申购观察</strong>：定时刷新核心宽基 ETF 份额变化与估算净申购，支持多时间区间与 CSV 导出。</li>
+              <li><strong>确定性财务底座</strong>：先由程序算死近 4 季单季拐点、F10 主营与地区毛利率、研发费用、PS-TTM、EV/Sales 与账面净现金。</li>
+              <li><strong>四档研究深度</strong>：量化速览（零模型调用）、快速、标准与深度（最多 2 次截止日门控联网补证）。</li>
+              <li><strong>估值与技术锚点</strong>：5 类企业原型估值路由、三情景条件隐含估值区间、周期对齐技术压力位与存货/现金流排雷清单。</li>
+              <li><strong>分视角交易推演</strong>：按「观察 / 新开仓 / 已有持仓成本」与「超短 / 波段 / 中期」分别输出确认与失效条件。</li>
+              <li><strong>AI 总控台定时巡查</strong>：盘前/盘中/盘后自动巡查留存快照，持仓与盘面风险置顶提醒。</li>
+            </ul>
+          </div>
+
+          <div class="cap-group">
+            <p class="cap-tag">B · AI 复盘共识、持仓风控与双引擎对话</p>
+            <h3>大 V 共识 + 持仓体检 + Hermes/Codex Agent</h3>
+            <ul class="cap-list">
+              <li><strong>5 平台 AI 复盘共识</strong>：自动清洗同步雪球/淘股吧/知识星球（<code>zsxq-cli</code>）/X 与公众号，提炼跨作者共识、分歧与次日验证剧本。</li>
+              <li><strong>持仓四维体检与调仓</strong>：多套 A 股组合保存、24h 报告复用、隐性扎堆与相关性排查、持仓明日预期推演（绝不自动下单）。</li>
+              <li><strong>Hermes + Codex 双运行时</strong>：按会话权限控制、思考强度切换、Skills/MCP 扩展与 SOTP 买方估值看板一键导出长图。</li>
+              <li><strong>21 位游资心法 + 个人日记</strong>：游资原文同步至 AI Agent 知识库辅助研读；内置离线防丢的 Markdown 个人复盘日记。</li>
+              <li><strong>分模块 Token 统计账本</strong>：按日/月、按个股/复盘/巡检/对话与模型清晰核算每次 AI 消耗。</li>
+            </ul>
+          </div>
+
+          <div class="cap-group">
+            <p class="cap-tag">C · 16 项 A 股行情与资金共振底座（免 Key + 一键 AI 解读）</p>
+            <h3>行情总览 + 短线连板 + 趋势题材</h3>
+            <ul class="cap-list">
+              <li><strong>盘中分时 &amp; 多周期日 K 四维共振</strong>：对比任意个股或指数的领涨、同频、跟涨与跷跷板关系，全市场自动扫描共振标的。</li>
+              <li><strong>国家队宽基资金观察</strong>：定时刷新核心宽基申赎与护盘资金变化，支持多区间统计与 CSV 导出。</li>
               <li><strong>全维资金结构</strong>：行业/题材/个股资金流、融资融券余额、股指期货机构多空单、龙虎榜（游资/机构席位识别）。</li>
-              <li><strong>情绪周期与等权题材 K 线</strong>：涨停池、连板梯队、连板主线拆解、晋级率、情绪时间轴与日/周/月等权题材指数 K 线。</li>
+              <li><strong>情绪周期与等权题材 K 线</strong>：涨停池、连板梯队、连板主线拆解、晋级率、情绪时间轴与日/周/月题材指数 K 线。</li>
               <li><strong>新闻与研究信号</strong>：财联社快讯、核心指数、公告雷达、机构研报、产业透视与题材库，支持一键「交给 AI 解读」。</li>
             </ul>
           </div>
 
           <div class="cap-group">
-            <p class="cap-tag">B · 盯盘预警与自动化调度</p>
-            <h3>监控中心 + 卡片推送 + 交易日历定时</h3>
+            <p class="cap-tag">D · 智能盯盘、自动推送与本机隐私</p>
+            <h3>监控中心 + 卡片群推送 + 本地架构</h3>
             <ul class="cap-list">
-              <li><strong>智能雷达扫描</strong>：合并持仓、关注仓与规则标的自动去重扫描，逐只给出机会/风险/观察净分与迷你分时线。</li>
-              <li><strong>交易所异动监控</strong>：按交易所异常波动口径追踪临近与触发异动个股。</li>
-              <li><strong>关注仓与规则预警</strong>：跟踪自选池主力资金流，支持价格、涨跌幅、止盈止损规则，触发即弹桌面通知。</li>
-              <li><strong>飞书 / 钉钉卡片式 Markdown 推送</strong>：监控预警、定时大 V 复盘与持仓巡检自动推送到群聊。</li>
-              <li><strong>深交所交易日历调度</strong>：自动识别休市日，只在有效交易周期触发夜间复盘与盘前/盘中/盘后巡查。</li>
-            </ul>
-          </div>
-
-          <div class="cap-group">
-            <p class="cap-tag">C · 买方研究与持仓风控</p>
-            <h3>个股 / 港股 / ETF 深度研判 + 组合体检</h3>
-            <ul class="cap-list">
-              <li><strong>确定性财务底座</strong>：程序先算出近 4 季单季拐点、F10 主营与地区毛利率、研发费用、PS-TTM、EV/Sales 与账面净现金。</li>
-              <li><strong>四档研究深度</strong>：量化速览（零模型调用）、快速、标准与深度（最多 2 次截止日门控联网补证）。</li>
-              <li><strong>估值与技术锚点</strong>：5 类企业原型估值路由、三情景条件隐含估值区间、周期对齐技术压力位与排雷清单。</li>
-              <li><strong>独立 ETF 专项研究</strong>：针对场内 ETF 的方向跟踪与专项分析报告（通达信原始 K 线优先直连）。</li>
-              <li><strong>持仓四维巡检与调仓对比</strong>：多方案保存、24h 报告复用、隐性扎堆/相关性排查、持仓明日预期推演（绝不自动下单）。</li>
-            </ul>
-          </div>
-
-          <div class="cap-group">
-            <p class="cap-tag">D · 复盘沉淀与本地 Agent 底座</p>
-            <h3>多平台归档 + 游资心法 + 双运行时</h3>
-            <ul class="cap-list">
-              <li><strong>5 平台复盘采集与共识</strong>：内置浏览器桥接雪球/淘股吧/X、官方 <code>zsxq-cli</code> 接入知识星球、粘贴导入微信公众号，跨作者提炼共识与分歧。</li>
-              <li><strong>个人 Markdown 复盘日记</strong>：本地持久化存储、实时预览、离线防丢草稿与全文检索。</li>
-              <li><strong>21 位游资心法库</strong>：原汁原味交易体系资料、深度研读报告与学习笔记，自动同步本地 Agent 知识库。</li>
-              <li><strong>Hermes + Codex 双运行时</strong>：按会话权限控制、思考强度切换、Skills/MCP 扩展与 SOTP 买方估值看板导出。</li>
-              <li><strong>Token 统计与桌面工程</strong>：按日/月与功能模块核算 Token 消耗；6 路数据源降级、深浅主题、快捷键 <code>⌘B</code> 悬停侧栏与应用内更新。</li>
+              <li><strong>智能雷达与异动监控</strong>：合并持仓、关注仓与规则池自动给出机会/风险净分，追踪交易所异常波动口径。</li>
+              <li><strong>关注仓与规则预警</strong>：跟踪自选池主力资金流，支持价格、涨跌幅、止盈止损规则，触发即弹出桌面提醒。</li>
+              <li><strong>飞书 / 钉钉卡片式 Markdown</strong>：按深交所交易日历自动推送定时复盘、持仓巡检与盯盘预警到群聊。</li>
+              <li><strong>全本机数据与密钥</strong>：Electron + Go + SQLite，无云端账号，持仓、日记与模型 API Key 只保存在你的硬盘。</li>
+              <li><strong>工程与体验细节</strong>：6 路多数据源自动降级、深浅双主题、快捷键 <code>⌘B</code> 悬停侧栏、零开发环境依赖与应用内更新。</li>
             </ul>
           </div>
         </div>
@@ -452,22 +452,22 @@
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">使用前须知</p>
-          <h2>安装前，先把运行方式和边界讲清楚。</h2>
+          <p class="section-kicker">运行方式与边界</p>
+          <h2>开始 AI 投研前，先把模型、隐私和合规讲清楚。</h2>
         </div>
 
         <div class="specs-grid">
           <div class="spec-row">
-            <h3>技术架构与数据归属</h3>
-            <p>Electron 桌面端内嵌 Go 后端与 SQLite 数据库。持仓、报告、归档文章、个人日记、模型 Key 与平台会话全存在你自己的硬盘里，没有云端账号。</p>
+            <h3>自由接入你的大模型 API</h3>
+            <p>支持 DeepSeek、Kimi、通义千问、MiniMax、智谱 GLM、OpenAI、Anthropic 及任何 OpenAI 兼容接口。费用直付模型服务商，软件不抽成，并内置分模块 Token 统计。</p>
           </div>
           <div class="spec-row">
-            <h3>模型 API 由你自由选择</h3>
-            <p>支持 DeepSeek、Kimi、通义千问、MiniMax、智谱 GLM、OpenAI、Anthropic 及任何 OpenAI 兼容接口。费用直付模型服务商，软件不抽成，且内置 Token 用量统计。</p>
+            <h3>本机运行，保护你的投研隐私</h3>
+            <p>Electron 桌面端内嵌 Go 后端与 SQLite 数据库。没有云端账号，你的持仓、个人日记、归档文章与 API Key 全部存在自己的硬盘里。</p>
           </div>
           <div class="spec-row">
-            <h3>零开发环境要求</h3>
-            <p>安装包已打包 Go 后端、Hermes / Codex 运行时与知识星球官方 <code>zsxq-cli</code>，不需要本机安装 Go、Node.js 或 Python。</p>
+            <h3>开箱即用，免配开发环境</h3>
+            <p>安装包已自带 Go 后端、Hermes / Codex 双运行时与知识星球官方 <code>zsxq-cli</code>，不需要本机安装 Go、Node.js 或 Python。</p>
           </div>
           <div class="spec-row">
             <h3>许可协议与合规底线</h3>
@@ -482,8 +482,8 @@
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">下载安装 · v2.0.3</p>
-          <h2>下载桌面客户端</h2>
-          <p>安装包约 585–600 MB，含全部内置运行时。升级前请先退出旧版本，原有本地研究记录与日记会自动保留。</p>
+          <h2>下载桌面客户端，开启 A 股 AI 投研</h2>
+          <p>安装包约 585–600 MB，含全部 AI 运行时与后端。升级前请先退出旧版本，原有研究报告与日记会自动保留。</p>
         </div>
 
         <div class="download-box">
@@ -538,7 +538,7 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>这个软件收费吗？必须要买大模型 API 吗？</summary>
+            <summary>这个 AI 投研软件收费吗？必须要买大模型 API 吗？</summary>
             <div class="faq-body">
               个人学习、研究与非商业使用免费（协议见 <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>）。行情总览 16 项资金与共振视图、监控中心、趋势题材、短线连板、21 位游资心法原文和个股「量化速览」均不需要大模型 API Key；只有跑 AI 个股深度研判、持仓巡检、大 V 共识提炼和 AI 对话时，才需要在设置里填入你自己的 DeepSeek / Kimi / 通义千问 / OpenAI 等 Key，并可在「Token 统计」里随时核对消耗。
             </div>
@@ -554,7 +554,7 @@
           <details class="faq-item">
             <summary>支持自动交易或量化实盘下单吗？</summary>
             <div class="faq-body">
-              不支持。软件只做客观数据整理、财报核算、复盘归档、监控提醒与持仓风险排查，不对接券商交易接口，也绝不会自动下单。
+              不支持。软件专注 A 股 AI 投研、客观财报核算、复盘归档、监控提醒与持仓风险排查，不对接券商交易接口，也绝不会自动下单。
             </div>
           </details>
 
