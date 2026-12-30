@@ -103,4 +103,5 @@
 - GitHub 源码仓库：https://github.com/jundizhou/easy-stock
 - GitHub 最新稳定版（v2.0.3）：https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3
 - Gitee 国内源码镜像：https://gitee.com/zhoujundi/easy-stock
+- 知乎深度实测专栏：https://zhuanlan.zhihu.com/p/2121776823390491758
 - 中文用户交流 QQ 群：422158208（https://qm.qq.com/q/lizlauc32U）
