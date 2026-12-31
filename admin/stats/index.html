@@ -120,13 +120,13 @@
           <div>
             <h2>多渠道文章与视频监控台账</h2>
             <p class="stats-panel-sub">
-              统一追踪 B 站、知乎、稀土掘金、CSDN、腾讯云、公众号、雪球、小红书等渠道播放/阅读量、互动与官网下载转化；每条标题均可直达原文章/视频。
+              统一追踪 B 站、知乎、X (Twitter)、稀土掘金、CSDN、腾讯云、公众号、雪球、小红书等渠道播放/阅读量、互动与官网下载转化；每条标题均可直达原文章/视频。
             </p>
           </div>
           <div class="stats-content-actions">
             <button type="button" class="btn btn-primary btn-sm" data-toggle-add-content>+ 登记新内容</button>
             <button type="button" class="btn btn-secondary btn-sm" data-sync-public-btn>立即采集公开渠道</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-toggle-bookmarklet>知乎/公众号一键同步</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-toggle-bookmarklet>知乎/X/公众号一键同步</button>
           </div>
         </div>
 
@@ -143,7 +143,7 @@
             <div class="content-form-grid">
               <label class="stats-field is-span-2">
                 <span>文章或视频链接（URL，粘贴后自动识别渠道与视频/文章类型）*</span>
-                <input type="url" name="url" placeholder="https://www.bilibili.com/video/BV... 或知乎/掘金/CSDN/腾讯云/公众号/雪球/小红书链接" required>
+                <input type="url" name="url" placeholder="https://www.bilibili.com/video/BV... 或 x.com / 知乎 / 掘金 / CSDN / 腾讯云 / 公众号 / 雪球链接" required>
               </label>
               <label class="stats-field is-span-2">
                 <span>标题（B 站 / 掘金 / CSDN / 腾讯云留空将自动抓取原标题）</span>
@@ -157,6 +157,7 @@
                   <option value="csdn">CSDN（自动采集）</option>
                   <option value="tencent">腾讯云社区（自动采集）</option>
                   <option value="zhihu">知乎（书签/快录）</option>
+                  <option value="x">X / Twitter（书签/快录）</option>
                   <option value="wechat">微信公众号（书签/快录）</option>
                   <option value="xueqiu">雪球（书签/快录）</option>
                   <option value="xiaohongshu">小红书（书签/快录）</option>
@@ -245,7 +246,7 @@
         <!-- Inline Creator-Studio Bookmarklet & Paste Importer Drawer -->
         <div class="content-drawer" data-bookmarklet-wrap hidden>
           <div class="content-drawer-head">
-            <strong>知乎 / 微信公众号 / 小红书 / 雪球 1 秒无痛同步工具</strong>
+            <strong>知乎 / X (Twitter) / B 站 / 公众号 / 小红书 1 秒无痛同步工具</strong>
             <button type="button" class="btn btn-secondary btn-sm" data-close-bookmarklet>收起</button>
           </div>
           <p class="stats-panel-sub" style="margin-top:6px">

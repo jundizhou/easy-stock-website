@@ -50,6 +50,7 @@ const CHANNEL_LABELS = {
   wechat: '微信/公众号',
   xueqiu: '雪球',
   bilibili: 'B 站',
+  x: 'X (Twitter)',
   baidu: '百度',
   google: 'Google',
   bing: 'Bing',

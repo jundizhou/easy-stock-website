@@ -41,12 +41,13 @@ const CHANNEL_LABELS = {
   wechat: '微信 / 公众号',
   xueqiu: '雪球',
   bilibili: 'B 站',
+  x: 'X (Twitter)',
   baidu: '百度搜索',
   google: 'Google 搜索',
   bing: 'Bing 搜索',
   ai_search: 'AI 搜索（ChatGPT/Kimi/Perplexity 等）',
   dev_community: '开发者社区（V2EX/掘金/CSDN/LinuxDo）',
-  social: '社交平台（X/小红书/微博/抖音）',
+  social: '社交平台（小红书/微博/抖音/头条）',
   campaign: 'UTM 推广活动',
   referral: '其他外链',
 };
@@ -130,6 +131,7 @@ const CONTENT_PLATFORMS = {
   csdn: { label: 'CSDN', color: '#fc5531', defaultType: 'article', autoSync: true },
   tencent: { label: '腾讯云社区', color: '#0052d9', defaultType: 'article', autoSync: true },
   zhihu: { label: '知乎', color: '#0066ff', defaultType: 'article', autoSync: false },
+  x: { label: 'X (Twitter)', color: '#0f1419', defaultType: 'article', autoSync: false },
   wechat: { label: '微信公众号', color: '#07c160', defaultType: 'article', autoSync: false },
   xueqiu: { label: '雪球', color: '#1369bf', defaultType: 'article', autoSync: false },
   xiaohongshu: { label: '小红书', color: '#ff2442', defaultType: 'article', autoSync: false },
@@ -154,6 +156,7 @@ function detectPlatformClient(rawUrl = '') {
   if (host.includes('csdn.net')) return 'csdn';
   if (host.includes('cloud.tencent.com')) return 'tencent';
   if (host.includes('zhihu.com')) return 'zhihu';
+  if (host === 'x.com' || host.endsWith('.x.com') || host.includes('twitter.com')) return 'x';
   if (host.includes('weixin.qq.com') || host.includes('wechat.com')) return 'wechat';
   if (host.includes('xueqiu.com')) return 'xueqiu';
   if (host.includes('xiaohongshu.com') || host.includes('xhslink.com')) return 'xiaohongshu';
@@ -393,6 +396,26 @@ function buildBookmarkletCode(token, endpoint) {
           });
         });
       }catch(e){}
+    }
+    if(h==='x.com'||h.endsWith('.x.com')||h.includes('twitter.com')){
+      function xnum(el){if(!el)return 0;var al=el.getAttribute('aria-label')||'';var t=(al+' '+(el.innerText||'')).replace(/,/g,'');var m=t.match(/([\\d.]+)\\s*([万wWkKmM])?/);if(!m)return 0;var v=parseFloat(m[1]);if(!isFinite(v))return 0;var u=(m[2]||'').toLowerCase();return Math.round(u==='m'?v*1000000:(u==='万'||u==='w')?v*10000:u==='k'?v*1000:v);}
+      document.querySelectorAll('article[data-testid="tweet"]').forEach(function(art){
+        var timeEl=art.querySelector('time');var linkEl=timeEl&&timeEl.closest('a');
+        if(!linkEl||!linkEl.href)return;
+        var mUrl=linkEl.href.match(/\\/([^\\/]+)\\/status\\/(\\d+)/);if(!mUrl)return;
+        var canon='https://x.com/'+mUrl[1]+'/status/'+mUrl[2];if(seen[canon])return;
+        var txtEl=art.querySelector('[data-testid="tweetText"]');
+        var body=(txtEl?txtEl.innerText:'').replace(/\\s+/g,' ').trim();
+        var title=('@'+mUrl[1]+': '+(body||'X 推文')).slice(0,180);
+        var views=xnum(art.querySelector('a[href$="/analytics"]'));
+        if(!views){var vm=(art.innerText||'').match(/([\\d.,]+\\s*[万wWkKmM]?)\\s*(?:Views|次查看|查看)/i);if(vm)views=pn(vm[1]);}
+        var likes=xnum(art.querySelector('[data-testid="like"],[data-testid="unlike"]'));
+        var fav=xnum(art.querySelector('[data-testid="bookmark"],[data-testid="removeBookmark"]'));
+        var comm=xnum(art.querySelector('[data-testid="reply"]'));
+        var shares=xnum(art.querySelector('[data-testid="retweet"],[data-testid="unretweet"]'));
+        seen[canon]=1;
+        entries.push({url:canon,platform:'x',contentType:art.querySelector('video')?'video':'article',externalId:mUrl[2],title:title,metrics:{views:views,likes:likes,favorites:fav,comments:comm,shares:shares}});
+      });
     }
     var sel='a[href*="/p/"],a[href*="/answer/"],a[href*="/pin/"],a[href*="/video/BV"],a[href*="mp.weixin.qq.com/s"],a[href*="/post/"],a[href*="/article/details/"],a[href*="/developer/article/"],a[href*="/explore/"]';
     if(!entries.length)document.querySelectorAll(sel).forEach(function(a){
