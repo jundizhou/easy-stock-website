@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="tcmp dcmp">
+  <title id="tcmp">通用大模型聊天框 vs easy-stock 本地 AI 投研工作台对比</title>
+  <desc id="dcmp">对比直接把股票与截图贴给通用聊天框，与使用 easy-stock 先由确定性程序算清财报和盘面再交给 AI 研判的结构性差异。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .card { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .hi { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.8; }
+      .warn { fill: #fbf4f1; stroke: #c9816f; stroke-width: 1.6; }
+      .muted { fill: #f3f1eb; stroke: #d8d4c8; stroke-width: 1.3; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .kicker-w { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #b2432c; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 23px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 17px; font-weight: 700; fill: #141413; }
+      .h3 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 14.5px; font-weight: 700; fill: #141413; }
+      .small { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12.5px; fill: #52504a; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" rx="16" class="bg"/>
+  <text x="40" y="44" class="kicker">COMPARISON · 先算清事实，再让模型做判断</text>
+  <text x="40" y="76" class="h1">为什么直接把截图丢给通用聊天框，聊 A 股还是容易踩坑？</text>
+
+  <!-- Left: Generic Chat -->
+  <rect x="40" y="106" width="540" height="316" rx="14" class="warn"/>
+  <text x="64" y="138" class="kicker-w">通用大模型网页聊天框（ChatGPT / DeepSeek 等）</text>
+  <text x="64" y="168" class="h2">模型一边凑数据，一边顺着你给结论</text>
+
+  <rect x="64" y="186" width="492" height="50" rx="9" fill="#ffffff" stroke="#e4c2b8"/>
+  <text x="80" y="208" class="h3">1. 口径断层与算术幻觉</text>
+  <text x="80" y="227" class="small">容易把累计财报当单季值，漏掉 F10 分产品毛利率与净现金扣减</text>
+
+  <rect x="64" y="246" width="492" height="50" rx="9" fill="#ffffff" stroke="#e4c2b8"/>
+  <text x="80" y="268" class="h3">2. 静态 PE 一刀切 + 立场迎合</text>
+  <text x="80" y="287" class="small">缺乏公司原型路由与强制反证，问“能不能买”容易写多头八股文</text>
+
+  <rect x="64" y="306" width="492" height="50" rx="9" fill="#ffffff" stroke="#e4c2b8"/>
+  <text x="80" y="328" class="h3">3. 盘面失明 + 复盘/持仓割裂</text>
+  <text x="80" y="347" class="small">看不到盘中共振、龙虎榜、情绪周期与 10 只持仓两两相关性</text>
+
+  <text x="64" y="394" class="small" font-weight="600">适用：查通识概念、翻译研报、碎片化移动问答</text>
+
+  <!-- Right: easy-stock -->
+  <rect x="620" y="106" width="540" height="316" rx="14" class="hi"/>
+  <text x="644" y="138" class="kicker">easy-stock（本机 A 股 AI 投研工作台 · 依然用你的大模型）</text>
+  <text x="644" y="168" class="h2">程序先算死底座，再交模型做反证、排雷与巡检</text>
+
+  <rect x="644" y="186" width="492" height="50" rx="9" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="660" y="208" class="h3">1. 确定性财务与 16 项盘面底座</text>
+  <text x="660" y="227" class="small">Go 后端对接 6 路数据源算清近 4 季拐点、PS/EV-Sales 与四维共振</text>
+
+  <rect x="644" y="246" width="492" height="50" rx="9" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="660" y="268" class="h3">2. 5 类原型估值路由 + 强制排雷反证</text>
+  <text x="660" y="287" class="small">输出三情景隐含区间、技术压力锚点、存货/现金流排雷与截止日门控</text>
+
+  <rect x="644" y="306" width="492" height="50" rx="9" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="660" y="328" class="h3">3. 5 平台大 V 共识 + 持仓体检 + 本机隐私</text>
+  <text x="660" y="347" class="small">自动汇总雪球/淘股吧/星球/X/公众号，持仓与 API Key 全留本地硬盘</text>
+
+  <text x="644" y="394" class="kicker">定位：不是替代大模型，而是给你自选大模型装上专业 A 股投研底座</text>
+
+  <!-- Bottom strip -->
+  <rect x="40" y="440" width="1120" height="54" rx="10" class="muted"/>
+  <text x="64" y="472" class="small">同样一份 DeepSeek / Kimi / OpenAI API 余额：在工作台里叠加确定性财报底座与证据快照后，每一条结论都能点回财报科目和原文。</text>
+</svg>

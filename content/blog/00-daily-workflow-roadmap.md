@@ -15,8 +15,8 @@ summary: "刚装好客户端面对左侧两栏入口不知道从哪下手？先�
 cover: /images/blog/00-roadmap/workflow-map.svg
 coverAlt: easy-stock 全天候投研工作流路线图
 tags: [全景导读, 投研工作流, 免API Key, 新手入门]
-relatedFeature: /compare/
-relatedFeatureLabel: 对比通用大模型聊 A 股 vs easy-stock 工作台
+relatedFeature: /blog/compare-vs-generic-ai/
+relatedFeatureLabel: 深度对比：用通用大模型聊 A 股 vs easy-stock 工作台
 ---
 
 > [!SCENE] 刚装完客户端最常见的困惑

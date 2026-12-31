@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t12a d12a">
+  <title id="t12a">Token 统计账本结构与省钱三招</title>
+  <desc id="d12a">展示 Token 统计工作台如何按日/按月、按模块与模型区分真实 usage 与本地估算，并总结降低 60% 成本的三种实操技巧。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .card { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .hi { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.7; }
+      .muted { fill: #f3f1eb; stroke: #d8d4c8; stroke-width: 1.3; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 22px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 15.5px; font-weight: 700; fill: #141413; }
+      .num { font-family: ui-monospace, Menlo, monospace; font-size: 24px; font-weight: 700; fill: #141413; }
+      .small { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12.5px; fill: #52504a; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" rx="16" class="bg"/>
+  <text x="40" y="44" class="kicker">TOKEN LEDGER · 透明核账，不做黑盒消费</text>
+  <text x="40" y="76" class="h1">「Token 统计」工作台怎么看账 + 省下 60% API 开销的三招</text>
+
+  <!-- Left: Mock Token Usage Dashboard -->
+  <rect x="40" y="102" width="710" height="384" rx="14" class="card"/>
+  <text x="64" y="134" class="h2">侧边栏左下角 → Token 统计（按日 / 按月 · 筛选模块与模型）</text>
+
+  <!-- 4 Stat boxes -->
+  <rect x="64" y="152" width="154" height="82" rx="10" class="hi"/>
+  <text x="78" y="176" class="small">真实消耗</text>
+  <text x="78" y="208" class="num" fill="#1b5e46">Usage</text>
+  <text x="78" y="226" class="small">模型接口实返</text>
+
+  <rect x="230" y="152" width="154" height="82" rx="10" class="muted"/>
+  <text x="244" y="176" class="small">估算消耗</text>
+  <text x="244" y="208" class="num">Est.</text>
+  <text x="244" y="226" class="small">不并入真实总量</text>
+
+  <rect x="396" y="152" width="154" height="82" rx="10" class="muted"/>
+  <text x="410" y="176" class="small">输入 Token</text>
+  <text x="410" y="208" class="num">Prompt</text>
+  <text x="410" y="226" class="small">上下文与证据量</text>
+
+  <rect x="562" y="152" width="164" height="82" rx="10" class="muted"/>
+  <text x="576" y="176" class="small">输出 Token</text>
+  <text x="576" y="208" class="num">Output</text>
+  <text x="576" y="226" class="small">研报与推演生成</text>
+
+  <!-- Module & Gap rows -->
+  <rect x="64" y="252" width="320" height="210" rx="10" class="muted"/>
+  <text x="80" y="280" class="h2">功能模块消耗分布</text>
+  <text x="80" y="308" class="small">• 个股分析（标准/深度占主力）</text>
+  <text x="80" y="334" class="small">• 持仓 AI 巡检与调仓优化</text>
+  <text x="80" y="360" class="small">• 大 V 每日共识与单篇提炼</text>
+  <text x="80" y="386" class="small">• AI 总控台定时巡查叙事</text>
+  <text x="80" y="412" class="small">• AI 对话（标注 Hermes / Codex）</text>
+  <text x="80" y="444" class="kicker">一眼看出哪块最烧 Token</text>
+
+  <rect x="402" y="252" width="324" height="210" rx="10" class="muted"/>
+  <text x="418" y="280" class="h2">真实 Usage 缺口识别</text>
+  <text x="418" y="310" class="small">• 部分第三方兼容中转站不返回</text>
+  <text x="418" y="330" class="small">  标准 usage 字段，系统会标「缺口」</text>
+  <text x="418" y="362" class="small">• 缺口记录单独记入「估算消耗」，</text>
+  <text x="418" y="382" class="small">  绝不把估算值混进真实总量误导账单</text>
+  <text x="418" y="414" class="small">• 明细表支持逐日核对每个模型与</text>
+  <text x="418" y="434" class="small">  运行时，方便跟开放平台账单对齐</text>
+
+  <!-- Right: 3 Cost-saving tips -->
+  <rect x="772" y="102" width="388" height="384" rx="14" class="hi"/>
+  <text x="796" y="134" class="kicker">实测省下 60% API 费用的 3 个习惯</text>
+
+  <rect x="796" y="152" width="340" height="94" rx="10" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="814" y="180" class="h2">1. 先跑免 Key「量化速览」筛掉 70% 杂票</text>
+  <text x="814" y="206" class="small">看中一只票先零成本查拐点与毛利率，确认</text>
+  <text x="814" y="226" class="small">值得深看再开「标准 / 深度」买方研报。</text>
+
+  <rect x="796" y="260" width="340" height="94" rx="10" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="814" y="288" class="h2">2. 善用持仓巡检「24h 个股报告复用」</text>
+  <text x="814" y="314" class="small">当天已经跑过个股研究的标的，做组合巡检</text>
+  <text x="814" y="334" class="small">会自动复用，不必为同一只股票重复付费。</text>
+
+  <rect x="796" y="368" width="340" height="94" rx="10" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="814" y="396" class="h2">3. 合理控制巡查频率 + 知识星球按日汇总</text>
+  <text x="814" y="422" class="small">总控台选 30–60 分钟/次；高频发帖星球保持</text>
+  <text x="814" y="442" class="small">「关闭逐篇提炼」，交给晚间每日共识统一归纳。</text>
+</svg>

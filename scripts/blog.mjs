@@ -245,12 +245,18 @@ export function renderMarkdown(markdown) {
       continue;
     }
 
-    // Headings
+    // Headings (supports optional explicit {#custom-id} anchor)
     const headingMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
     if (headingMatch) {
       const level = headingMatch[1].length;
-      const text = headingMatch[2].trim();
-      const id = slugifyHeading(text, headingSeen);
+      let text = headingMatch[2].trim();
+      let explicitId = '';
+      const idMatch = text.match(/\s+\{#([A-Za-z0-9_-]+)\}$/);
+      if (idMatch) {
+        explicitId = idMatch[1];
+        text = text.slice(0, idMatch.index).trim();
+      }
+      const id = explicitId || slugifyHeading(text, headingSeen);
       if (level === 2) {
         toc.push({ id, text });
       }
@@ -414,7 +420,7 @@ function keyBadge(mode) {
   return { label: '需大模型 API Key', cls: 'is-key' };
 }
 
-function renderSiteHeader({ activeNav = 'blog' } = {}) {
+function renderSiteHeader({ activeNav = 'blog', enHref = '/en/' } = {}) {
   return `<header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
@@ -426,9 +432,8 @@ function renderSiteHeader({ activeNav = 'blog' } = {}) {
       <nav class="nav-links" aria-label="主导航">
         <a href="/">首页</a>
         <a${activeNav === 'blog' ? ' class="active"' : ''} href="/blog/">博客</a>
-        <a href="/compare/">对比聊天框</a>
         <a href="/faq/">常见问题</a>
-        <a href="/guide/">配置指南</a>
+        <a${activeNav === 'guide' ? ' class="active"' : ''} href="/blog/first-time-setup/">配置指南</a>
         <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
 
@@ -437,7 +442,7 @@ function renderSiteHeader({ activeNav = 'blog' } = {}) {
           <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a class="lang-link" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="lang-link" href="${escapeHtml(enHref)}" hreflang="en" lang="en">EN</a>
         <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 ${APP_VERSION}</a>
         <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -450,9 +455,9 @@ function renderSiteHeader({ activeNav = 'blog' } = {}) {
         <a href="/">返回首页</a>
         <a href="/blog/">实战博客与合集</a>
         <a href="/blog/series/tool-playbook/">全工具实战合集（13 篇路线图）</a>
-        <a href="/compare/">对比通用大模型</a>
+        <a href="/blog/compare-vs-generic-ai/">对比通用大模型聊 A 股</a>
+        <a href="/blog/first-time-setup/">安装与首次配置指南</a>
         <a href="/faq/">完整常见问题</a>
-        <a href="/guide/">安装与配置指南</a>
         <a href="/changelog/">版本更新日志</a>
         <a href="/#download">下载 ${APP_VERSION}</a>
       </nav>
@@ -471,9 +476,9 @@ function renderSiteFooter() {
         <div class="footer-links">
           <a href="/">首页</a>
           <a href="/blog/">实战博客</a>
-          <a href="/compare/">对比聊天框</a>
+          <a href="/blog/compare-vs-generic-ai/">对比聊天框</a>
           <a href="/faq/">常见问题</a>
-          <a href="/guide/">配置指南</a>
+          <a href="/blog/first-time-setup/">配置指南</a>
           <a href="/changelog/">更新日志</a>
           <a href="/blog/rss.xml">RSS</a>
           <a href="/llms.txt">llms.txt</a>
@@ -488,8 +493,11 @@ function renderSiteFooter() {
   </footer>`;
 }
 
-function renderDocument({ title, description, canonical, ogType = 'website', ogImage, jsonLd, cssHref, jsHref, mainHtml }) {
+function renderDocument({ title, description, canonical, ogType = 'website', ogImage, jsonLd, cssHref, jsHref, mainHtml, activeNav = 'blog', enHref = '/en/', enAlternate = '' }) {
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+  const hreflangTags = enAlternate
+    ? `\n  <link rel="alternate" hreflang="zh-CN" href="${escapeHtml(canonical)}">\n  <link rel="alternate" hreflang="en" href="${escapeHtml(enAlternate)}">`
+    : '';
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -504,7 +512,7 @@ function renderDocument({ title, description, canonical, ogType = 'website', ogI
   <meta property="og:image" content="${escapeHtml(fullOgImage)}">
   <meta name="theme-color" content="#faf9f6">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <link rel="canonical" href="${escapeHtml(canonical)}">${hreflangTags}
   <link rel="alternate" type="application/rss+xml" title="easy-stock 实战博客 RSS" href="${SITE_URL}/blog/rss.xml">
   <link rel="icon" href="/images/logo.png">
   <script>
@@ -518,7 +526,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
-  ${renderSiteHeader({ activeNav: 'blog' })}
+  ${renderSiteHeader({ activeNav, enHref })}
   ${mainHtml}
   ${renderSiteFooter()}
 </body>
@@ -560,6 +568,10 @@ export async function loadBlogData(root) {
       tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
       relatedFeature: String(data.relatedFeature || ''),
       relatedFeatureLabel: String(data.relatedFeatureLabel || ''),
+      enHref: String(data.enHref || '/en/'),
+      enAlternate: String(data.enAlternate || ''),
+      navActive: String(data.navActive || 'blog'),
+      badgeLabel: String(data.badgeLabel || ''),
       html: rendered.html,
       toc: rendered.toc,
       url: `/blog/${data.slug}/`,
@@ -612,22 +624,24 @@ export async function loadBlogData(root) {
 function renderBlogIndexPage({ posts, seriesList, cssHref, jsHref }) {
   const featuredSeries = seriesList[0];
   const latestDate = posts.reduce((max, p) => (p.updatedAt > max ? p.updatedAt : max), '2026-12-31');
-  const allCategories = ['全部', '免 API Key', '上手配置', 'AI 投研中枢'];
+  const allCategories = ['全部', '选型与对比', '入门与配置', '免 Key 看盘与盯盘', 'AI 深度研究与复盘'];
 
   const filterTagFor = post => {
     const set = new Set(['全部']);
-    if (post.keyMode === 'none' || post.keyMode === 'optional') set.add('免 API Key');
-    if (post.phase.includes('导读') || post.phase.includes('配置')) set.add('上手配置');
-    if (post.phase.includes('中枢') || post.tool.includes('总控台')) set.add('AI 投研中枢');
+    if (!post.series || post.slug === 'compare-vs-generic-ai') set.add('选型与对比');
+    if (post.series && post.order <= 2) set.add('入门与配置');
+    if (post.keyMode === 'none' || (post.series && post.order >= 3 && post.order <= 7)) set.add('免 Key 看盘与盯盘');
+    if ((post.series && (post.order === 2 || post.order >= 8)) || post.slug === 'compare-vs-generic-ai') set.add('AI 深度研究与复盘');
     return Array.from(set).join('|');
   };
 
+  const isComplete = featuredSeries && featuredSeries.publishedCount >= featuredSeries.totalCount;
   const featuredHtml = featuredSeries
     ? `<section class="blog-series-banner" aria-label="精选合集">
         <div class="blog-series-banner-body">
           <div class="blog-series-banner-meta">
             <span class="blog-pill is-accent">主打合集</span>
-            <span class="blog-pill">${featuredSeries.publishedCount} / ${featuredSeries.totalCount} 篇已上线 · 持续更新</span>
+            <span class="blog-pill">${featuredSeries.publishedCount} / ${featuredSeries.totalCount} 篇${isComplete ? '全完结' : '已上线 · 持续更新'}</span>
           </div>
           <h2><a href="${featuredSeries.url}">${escapeHtml(featuredSeries.title)}</a></h2>
           <p>${escapeHtml(featuredSeries.description)}</p>
@@ -652,7 +666,7 @@ function renderBlogIndexPage({ posts, seriesList, cssHref, jsHref }) {
                 }
               </li>`).join('')}
           </ol>
-          <a class="text-link blog-preview-more" href="${featuredSeries.url}">展开剩余 ${Math.max(0, featuredSeries.totalCount - 5)} 篇预告 →</a>
+          <a class="text-link blog-preview-more" href="${featuredSeries.url}">${isComplete ? `查看全部 ${featuredSeries.totalCount} 篇完整路线图 →` : `展开剩余 ${Math.max(0, featuredSeries.totalCount - 5)} 篇预告 →`}</a>
         </div>
       </section>`
     : '';
@@ -663,7 +677,7 @@ function renderBlogIndexPage({ posts, seriesList, cssHref, jsHref }) {
       return `<article class="blog-card" data-blog-card data-blog-filters="${escapeHtml(filterTagFor(post))}">
         <a class="blog-card-media" href="${post.url}" tabindex="-1" aria-hidden="true">
           <img src="${escapeHtml(post.cover)}" loading="lazy" alt="${escapeHtml(post.coverAlt)}">
-          ${post.episode ? `<span class="blog-card-ep">${escapeHtml(post.episode)}</span>` : ''}
+          ${post.episode ? `<span class="blog-card-ep">${escapeHtml(post.episode)}</span>` : post.badgeLabel ? `<span class="blog-card-ep">${escapeHtml(post.badgeLabel)}</span>` : ''}
         </a>
         <div class="blog-card-body">
           <div class="blog-card-meta">
@@ -842,7 +856,7 @@ function renderSeriesPage({ series, cssHref, jsHref }) {
           <span aria-hidden="true">/</span>
           <span>${escapeHtml(series.shortTitle || series.title)}</span>
         </nav>
-        <p class="eyebrow">SERIES · ${series.publishedCount} / ${series.totalCount} 篇已上线 · 适配 ${APP_VERSION}</p>
+        <p class="eyebrow">SERIES · ${series.publishedCount} / ${series.totalCount} 篇${series.publishedCount >= series.totalCount ? '全完结' : '已上线'} · 适配 ${APP_VERSION}</p>
         <h1>${escapeHtml(series.title)}</h1>
         <p class="hero-lead">${escapeHtml(series.description)}</p>
         <div class="hero-actions">
@@ -948,9 +962,9 @@ function renderPostPage({ post, cssHref, jsHref }) {
                 <span>${escapeHtml(post.next.phase)}</span>
               </a>`
             : `<a class="blog-pn-card is-next is-muted" href="${series ? series.url : '/blog/'}">
-                <span class="topic-kicker">后续连载预告 →</span>
-                <strong>查看合集后续篇目路线图</strong>
-                <span>其余工具实战篇持续更新中</span>
+                <span class="topic-kicker">${series && series.publishedCount >= series.totalCount ? '合集完结 →' : '后续连载预告 →'}</span>
+                <strong>${series && series.publishedCount >= series.totalCount ? '返回 13 篇全工具实战路线图' : '查看合集后续篇目路线图'}</strong>
+                <span>${series && series.publishedCount >= series.totalCount ? '按需回查任意工作台场景教程' : '其余工具实战篇持续更新中'}</span>
               </a>`
           }
         </nav>`
@@ -980,7 +994,7 @@ function renderPostPage({ post, cssHref, jsHref }) {
       </nav>
 
       <div class="blog-article-badges">
-        ${post.episode ? `<span class="blog-pill is-accent">实战合集 · ${escapeHtml(post.episode)}</span>` : ''}
+        ${post.episode ? `<span class="blog-pill is-accent">实战合集 · ${escapeHtml(post.episode)}</span>` : post.badgeLabel ? `<span class="blog-pill is-accent">${escapeHtml(post.badgeLabel)}</span>` : ''}
         ${post.phase ? `<span class="blog-pill is-subtle">${escapeHtml(post.phase)}</span>` : ''}
         <span class="blog-pill ${kb.cls}">${escapeHtml(kb.label)}</span>
         <span class="blog-pill">适配 ${escapeHtml(post.version)}</span>
@@ -1009,7 +1023,7 @@ function renderPostPage({ post, cssHref, jsHref }) {
         </div>
         <div class="cta-band-actions">
           <a class="btn btn-primary btn-sm" href="/#download">下载 ${APP_VERSION}</a>
-          <a class="btn btn-secondary btn-sm" href="/guide/">最短配置速查</a>
+          <a class="btn btn-secondary btn-sm" href="${post.slug === 'first-time-setup' ? '/blog/series/tool-playbook/' : '/blog/first-time-setup/'}">${post.slug === 'first-time-setup' ? '查看 13 篇合集路线图' : '安装与首次配置指南'}</a>
         </div>
       </div>
     </article>
@@ -1069,6 +1083,9 @@ function renderPostPage({ post, cssHref, jsHref }) {
       cssHref,
       jsHref,
       mainHtml,
+      activeNav: post.navActive,
+      enHref: post.enHref,
+      enAlternate: post.enAlternate,
     }),
   };
 }

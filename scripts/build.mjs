@@ -14,9 +14,7 @@ const publicDir = path.join(root, 'public');
 const htmlEntries = [
   'index.html',
   'en/index.html',
-  'guide/index.html',
   'en/guide/index.html',
-  'compare/index.html',
   'en/compare/index.html',
   'faq/index.html',
   'en/faq/index.html',

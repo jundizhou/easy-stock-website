@@ -73,6 +73,24 @@ async function resolveDynamicBlog(urlPath) {
   return null;
 }
 
+async function resolveRedirect(urlPath) {
+  const clean = decodeURIComponent(urlPath.split('?')[0]);
+  try {
+    const raw = await readFile(path.join(root, 'public/_redirects'), 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const [from, to, code] = trimmed.split(/\s+/);
+      if (from === clean && to) {
+        return { location: to, status: Number(code) || 301 };
+      }
+    }
+  } catch {
+    // ignore missing redirects
+  }
+  return null;
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const reqUrl = req.url || '/';
@@ -87,6 +105,12 @@ const server = http.createServer(async (req, res) => {
 
     const target = await resolveFile(reqUrl);
     if (!target) {
+      const redirect = await resolveRedirect(reqUrl);
+      if (redirect) {
+        res.writeHead(redirect.status, { Location: redirect.location });
+        res.end();
+        return;
+      }
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('404 Not Found');
       return;

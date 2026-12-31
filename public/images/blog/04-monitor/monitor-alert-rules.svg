@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="t04 d04">
+  <title id="t04">监控中心三层预警分级与通知机制</title>
+  <desc id="d04">说明监控中心如何将持仓、关注仓和规则池去重扫描，并按紧急、提醒、记录三级分级触达桌面与飞书钉钉。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .card { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .hi { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.7; }
+      .warn { fill: #fbf4f1; stroke: #b2432c; stroke-width: 1.7; }
+      .muted { fill: #f3f1eb; stroke: #d8d4c8; stroke-width: 1.4; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 22px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: #141413; }
+      .small { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12.5px; fill: #52504a; }
+      .tag-w { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #b2432c; }
+      .tag-g { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #1b5e46; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="470" rx="16" class="bg"/>
+  <text x="40" y="44" class="kicker">MONITORING DISCIPLINE · 不被刷屏、不错过关键买卖点</text>
+  <text x="40" y="76" class="h1">上班族怎么配监控规则？按「紧急 / 提醒 / 记录」三级分层</text>
+
+  <!-- 3 Tiers -->
+  <rect x="40" y="106" width="356" height="240" rx="14" class="warn"/>
+  <text x="64" y="138" class="tag-w">级别 1 · 紧急（Immediate）</text>
+  <text x="64" y="168" class="h2">跌破止损线 / 触及止盈锚</text>
+  <text x="64" y="200" class="small">• 触发立刻弹出应用全局顶部提醒</text>
+  <text x="64" y="226" class="small">• 立即直推飞书/钉钉群，不等待合并</text>
+  <text x="64" y="252" class="small">• 不受 23:00–08:30 静默时段限制</text>
+  <rect x="64" y="280" width="308" height="46" rx="8" fill="#ffffff" stroke="#e4c2b8"/>
+  <text x="78" y="308" class="small" font-weight="600">适用：重仓止损、关键支撑跌破、急拉止盈</text>
+
+  <rect x="422" y="106" width="356" height="240" rx="14" class="hi"/>
+  <text x="446" y="138" class="tag-g">级别 2 · 提醒（Digest · 推荐主力）</text>
+  <text x="446" y="168" class="h2">关注股放量启动 / 涨跌幅异动</text>
+  <text x="446" y="200" class="small">• 默认每 5 分钟合并成一条摘要推送</text>
+  <text x="446" y="226" class="small">• 遵守北京时间 23:00–08:30 静默时段</text>
+  <text x="446" y="252" class="small">• 可选仅飞书、仅钉钉或全部已启用渠道</text>
+  <rect x="446" y="280" width="308" height="46" rx="8" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="460" y="308" class="small" font-weight="600">适用：自选股突破买点、盘中快速拉升回落</text>
+
+  <rect x="804" y="106" width="356" height="240" rx="14" class="card"/>
+  <text x="828" y="138" class="small" font-weight="700">级别 3 · 记录（Local Log）</text>
+  <text x="828" y="168" class="h2">一般观察点位与盘后复盘留痕</text>
+  <text x="828" y="200" class="small">• 仅保存在本机监控数据库，不推手机</text>
+  <text x="828" y="226" class="small">• 避免盘中消息轰炸消耗注意力</text>
+  <text x="828" y="252" class="small">• 盘后打开触发记录复盘验证信号质量</text>
+  <rect x="828" y="280" width="308" height="46" rx="8" class="muted"/>
+  <text x="842" y="308" class="small" font-weight="600">适用：轻仓观察池、测试新预警条件</text>
+
+  <!-- Bottom note -->
+  <rect x="40" y="370" width="1120" height="68" rx="12" class="muted"/>
+  <text x="64" y="398" class="kicker">透明送达状态与交易所异动联动</text>
+  <text x="64" y="422" class="small">每条触发清晰标注「等待发送 / 摘要待发送 / 已送达 / 发送失败」；并同步盯紧「异动预警」页的交易所偏离值口径，避免追高撞上异动停牌监管。</text>
+</svg>

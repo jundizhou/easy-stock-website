@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t03 d03">
+  <title id="t03">四维共振对比模型与四种盘面角色判别</title>
+  <desc id="d03">展示分时与日K四维共振拆解指标，以及领涨、同频、跟涨、跷跷板四种关系如何指导盘中决策。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .card { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .hi { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.7; }
+      .warn { fill: #fbf4f1; stroke: #c9816f; stroke-width: 1.5; }
+      .muted { fill: #f3f1eb; stroke: #d8d4c8; stroke-width: 1.3; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 23px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: #141413; }
+      .small { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12.5px; fill: #52504a; }
+      .tag-g { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12px; font-weight: 650; fill: #1b5e46; }
+      .tag-w { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12px; font-weight: 650; fill: #b2432c; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" rx="16" class="bg"/>
+  <text x="40" y="44" class="kicker">INTRADAY &amp; DAILY RESONANCE · v2.0.3 新增核心能力</text>
+  <text x="40" y="76" class="h1">盘中共振对比：不只看相关系数，而是拆成「四维模型 + 四类角色」</text>
+
+  <!-- Top Row: 4 Dimensions -->
+  <rect x="40" y="102" width="1120" height="162" rx="14" class="card"/>
+  <text x="64" y="132" class="kicker">四维跟随度精算（支持「当日分时每 60 秒刷新」与「多周期日 K」两种模式）</text>
+
+  <rect x="64" y="148" width="256" height="96" rx="10" class="muted"/>
+  <text x="80" y="174" class="h2">1. 价格节奏一致度</text>
+  <text x="80" y="198" class="small">分时/日 K 同涨同跌节奏</text>
+  <text x="80" y="218" class="small">过滤“收盘同涨、过程乱走”</text>
+
+  <rect x="336" y="148" width="256" height="96" rx="10" class="muted"/>
+  <text x="352" y="174" class="h2">2. 脉冲响应 / 攻守弹性</text>
+  <text x="352" y="198" class="small">核心标的一拉升它跟不跟</text>
+  <text x="352" y="218" class="small">回撤时抗跌还是更脆</text>
+
+  <rect x="608" y="148" width="256" height="96" rx="10" class="muted"/>
+  <text x="624" y="174" class="h2">3. 分钟级 / 日级领滞</text>
+  <text x="624" y="198" class="small">测算谁先启动、谁滞后几分钟</text>
+  <text x="624" y="218" class="small">把领涨龙和跟风杂毛分开</text>
+
+  <rect x="880" y="148" width="256" height="96" rx="10" class="muted"/>
+  <text x="896" y="174" class="h2">4. 5 日同位量比 / 量能</text>
+  <text x="896" y="198" class="small">叠加 5 日同时段量比基线</text>
+  <text x="896" y="218" class="small">核验是真放量共振还是无量跟飘</text>
+
+  <!-- Bottom Row: 4 Roles -->
+  <text x="40" y="300" class="kicker">自动共振榜（全市场活跃股 + 主要宽基指数统一排序）输出 4 种盘面角色</text>
+
+  <rect x="40" y="316" width="266" height="190" rx="12" class="hi"/>
+  <text x="60" y="346" class="tag-g">角色 ① · 领涨（Lead）</text>
+  <text x="60" y="374" class="h2">早于目标启动且弹性更强</text>
+  <text x="60" y="404" class="small">• 板块真正定调的风向标</text>
+  <text x="60" y="428" class="small">• 适合作为盘中观察锚点：</text>
+  <text x="60" y="450" class="small">  它封板/走强，后排才有溢价</text>
+  <text x="60" y="480" class="tag-g">用途：定主线强度锚</text>
+
+  <rect x="324" y="316" width="266" height="190" rx="12" class="card"/>
+  <text x="344" y="346" class="tag-g">角色 ② · 同频（Sync）</text>
+  <text x="344" y="374" class="h2">分钟级同步放量共振</text>
+  <text x="344" y="404" class="small">• 与目标同一波资金驱动</text>
+  <text x="344" y="428" class="small">• 龙头买不到时，用同频榜</text>
+  <text x="344" y="450" class="small">  找容量核心或低位补涨备选</text>
+  <text x="344" y="480" class="tag-g">用途：找核心梯队伴生股</text>
+
+  <rect x="608" y="316" width="266" height="190" rx="12" class="card"/>
+  <text x="628" y="346" class="small" font-weight="600">角色 ③ · 跟涨（Follow）</text>
+  <text x="628" y="374" class="h2">滞后拉升、弹性偏弱</text>
+  <text x="628" y="404" class="small">• 往往是前排封板后资金溢出</text>
+  <text x="628" y="428" class="small">• 分歧时最容易先掉队回落</text>
+  <text x="628" y="450" class="small">• 盘中看到只跟涨不放量慎追</text>
+  <text x="628" y="480" class="small" font-weight="600">用途：防踩后排杂毛坑</text>
+
+  <rect x="892" y="316" width="268" height="190" rx="12" class="warn"/>
+  <text x="912" y="346" class="tag-w">角色 ④ · 跷跷板（Seesaw）</text>
+  <text x="912" y="374" class="h2">明显负相关、资金抽血对冲</text>
+  <text x="912" y="404" class="small">• 你涨我跌（如红利 vs 成长）</text>
+  <text x="912" y="428" class="small">• 帮你在存量缩量市看清资金</text>
+  <text x="912" y="450" class="small">  正从哪条线流向另一条线</text>
+  <text x="912" y="480" class="tag-w">用途：识别风格切换与对冲</text>
+</svg>

@@ -16,13 +16,13 @@
 
 - [中文官网首页](https://easy-stock.org/): 产品定位、2 分 30 秒中文配音演示短片、9 大工作区（12 张实机界面）与下载入口
 - [English Home](https://easy-stock.org/en/): English overview, narrated walkthrough with English captions, and v2.0.3 installers
-- [通用大模型聊股票 vs easy-stock 对比](https://easy-stock.org/compare/): 详细对比直接用 ChatGPT/DeepSeek 聊 A 股与使用本地 A 股 AI 投研工作台在口径、幻觉控制、复盘与隐私上的差异
+- [实战博客与全工具合集](https://easy-stock.org/blog/): 面向真实 A 股交易与投研场景的 13 篇全完结实战教程合集 + 深度对比文章，含实机标注配图与全天候工具联动路线图
+- [全工具实战合集路线图](https://easy-stock.org/blog/series/tool-playbook/): 从 00 全景导读、01 安装与首次配置（大模型 / 飞书钉钉 / 平台授权）、02 全天候 AI 总控台，到 03–07 免 Key 看盘底座与 08–12 AI 深度研判及自动化闭环（全 13 篇已上线）
+- [通用大模型聊股票 vs easy-stock 深度对比](https://easy-stock.org/blog/compare-vs-generic-ai/): 10 项核心投研维度实测对比直接用 ChatGPT/DeepSeek 聊 A 股与使用本地 A 股 AI 投研工作台的差异（原 `/compare/` 已 301 归并）
+- [安装与首次配置指南](https://easy-stock.org/blog/first-time-setup/): macOS / Windows 安装校验、DeepSeek / Kimi 模型配置、飞书/钉钉群机器人与雪球/淘股吧/知识星球/X 同步（原 `/guide/` 已 301 归并）
 - [Comparison (English)](https://easy-stock.org/en/compare/): Generic chatbot vs. deterministic + auditable China A-share AI research workbench
 - [A 股 AI 投研常见问题百科](https://easy-stock.org/faq/): 16 个高频问题解答（费用、免 Key 功能、模型支持、数据来源、合规边界、隐私安全等）
 - [FAQ (English)](https://easy-stock.org/en/faq/): Key questions on licensing, local privacy, model APIs, and Chinese desktop UI
-- [安装与最短配置指南](https://easy-stock.org/guide/): macOS / Windows 安装校验、DeepSeek / Kimi 模型配置、雪球/淘股吧/知识星球/X 同步与飞书钉钉推送
-- [实战博客与全工具合集](https://easy-stock.org/blog/): 面向真实 A 股交易与投研场景的 13 篇实战教程合集，含实机标注配图、配置排坑与全天候工具联动路线图
-- [全工具实战合集路线图](https://easy-stock.org/blog/series/tool-playbook/): 从 00 全景导读、01 首次配置大模型与飞书/钉钉通知、02 全天候 AI 总控台，到免 Key 看盘底座与 AI 深度研判的完整连载目录
 - [English Quick Start](https://easy-stock.org/en/guide/): Step-by-step setup and Chinese desktop UI glossary
 - [版本更新日志](https://easy-stock.org/changelog/): 公开稳定版（v2.0.3 至 v1.8.6）核心演进与校验链接
 

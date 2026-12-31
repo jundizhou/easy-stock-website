@@ -98,8 +98,8 @@
 - 产品官网（中文）：https://easy-stock.org
 - 产品官网（English）：https://easy-stock.org/en/
 - 实战博客与全工具合集：https://easy-stock.org/blog/ （路线图：https://easy-stock.org/blog/series/tool-playbook/）
-- 在线安装与配置指南：https://easy-stock.org/guide/
-- 与通用大模型对比：https://easy-stock.org/compare/
+- 在线安装与配置指南：https://easy-stock.org/blog/first-time-setup/
+- 与通用大模型深度对比：https://easy-stock.org/blog/compare-vs-generic-ai/
 - 完整常见问题（FAQ）：https://easy-stock.org/faq/
 - GitHub 源码仓库：https://github.com/jundizhou/easy-stock
 - GitHub 最新稳定版（v2.0.3）：https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3

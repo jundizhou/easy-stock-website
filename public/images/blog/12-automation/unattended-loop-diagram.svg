@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t12b d12b">
+  <title id="t12b">easy-stock 全天无人值守投研自动化流水线</title>
+  <desc id="d12b">串联盘中总控台定时巡查与监控预警、盘后 15:30 持仓定时巡检、22:00 深交所交易日历大 V 复盘推送与周末 Token 账本复查。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .card { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .hi { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.7; }
+      .muted { fill: #f3f1eb; stroke: #d8d4c8; stroke-width: 1.3; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 22px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: #141413; }
+      .small { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12.5px; fill: #52504a; }
+      .time { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .arr { stroke: #1b5e46; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="ar12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1,1 L7,4 L1,7" fill="none" stroke="#1b5e46" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="440" rx="16" class="bg"/>
+  <text x="40" y="44" class="kicker">AUTOMATION LOOP · 把重复劳动交给本机定时器，把注意力留给决策</text>
+  <text x="40" y="76" class="h1">一套顺手的无人值守投研流水线（全程本机运行 · 按深交所日历避休市）</text>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="108" width="256" height="226" rx="14" class="card"/>
+  <rect x="60" y="128" width="126" height="26" rx="13" fill="#1b5e46"/>
+  <text x="123" y="145" text-anchor="middle" class="time">09:30 – 15:00</text>
+  <text x="60" y="186" class="h2">盘中自动巡查 + 盯盘</text>
+  <text x="60" y="214" class="small">• AI 总控台：30 分钟/次快照</text>
+  <text x="60" y="238" class="small">• 监控中心：紧急止损直推群</text>
+  <text x="60" y="262" class="small">• 提醒类按 5 分钟合并摘要</text>
+  <text x="60" y="304" class="kicker">结果：上班不焦虑、不漏线</text>
+
+  <path d="M 296 220 L 324 220" class="arr" marker-end="url(#ar12)"/>
+
+  <!-- Stage 2 -->
+  <rect x="330" y="108" width="256" height="226" rx="14" class="card"/>
+  <rect x="350" y="128" width="114" height="26" rx="13" fill="#141413"/>
+  <text x="407" y="145" text-anchor="middle" class="time">收盘 15:30</text>
+  <text x="350" y="186" class="h2">持仓方案定时体检</text>
+  <text x="350" y="214" class="small">• 自动复用 24h 个股研报</text>
+  <text x="350" y="238" class="small">• 四维评分检查相关性变化</text>
+  <text x="350" y="262" class="small">• 推送 Markdown 摘要到群</text>
+  <text x="350" y="304" class="kicker">结果：收盘即知组合风控</text>
+
+  <path d="M 586 220 L 614 220" class="arr" marker-end="url(#ar12)"/>
+
+  <!-- Stage 3 -->
+  <rect x="620" y="108" width="256" height="226" rx="14" class="hi"/>
+  <rect x="640" y="128" width="126" height="26" rx="13" fill="#1b5e46"/>
+  <text x="703" y="145" text-anchor="middle" class="time">交易日前 22:00</text>
+  <text x="640" y="186" class="h2">大 V 定时复盘共识</text>
+  <text x="640" y="214" class="small">• 5 平台自动增量抓帖清洗</text>
+  <text x="640" y="238" class="small">• 出四层共识分歧与次日剧本</text>
+  <text x="640" y="262" class="small">• 飞书/钉钉卡片送达手机</text>
+  <text x="640" y="304" class="kicker">结果：睡前 5 分钟定明日预案</text>
+
+  <path d="M 876 220 L 904 220" class="arr" marker-end="url(#ar12)"/>
+
+  <!-- Stage 4 -->
+  <rect x="910" y="108" width="250" height="226" rx="14" class="card"/>
+  <rect x="930" y="128" width="108" height="26" rx="13" fill="#b2432c"/>
+  <text x="984" y="145" text-anchor="middle" class="time">每周复核</text>
+  <text x="930" y="186" class="h2">Token 账本与迭代</text>
+  <text x="930" y="214" class="small">• 查各模块消耗与模型性价比</text>
+  <text x="930" y="238" class="small">• 复盘个人日记与持仓调仓</text>
+  <text x="930" y="262" class="small">• 迭代 Skills 与自选规则池</text>
+  <text x="930" y="304" class="kicker">结果：形成可复利个人体系</text>
+
+  <!-- Footer -->
+  <rect x="40" y="356" width="1120" height="58" rx="10" class="muted"/>
+  <text x="64" y="390" class="small">运行提醒：全部定时任务与消息推送仅在本地客户端运行期间执行；保持电脑唤醒挂起即可自动跑完，不上传云端、绝不自动下单。</text>
+</svg>

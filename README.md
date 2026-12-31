@@ -3,8 +3,8 @@
 独立静态官网项目，面向中国大陆与海外访客提供中英双语产品展示、安装包下载与配置指南。**零第三方依赖**，所有字体与截图均本地自托管，无外部被墙 CDN 依赖，Cloudflare Pages 秒级构建。
 
 - **主站（简体中文）**：`/`
-- **中文安装与配置指南**：`/guide/`
-- **实战博客与工具合集**：`/blog/`（源稿位于 `content/blog/*.md`，合集路线图位于 `content/blog/series.json`）
+- **实战博客与工具合集**：`/blog/`（含 13 篇工具实战合集与深度对比文章，源稿位于 `content/blog/*.md`，合集路线图位于 `content/blog/series.json`）
+- **中文安装与配置指南**：`/blog/first-time-setup/`（原 `/guide/` 与 `/compare/` 已在 `public/_redirects` 配置 301 重定向）
 - **English Home**：`/en/`
 - **English Quick Start**：`/en/guide/`
 
@@ -30,4 +30,4 @@ npm run preview   # 预览 dist/ 生产构建
 
 ## 升级安装包版本
 
-当 [jundizhou/easy-stock](https://github.com/jundizhou/easy-stock/releases) 发布新版本时，更新 `index.html`、`en/index.html`、`guide/index.html` 与 `en/guide/index.html` 中的版本号和下载链接，推送至 `main` 后 Cloudflare Pages 自动重新上线。
+当 [jundizhou/easy-stock](https://github.com/jundizhou/easy-stock/releases) 发布新版本时，更新 `index.html`、`en/index.html`、`content/blog/01-first-time-setup.md`、`scripts/blog.mjs` 与 `en/guide/index.html` 中的版本号和下载链接，推送至 `main` 后 Cloudflare Pages 自动重新上线。

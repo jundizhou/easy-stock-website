@@ -1,6 +1,10 @@
 /zh / 301
 /zh/ / 301
 /en.html /en/ 301
-/guide.html /guide/ 301
+/compare /blog/compare-vs-generic-ai/ 301
+/compare/ /blog/compare-vs-generic-ai/ 301
+/guide /blog/first-time-setup/ 301
+/guide/ /blog/first-time-setup/ 301
+/guide.html /blog/first-time-setup/ 301
 /quick-start.html /en/guide/ 301
 /download /#download 302
