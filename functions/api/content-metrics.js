@@ -215,6 +215,7 @@ async function upsertItemRow(db, raw) {
 
 async function seedDefaultItems(db) {
   const nowSec = Math.floor(Date.now() / 1000);
+  const today = getBeijingDate(0, Date.now());
   let inserted = 0;
   for (const item of SEED_CONTENT_ITEMS) {
     const res = await db
@@ -237,7 +238,20 @@ async function seedDefaultItems(db) {
         nowSec
       )
       .run();
-    if (Number(res?.meta?.changes || 0) > 0) inserted += 1;
+    const changed = Number(res?.meta?.changes || 0);
+    if (changed > 0) inserted += 1;
+    if (item.initial_metrics) {
+      const row = await db.prepare(`SELECT id FROM content_items WHERE url = ?1 LIMIT 1`).bind(item.url).first();
+      if (row?.id) {
+        const existingSnap = await db
+          .prepare(`SELECT 1 FROM content_metrics_daily WHERE content_id = ?1 LIMIT 1`)
+          .bind(Number(row.id))
+          .first();
+        if (!existingSnap) {
+          await upsertMetricSnapshot(db, Number(row.id), today, item.initial_metrics, 'manual');
+        }
+      }
+    }
   }
   return inserted;
 }

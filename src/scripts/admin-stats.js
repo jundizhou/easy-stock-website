@@ -398,21 +398,29 @@ function buildBookmarkletCode(token, endpoint) {
       }catch(e){}
     }
     if(h==='x.com'||h.endsWith('.x.com')||h.includes('twitter.com')){
-      function xnum(el){if(!el)return 0;var al=el.getAttribute('aria-label')||'';var t=(al+' '+(el.innerText||'')).replace(/,/g,'');var m=t.match(/([\\d.]+)\\s*([万wWkKmM])?/);if(!m)return 0;var v=parseFloat(m[1]);if(!isFinite(v))return 0;var u=(m[2]||'').toLowerCase();return Math.round(u==='m'?v*1000000:(u==='万'||u==='w')?v*10000:u==='k'?v*1000:v);}
-      document.querySelectorAll('article[data-testid="tweet"]').forEach(function(art){
-        var timeEl=art.querySelector('time');var linkEl=timeEl&&timeEl.closest('a');
-        if(!linkEl||!linkEl.href)return;
-        var mUrl=linkEl.href.match(/\\/([^\\/]+)\\/status\\/(\\d+)/);if(!mUrl)return;
+      function xnum(s){s=String(s||'').replace(/,/g,'');var m=s.match(/([\\d.]+)\\s*([万wWkKmM])?/);if(!m)return 0;var v=parseFloat(m[1]);if(!isFinite(v))return 0;var u=(m[2]||'').toLowerCase();return Math.round(u==='m'?v*1000000:(u==='万'||u==='w')?v*10000:u==='k'?v*1000:v);}
+      document.querySelectorAll('article').forEach(function(art){
+        var links=[].slice.call(art.querySelectorAll('a[href*="/status/"]'));
+        var mUrl=null;
+        for(var li=0;li<links.length;li++){var mm=(links[li].href||'').match(/^https:\\/\\/x\\.com\\/([^\\/]+)\\/status\\/(\\d+)$/);if(mm){mUrl=mm;break;}}
+        if(!mUrl)return;
         var canon='https://x.com/'+mUrl[1]+'/status/'+mUrl[2];if(seen[canon])return;
-        var txtEl=art.querySelector('[data-testid="tweetText"]');
-        var body=(txtEl?txtEl.innerText:'').replace(/\\s+/g,' ').trim();
-        var title=('@'+mUrl[1]+': '+(body||'X 推文')).slice(0,180);
-        var views=xnum(art.querySelector('a[href$="/analytics"]'));
-        if(!views){var vm=(art.innerText||'').match(/([\\d.,]+\\s*[万wWkKmM]?)\\s*(?:Views|次查看|查看)/i);if(vm)views=pn(vm[1]);}
-        var likes=xnum(art.querySelector('[data-testid="like"],[data-testid="unlike"]'));
-        var fav=xnum(art.querySelector('[data-testid="bookmark"],[data-testid="removeBookmark"]'));
-        var comm=xnum(art.querySelector('[data-testid="reply"]'));
-        var shares=xnum(art.querySelector('[data-testid="retweet"],[data-testid="unretweet"]'));
+        var rawTxt=(art.innerText||'').trim();
+        var lines=rawTxt.split(/\\n+/).filter(function(l){return l&&l.trim().length>3&&!/^@|^\\d+[.,\\d]*[kKmMwW万]?$|^(Show more|Repost|Reply|Like|Views)$/.test(l.trim());});
+        var body=(lines.slice(1,4).join(' ')||lines[0]||'X 推文').replace(/\\s+/g,' ').trim();
+        var title=('@'+mUrl[1]+': '+body).slice(0,180);
+        var views=0,likes=0,fav=0,comm=0,shares=0;
+        var vm=(rawTxt+' '+(document.body.innerText||'').slice(0,2500)).match(/([\\d.,]+\\s*[万wWkKmM]?)\\s*(?:Views|次查看)/i);
+        if(vm&&document.querySelectorAll('article').length<=3)views=xnum(vm[1]);
+        var aEl=art.querySelector('a[href$="/analytics"]');if(aEl)views=xnum(aEl.getAttribute('aria-label')||aEl.innerText);
+        art.querySelectorAll('button[aria-label],a[aria-label]').forEach(function(b){
+          var al=b.getAttribute('aria-label')||'';
+          if(/Repl/i.test(al))comm=xnum(al);
+          else if(/repost/i.test(al))shares=xnum(al);
+          else if(/Like/i.test(al))likes=xnum(al);
+          else if(/Bookmark/i.test(al))fav=xnum(al);
+          else if(/View/i.test(al))views=xnum(al);
+        });
         seen[canon]=1;
         entries.push({url:canon,platform:'x',contentType:art.querySelector('video')?'video':'article',externalId:mUrl[2],title:title,metrics:{views:views,likes:likes,favorites:fav,comments:comm,shares:shares}});
       });
