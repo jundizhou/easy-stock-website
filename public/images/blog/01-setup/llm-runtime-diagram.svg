@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t2 d2">
+  <title id="t2">大模型运行时配置与测试验证流程</title>
+  <desc id="d2">展示 Hermes 与 Codex 双运行时、服务商 API 填写要点、多套模型 Profile 分层及保存并测试连接闭环。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .panel { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .subpanel { fill: #f5f4ef; stroke: #dfdcd2; stroke-width: 1.2; }
+      .hi { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.6; }
+      .warn { fill: #fbf4f1; stroke: #c9816f; stroke-width: 1.5; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 22px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: #141413; }
+      .txt { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 13.5px; fill: #4a4945; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; fill: #141413; }
+      .small { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12px; fill: #66645e; }
+      .btn-dark { fill: #141413; }
+      .btn-txt { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12.5px; font-weight: 600; fill: #faf9f6; }
+      .btn-green { fill: #1b5e46; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" rx="16" class="bg"/>
+
+  <text x="40" y="44" class="kicker">SETTINGS · 大模型和运行时配置</text>
+  <text x="40" y="76" class="h1">配置一套共享模型，打通个股研报、大 V 复盘、持仓巡检与 AI 对话</text>
+
+  <!-- Left Mock Drawer -->
+  <rect x="40" y="102" width="668" height="402" rx="14" class="panel"/>
+  <text x="64" y="134" class="h2">系统设置 → 大模型和运行时配置（关键填写项）</text>
+
+  <!-- Runtime Toggle -->
+  <text x="64" y="168" class="small">① 选择运行引擎（所有 AI 工作区共用）</text>
+  <rect x="64" y="178" width="186" height="42" rx="8" class="hi"/>
+  <text x="157" y="204" text-anchor="middle" class="h2" fill="#1b5e46">Hermes（默认推荐）</text>
+  <rect x="262" y="178" width="186" height="42" rx="8" class="subpanel"/>
+  <text x="355" y="204" text-anchor="middle" class="txt">Codex (Beta)</text>
+  <text x="466" y="196" class="small">Hermes 兼容 Chat Completions；</text>
+  <text x="466" y="214" class="small">Codex 需服务商支持 Responses 接口</text>
+
+  <!-- Profile Row -->
+  <text x="64" y="252" class="small">② 模型配置 Profile（可建多套，按需切换快速 / 深度模型）</text>
+  <rect x="64" y="262" width="384" height="36" rx="7" class="subpanel"/>
+  <text x="78" y="285" class="code">DeepSeek 主力 · deepseek-v4-pro</text>
+  <rect x="460" y="262" width="106" height="36" rx="7" fill="#ffffff" stroke="#cbc6ba"/>
+  <text x="513" y="285" text-anchor="middle" class="small">+ 新增配置</text>
+  <rect x="576" y="262" width="108" height="36" rx="7" fill="#ffffff" stroke="#1b5e46"/>
+  <text x="630" y="285" text-anchor="middle" class="small" fill="#1b5e46">获取模型列表</text>
+
+  <!-- Fields -->
+  <text x="64" y="328" class="small">③ API Base URL 与模型 API Key（留空保留已保存密钥，不会覆盖）</text>
+  <rect x="64" y="338" width="302" height="36" rx="7" class="subpanel"/>
+  <text x="78" y="361" class="code">https://api.deepseek.com</text>
+  <rect x="378" y="338" width="306" height="36" rx="7" class="subpanel"/>
+  <text x="392" y="361" class="code">sk-••••••••••••••••••••</text>
+
+  <!-- Test result banner -->
+  <rect x="64" y="392" width="620" height="44" rx="8" class="hi"/>
+  <text x="82" y="419" class="txt" fill="#1b5e46" font-weight="600">✓ Agent 模型连接成功，耗时 642ms · 共享模型配置已就绪</text>
+
+  <!-- Action buttons -->
+  <rect x="422" y="450" width="144" height="36" rx="8" class="btn-green"/>
+  <text x="494" y="473" text-anchor="middle" class="btn-txt">保存并测试连接</text>
+  <rect x="578" y="450" width="106" height="36" rx="8" class="btn-dark"/>
+  <text x="631" y="473" text-anchor="middle" class="btn-txt">保存设置</text>
+
+  <!-- Right Side: Pitfalls + Dual Profile Tip -->
+  <rect x="730" y="102" width="430" height="204" rx="14" class="warn"/>
+  <text x="754" y="130" class="kicker" fill="#b2432c">新手最高频 3 个报错排查</text>
+  <text x="754" y="160" class="h2">1. 报 401 / 403 鉴权或余额不足</text>
+  <text x="754" y="181" class="small">ChatGPT Plus / DeepSeek 网页会员 ≠ API 余额，需去开放平台充值</text>
+  <text x="754" y="212" class="h2">2. 报模型不存在（404）</text>
+  <text x="754" y="233" class="small">不要手敲旧模型名，直接点「获取模型列表」从下拉框选择</text>
+  <text x="754" y="264" class="h2">3. 切 Codex 提示不支持 Responses</text>
+  <text x="754" y="285" class="small">先切回 Hermes 使用 Chat Completions，所有投研能力同样完整</text>
+
+  <rect x="730" y="320" width="430" height="184" rx="14" class="panel"/>
+  <text x="754" y="348" class="kicker">老手推荐：建两套模型 Profile 高低搭配</text>
+  <rect x="754" y="364" width="382" height="56" rx="9" class="subpanel"/>
+  <text x="770" y="387" class="h2">主力深度档（如 deepseek-v4-pro / Kimi）</text>
+  <text x="770" y="408" class="small">用于标准/深度个股买方排雷、持仓四维体检与大 V 每日共识</text>
+  <rect x="754" y="432" width="382" height="56" rx="9" class="subpanel"/>
+  <text x="770" y="455" class="h2">轻量快跑档（如 flash / 轻量模型）</text>
+  <text x="770" y="476" class="small">用于批量快筛、单篇帖子摘要或高频总控台定时巡查叙事</text>
+</svg>

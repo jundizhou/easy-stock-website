@@ -283,3 +283,24 @@ if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
   );
   sections.forEach(s => observer.observe(s));
 }
+
+// Blog filter buttons
+const blogFilterBar = document.querySelector('[data-blog-filter-bar]');
+if (blogFilterBar) {
+  const filterBtns = Array.from(blogFilterBar.querySelectorAll('[data-blog-filter]'));
+  const cards = Array.from(document.querySelectorAll('[data-blog-card]'));
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.blogFilter || '全部';
+      filterBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach(card => {
+        const tags = (card.dataset.blogFilters || '').split('|');
+        card.hidden = selected !== '全部' && !tags.includes(selected);
+      });
+    });
+  });
+}

@@ -21,6 +21,8 @@
 - [A 股 AI 投研常见问题百科](https://easy-stock.org/faq/): 16 个高频问题解答（费用、免 Key 功能、模型支持、数据来源、合规边界、隐私安全等）
 - [FAQ (English)](https://easy-stock.org/en/faq/): Key questions on licensing, local privacy, model APIs, and Chinese desktop UI
 - [安装与最短配置指南](https://easy-stock.org/guide/): macOS / Windows 安装校验、DeepSeek / Kimi 模型配置、雪球/淘股吧/知识星球/X 同步与飞书钉钉推送
+- [实战博客与全工具合集](https://easy-stock.org/blog/): 面向真实 A 股交易与投研场景的 13 篇实战教程合集，含实机标注配图、配置排坑与全天候工具联动路线图
+- [全工具实战合集路线图](https://easy-stock.org/blog/series/tool-playbook/): 从 00 全景导读、01 首次配置大模型与飞书/钉钉通知、02 全天候 AI 总控台，到免 Key 看盘底座与 AI 深度研判的完整连载目录
 - [English Quick Start](https://easy-stock.org/en/guide/): Step-by-step setup and Chinese desktop UI glossary
 - [版本更新日志](https://easy-stock.org/changelog/): 公开稳定版（v2.0.3 至 v1.8.6）核心演进与校验链接
 

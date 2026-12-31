@@ -1,8 +1,9 @@
-// Zero-dependency local development & preview server.
+// Zero-dependency local development & preview server (with live Markdown blog rendering).
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBlogPages } from './blog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const useDist = process.argv.includes('--dist');
@@ -50,16 +51,53 @@ async function resolveFile(urlPath) {
   return null;
 }
 
-const server = http.createServer(async (req, res) => {
-  const target = await resolveFile(req.url || '/');
-  if (!target) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('404 Not Found');
-    return;
+async function resolveDynamicBlog(urlPath) {
+  const clean = decodeURIComponent(urlPath.split('?')[0]);
+  if (!clean.startsWith('/blog')) return null;
+
+  const bundle = await buildBlogPages(root, {
+    cssHref: '/src/styles/main.css',
+    jsHref: '/src/scripts/main.js',
+  });
+
+  if (clean === '/blog/rss.xml') {
+    return { contentType: MIME['.xml'], body: bundle.rssXml };
   }
-  const ext = path.extname(target).toLowerCase();
-  res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-  res.end(await readFile(target));
+
+  const normalized = clean.endsWith('/') ? `${clean}index.html` : `${clean}/index.html`;
+  const rel = normalized.replace(/^\//, '');
+  const matched = bundle.pages.find(p => p.relPath === rel);
+  if (matched) {
+    return { contentType: MIME['.html'], body: matched.html };
+  }
+  return null;
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const reqUrl = req.url || '/';
+    if (!useDist && reqUrl.startsWith('/blog')) {
+      const dynamic = await resolveDynamicBlog(reqUrl);
+      if (dynamic) {
+        res.writeHead(200, { 'Content-Type': dynamic.contentType });
+        res.end(dynamic.body);
+        return;
+      }
+    }
+
+    const target = await resolveFile(reqUrl);
+    if (!target) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('404 Not Found');
+      return;
+    }
+    const ext = path.extname(target).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+    res.end(await readFile(target));
+  } catch (err) {
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(`Server error: ${err.message}`);
+  }
 });
 
 server.listen(port, '127.0.0.1', () => {

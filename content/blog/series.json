@@ -1,0 +1,160 @@
+{
+  "series": [
+    {
+      "id": "tool-playbook",
+      "title": "easy-stock 全工具实战合集：在真实场景里用透每一个工作台",
+      "shortTitle": "全工具实战合集",
+      "description": "13 篇按真实 A 股投研与交易节奏编排的场景化教程：从 00 全景动线、01 首次配置大模型与飞书/钉钉通知、02 全天候 AI 总控台，到免 Key 看盘底座（盘中共振、监控中心、连板与游资心法、趋势题材、13 项资金与研究视图），再到个股买方排雷、持仓四维体检、大 V 自动复盘共识、双引擎 AI 对话与 Token 成本闭环。",
+      "cover": "/images/blog/00-roadmap/workflow-map.svg",
+      "roadmap": [
+        {
+          "episode": "00",
+          "slug": "daily-workflow-roadmap",
+          "group": "一、入门地图与首次配置",
+          "groupDesc": "先建立全局工作流认知，再花 10 分钟一次配好大模型、飞书/钉钉通知与大 V 平台授权。",
+          "phase": "全景导读",
+          "tool": "全局 10 大工作台地图",
+          "keyMode": "optional",
+          "shortTitle": "全景导读：一个交易日怎么用 easy-stock",
+          "title": "一个交易日怎么用 easy-stock？从免 Key 看盘到 AI 复盘的完整动线",
+          "summary": "刚装好客户端面对左侧两栏入口不知道从哪下手？先用一张全天候路线图分清哪些功能 0 配置免 Key 就能用、哪些交给 AI 提效，以及各工具之间怎么串联。"
+        },
+        {
+          "episode": "01",
+          "slug": "first-time-setup",
+          "group": "一、入门地图与首次配置",
+          "phase": "上车配置",
+          "tool": "系统设置（大模型 / 飞书钉钉 / 平台授权）",
+          "keyMode": "optional",
+          "shortTitle": "首次配置：大模型、飞书/钉钉与平台授权",
+          "title": "装好客户端先别急着开跑：10 分钟配齐大模型、飞书/钉钉推送与大 V 平台授权",
+          "summary": "手把手走完「系统设置」四个核心配置：选对模型与 Hermes/Codex 引擎、建个人飞书/钉钉投研群接收卡片通知、免手抄 Cookie 登录雪球/淘股吧/X 与知识星球扫码授权。"
+        },
+        {
+          "episode": "02",
+          "slug": "ai-cockpit-all-day",
+          "group": "二、全天候中枢：随时掌握全局",
+          "groupDesc": "不管盘前、盘中抽空还是盘后回看，打开软件第一眼先看这一屏。",
+          "phase": "全时段中枢",
+          "tool": "AI 总控台（Cockpit）",
+          "keyMode": "optional",
+          "shortTitle": "AI 总控台：盘前/盘中/盘后随时巡查",
+          "title": "不管几点打开软件，先看这一屏：用「AI 总控台」跑通全天候巡查、异常提醒与模块直达",
+          "summary": "AI 总控台不止盘前能看——教你用 N 分钟/次自动巡查、随时点一次手动巡查、对照「较上次变化」读盘面叙事，并从待办风险与事实卡直达对应工作区。"
+        },
+        {
+          "episode": "03",
+          "slug": "intraday-resonance-and-pulse",
+          "group": "三、盘中与盘后看盘底座（免 API Key 可用）",
+          "groupDesc": "以下 5 篇核心看盘、共振扫描、盯盘预警、连板题材与资金结构视图均无需大模型 API Key 即可使用，遇到异动随时一键交给 AI 解读。",
+          "phase": "盘中看盘",
+          "tool": "行情总览（上）：快讯 / 指数 / 盘中共振对比",
+          "keyMode": "none",
+          "shortTitle": "盘中共振对比：早盘抓住真领涨与跷跷板",
+          "title": "早盘半小时主线乱跳？用「盘中共振对比」与快讯抓住真领涨和跷跷板",
+          "summary": "结合财联社快讯、核心指数与分时/多周期日 K 四维共振扫描，识别板块内部谁领涨、谁同频、谁是跷跷板。"
+        },
+        {
+          "episode": "04",
+          "slug": "monitor-center-smart-radar",
+          "group": "三、盘中与盘后看盘底座（免 API Key 可用）",
+          "phase": "盘中盯盘",
+          "tool": "监控中心（异动 / 智能雷达 / 规则 / 关注仓）",
+          "keyMode": "none",
+          "shortTitle": "监控中心：智能雷达、交易所异动与群提醒",
+          "title": "上班没法一直盯盘？用「智能雷达 + 规则预警 + 交易所异动」守住买卖点",
+          "summary": "把自选池与持仓交由智能雷达算机会/风险净分，配置止盈止损与交易所异动提醒，触发即弹窗并推送飞书/钉钉群。"
+        },
+        {
+          "episode": "05",
+          "slug": "limit-up-and-trading-mastery",
+          "group": "三、盘中与盘后看盘底座（免 API Key 可用）",
+          "phase": "情绪与心法",
+          "tool": "短线连板 + 21 位游资心法库",
+          "keyMode": "optional",
+          "shortTitle": "短线连板与游资心法：定周期、校准出手边界",
+          "title": "追高总吃面？用「短线连板」定情绪周期与晋级率，再对照 21 位游资心法校准时机",
+          "summary": "读懂涨停池、连板主线拆解、封板晋级率与情绪时间轴，并借助游资心法库原文与 Agent 知识库同步做盘面复核。"
+        },
+        {
+          "episode": "06",
+          "slug": "theme-radar-and-index-kline",
+          "group": "三、盘中与盘后看盘底座（免 API Key 可用）",
+          "phase": "选方向",
+          "tool": "趋势题材雷达 + 题材指数 K 线",
+          "keyMode": "none",
+          "shortTitle": "趋势题材雷达：找持续主线与龙头梯队",
+          "title": "不想只追一日游题材？用「趋势题材雷达」看懂上涨广度、题材 K 线与龙头身份",
+          "summary": "用当日/5 日强度排序、等权题材日/周/月 K 线与个股领导力模型区分高度龙头、先锋、容量核心与补涨。"
+        },
+        {
+          "episode": "07",
+          "slug": "market-funds-and-research-signals",
+          "group": "三、盘中与盘后看盘底座（免 API Key 可用）",
+          "phase": "盘后验资金",
+          "tool": "行情总览（下）：国家队 ETF / 资金流 / 两融 / 期指 / 龙虎榜 / 公告研报",
+          "keyMode": "optional",
+          "shortTitle": "行情总览（下）：13 项资金与研究信号核验",
+          "title": "大涨之后是真资金还是诱多？交叉核验国家队 ETF、两融、期指多空与龙虎榜",
+          "summary": "盘后 10 分钟用国家队宽基申赎、板块资金、融资融券、期指前 20 会员多空单、龙虎榜席位与公告雷达交叉证伪，再一键交给 AI 解读。"
+        },
+        {
+          "episode": "08",
+          "slug": "stock-ai-valuation-and-redflags",
+          "group": "四、AI 深度研究、持仓风控与自动化闭环",
+          "groupDesc": "把确定性财务底座与多平台信息交给大模型，形成个股排雷、组合体检、每日共识、双引擎追问与成本可控的自动化体系。",
+          "phase": "个股深研",
+          "tool": "个股 / 港股 / ETF AI 分析",
+          "keyMode": "optional",
+          "shortTitle": "个股分析：量化速览初筛与买方估值排雷",
+          "title": "朋友推了一只票先别急着买：先跑 30 秒「量化速览」，再用四档 AI 分析做拐点估值与排雷",
+          "summary": "演示如何按「观察 / 新开仓 / 已有持仓填成本」设置视角，读懂近 4 季单季拐点、5 类原型估值路由、三情景区间与存货/现金流排雷清单。"
+        },
+        {
+          "episode": "09",
+          "slug": "portfolio-inspection-and-rebalance",
+          "group": "四、AI 深度研究、持仓风控与自动化闭环",
+          "phase": "持仓风控",
+          "tool": "持仓 AI 巡检 & 调仓对比",
+          "keyMode": "required",
+          "shortTitle": "持仓 AI 巡检：揪出隐性扎堆与调仓对比",
+          "title": "买了 8 只票以为很分散，结果大跌一起跌？用四维巡检与同口径调仓对比做组合体检",
+          "summary": "管理多套 A 股/港股/ETF 组合、复用 24h 个股报告省 Token，按固定 35/25/25/15 权重排查相关性扎堆，对比原组合与建议组合。"
+        },
+        {
+          "episode": "10",
+          "slug": "daily-review-and-consensus",
+          "group": "四、AI 深度研究、持仓风控与自动化闭环",
+          "phase": "盘后复盘",
+          "tool": "大 V 复盘日记 / 每日共识 / 个人 Markdown 日记",
+          "keyMode": "required",
+          "shortTitle": "大 V 复盘日记：5 平台共识、明日预期与个人日记",
+          "title": "每天刷 5 个平台到半夜还是没结论？用「大 V 自动复盘 + 每日共识」20 分钟出次日剧本",
+          "summary": "自动归档雪球/淘股吧/知识星球/X/公众号文章，提炼跨作者四层共识与分歧表、推演持仓明日预期，并用个人 Markdown 日记长期沉淀。"
+        },
+        {
+          "episode": "11",
+          "slug": "ai-chat-sotp-skills-mcp",
+          "group": "四、AI 深度研究、持仓风控与自动化闭环",
+          "phase": "深度追问",
+          "tool": "AI 对话（Hermes / Codex）+ SOTP 看板 + Skills / MCP",
+          "keyMode": "required",
+          "shortTitle": "AI 对话与看板：SOTP 长图导出与 Skills/MCP",
+          "title": "研报看完还想深挖？用 Hermes / Codex 双引擎出 SOTP 估值看板，挂自定义 Skills 扩展能力",
+          "summary": "演示从行情/个股一键带入上下文多轮追问、导出买方 SOTP 与拐点双轴高清长图，以及按会话权限挂载自定义 Skills 和 MCP。"
+        },
+        {
+          "episode": "12",
+          "slug": "token-budget-and-automation-loop",
+          "group": "四、AI 深度研究、持仓风控与自动化闭环",
+          "phase": "成本与闭环",
+          "tool": "Token 统计 + 定时复盘/巡检全自动化",
+          "keyMode": "optional",
+          "shortTitle": "Token 统计与自动化：控成本的无人值守流水线",
+          "title": "每天跑复盘、个股和巡检到底花多少钱？用「Token 统计」控成本，搭一套无人值守投研流水线",
+          "summary": "在 Token 账本里按模块和模型核算真实开销，用模型高低搭配与 24h 报告复用省下 60% 费用，串起深交所日历定时复盘与持仓定时巡检。"
+        }
+      ]
+    }
+  ]
+}

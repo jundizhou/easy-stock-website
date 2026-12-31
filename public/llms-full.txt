@@ -97,6 +97,7 @@
 
 - 产品官网（中文）：https://easy-stock.org
 - 产品官网（English）：https://easy-stock.org/en/
+- 实战博客与全工具合集：https://easy-stock.org/blog/ （路线图：https://easy-stock.org/blog/series/tool-playbook/）
 - 在线安装与配置指南：https://easy-stock.org/guide/
 - 与通用大模型对比：https://easy-stock.org/compare/
 - 完整常见问题（FAQ）：https://easy-stock.org/faq/

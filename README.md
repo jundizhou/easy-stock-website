@@ -4,8 +4,15 @@
 
 - **主站（简体中文）**：`/`
 - **中文安装与配置指南**：`/guide/`
+- **实战博客与工具合集**：`/blog/`（源稿位于 `content/blog/*.md`，合集路线图位于 `content/blog/series.json`）
 - **English Home**：`/en/`
 - **English Quick Start**：`/en/guide/`
+
+## 新增博客文章
+
+1. 在 `content/blog/` 新建 Markdown 文件（带 YAML Frontmatter），对应配图放进 `public/images/blog/<slug>/`；
+2. 若属于合集，在 `content/blog/series.json` 中保持 `slug` 一致，构建时会自动关联上下篇、更新合集进度、生成 JSON-LD、`blog/rss.xml` 与 `dist/sitemap.xml`；
+3. 运行 `npm run dev` 可实时预览 `/blog/`，运行 `npm run build` 自动校验所有本地图片引用与结构化数据。
 
 ## 本地开发与构建
 

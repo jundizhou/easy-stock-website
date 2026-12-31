@@ -1,9 +1,11 @@
 // Zero-dependency static site builder for easy-stock.org
-// Bundles hashed CSS/JS assets, copies public files, validates local references and JSON-LD blocks.
+// Bundles hashed CSS/JS assets, compiles Markdown blog & series pages, copies public files,
+// updates dist/sitemap.xml, and validates local references and JSON-LD blocks.
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBlogPages } from './blog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -43,16 +45,11 @@ await writeFile(path.join(distDir, 'assets', jsName), jsRaw);
 
 const missingAssets = [];
 const invalidJsonLd = [];
+const brokenBlogLinks = [];
 let jsonLdCount = 0;
 
-for (const entry of htmlEntries) {
-  const srcPath = path.join(root, entry);
-  const outPath = path.join(distDir, entry);
-  let html = await readFile(srcPath, 'utf8');
-  html = html
-    .replaceAll('/src/styles/main.css', `/assets/${cssName}`)
-    .replaceAll('/src/scripts/main.js', `/assets/${jsName}`);
-
+async function validateAndWriteHtml(relPath, html, knownBlogPaths) {
+  const outPath = path.join(distDir, relPath);
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, html, 'utf8');
 
@@ -62,7 +59,15 @@ for (const entry of htmlEntries) {
     try {
       await stat(assetPath);
     } catch {
-      missingAssets.push(`${entry} -> ${match[1]}`);
+      missingAssets.push(`${relPath} -> ${match[1]}`);
+    }
+  }
+
+  // Verify internal /blog/... links resolve to generated blog pages or RSS
+  for (const match of html.matchAll(/href="(\/blog\/[^"#?]*)"/g)) {
+    const target = match[1];
+    if (!knownBlogPaths.has(target)) {
+      brokenBlogLinks.push(`${relPath} -> ${target}`);
     }
   }
 
@@ -72,13 +77,65 @@ for (const entry of htmlEntries) {
     try {
       JSON.parse(match[1]);
     } catch (err) {
-      invalidJsonLd.push(`${entry}: ${err.message}`);
+      invalidJsonLd.push(`${relPath}: ${err.message}`);
     }
   }
 }
 
+// Compile Markdown blog pages
+const blogBundle = await buildBlogPages(root, {
+  cssHref: `/assets/${cssName}`,
+  jsHref: `/assets/${jsName}`,
+});
+
+const knownBlogPaths = new Set(['/blog/rss.xml']);
+for (const page of blogBundle.pages) {
+  const urlPath = '/' + page.relPath.replace(/index\.html$/, '');
+  knownBlogPaths.add(urlPath);
+}
+
+// Write static HTML entries
+for (const entry of htmlEntries) {
+  const srcPath = path.join(root, entry);
+  let html = await readFile(srcPath, 'utf8');
+  html = html
+    .replaceAll('/src/styles/main.css', `/assets/${cssName}`)
+    .replaceAll('/src/scripts/main.js', `/assets/${jsName}`);
+  await validateAndWriteHtml(entry, html, knownBlogPaths);
+}
+
+// Write compiled blog pages & RSS
+for (const page of blogBundle.pages) {
+  await validateAndWriteHtml(page.relPath, page.html, knownBlogPaths);
+}
+await writeFile(path.join(distDir, 'blog/rss.xml'), blogBundle.rssXml, 'utf8');
+
+// Merge blog URLs into dist/sitemap.xml if not already present
+const sitemapPath = path.join(distDir, 'sitemap.xml');
+let sitemapXml = await readFile(sitemapPath, 'utf8');
+const existingLocs = new Set(Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]));
+const extraEntries = blogBundle.pages
+  .filter(p => !existingLocs.has(p.url))
+  .map(
+    p => `  <url>
+    <loc>${p.url}</loc>
+    <lastmod>${p.lastmod}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`
+  );
+if (extraEntries.length > 0) {
+  sitemapXml = sitemapXml.replace('</urlset>', `${extraEntries.join('\n')}\n</urlset>`);
+  await writeFile(sitemapPath, sitemapXml, 'utf8');
+}
+
 if (missingAssets.length > 0) {
   console.error('Missing local assets:\n' + missingAssets.join('\n'));
+  process.exit(1);
+}
+
+if (brokenBlogLinks.length > 0) {
+  console.error('Broken internal blog links:\n' + brokenBlogLinks.join('\n'));
   process.exit(1);
 }
 
@@ -87,6 +144,6 @@ if (invalidJsonLd.length > 0) {
   process.exit(1);
 }
 
-console.log(`Built ${htmlEntries.length} pages to ${distDir}`);
+console.log(`Built ${htmlEntries.length} static pages + ${blogBundle.pages.length} blog pages to ${distDir}`);
 console.log(`Assets: /assets/${cssName}, /assets/${jsName}`);
 console.log(`Validated ${jsonLdCount} JSON-LD structured data blocks`);

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t4 d4">
+  <title id="t4">全天候使用 AI 总控台的三个典型打开时机</title>
+  <desc id="d4">说明 AI 总控台在盘前、盘中任意时刻与盘后三个时段分别重点看哪些卡片及如何操作。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .card { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .card-mid { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.8; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 23px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 17px; font-weight: 700; fill: #141413; }
+      .txt { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 13.5px; fill: #4a4945; }
+      .small { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12.5px; fill: #55534d; }
+      .chip { fill: #f3f1eb; stroke: #cbc6ba; stroke-width: 1; }
+      .chip-g { fill: #ffffff; stroke: #1b5e46; stroke-width: 1.1; }
+      .chip-t { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 12px; font-weight: 600; fill: #1b5e46; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="430" rx="16" class="bg"/>
+  <text x="40" y="44" class="kicker">ALL-DAY COCKPIT · 任何时候打开都有事可看</text>
+  <text x="40" y="76" class="h1">不同时间点打开「AI 总控台」，重点看哪两块？</text>
+
+  <!-- Morning -->
+  <rect x="40" y="104" width="356" height="292" rx="14" class="card"/>
+  <rect x="62" y="126" width="120" height="26" rx="13" class="chip"/>
+  <text x="122" y="143" text-anchor="middle" class="small" font-weight="600">时机 A · 盘前准备</text>
+  <text x="62" y="182" class="h2">花 3 分钟定今日风险底线</text>
+  <text x="62" y="214" class="small">1. 顶部栏确认数据源 6/6 全绿</text>
+  <text x="62" y="242" class="small">2. 看「盘前巡查」+ 底部海外指数</text>
+  <text x="62" y="270" class="small">3. 扫一眼右侧「需要你处理」高风险</text>
+  <text x="62" y="298" class="small">4. 看「短线情绪」昨日落点定仓位基调</text>
+  <rect x="62" y="330" width="312" height="44" rx="8" fill="#f5f4ef"/>
+  <text x="76" y="357" class="chip-t">下一步 → 跳「持仓巡检」或「大 V 共识」</text>
+
+  <!-- Intraday -->
+  <rect x="422" y="104" width="356" height="292" rx="14" class="card-mid"/>
+  <rect x="444" y="126" width="166" height="26" rx="13" class="chip-g"/>
+  <text x="527" y="143" text-anchor="middle" class="chip-t">时机 B · 盘中随时抽空</text>
+  <text x="444" y="182" class="h2">30 秒掌握变化，不用一直盯盘</text>
+  <text x="444" y="214" class="small">1. 开启「30 分钟/次」定时自动巡查</text>
+  <text x="444" y="242" class="small">2. 突发波动时随手点「立即盘中巡查」</text>
+  <text x="444" y="270" class="small">3. 重点读「较上次变化」与「资金方向」</text>
+  <text x="444" y="298" class="small">4. 看「主要风险」与「接下来盯什么」</text>
+  <rect x="444" y="330" width="312" height="44" rx="8" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="458" y="357" class="chip-t">下一步 → 跳「盘中共振」或「监控中心」</text>
+
+  <!-- After hours -->
+  <rect x="804" y="104" width="356" height="292" rx="14" class="card"/>
+  <rect x="826" y="126" width="142" height="26" rx="13" class="chip"/>
+  <text x="897" y="143" text-anchor="middle" class="small" font-weight="600">时机 C · 盘后与周末</text>
+  <text x="826" y="182" class="h2">沿时间轴回放全天盘面演变</text>
+  <text x="826" y="214" class="small">1. 切到「盘后」看收盘全量事实快照</text>
+  <text x="826" y="242" class="small">2. 回点盘中各时段胶囊，复盘分歧节点</text>
+  <text x="826" y="270" class="small">3. 点右上「生成 AI 简报」带入对话深挖</text>
+  <text x="826" y="298" class="small">4. 从情绪/持仓卡一键跳转深复盘</text>
+  <rect x="826" y="330" width="312" height="44" rx="8" fill="#f5f4ef"/>
+  <text x="840" y="357" class="chip-t">下一步 → 跳「短线连板」或「大 V 复盘」</text>
+</svg>

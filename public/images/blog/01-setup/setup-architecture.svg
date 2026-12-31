@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="t1 d1">
+  <title id="t1">easy-stock 首次配置 4 步总览</title>
+  <desc id="d1">展示从 0 配置免 Key 体验到配置大模型、飞书/钉钉群机器人和大 V 复盘平台授权的渐进路线。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .card { fill: #ffffff; stroke: #d8d4c8; stroke-width: 1.5; }
+      .card-hi { fill: #eef5f1; stroke: #1b5e46; stroke-width: 1.8; }
+      .card-muted { fill: #f3f1eb; stroke: #d8d4c8; stroke-width: 1.5; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; fill: #1b5e46; letter-spacing: 0.04em; }
+      .h1 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; font-size: 25px; font-weight: 700; fill: #141413; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; font-size: 17px; font-weight: 700; fill: #141413; }
+      .sub { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; font-size: 13.5px; fill: #4a4945; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; font-size: 12.5px; fill: #585650; }
+      .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .tag { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 11.5px; font-weight: 600; fill: #1b5e46; }
+      .tag-w { font-family: "PingFang SC", -apple-system, sans-serif; font-size: 11.5px; font-weight: 600; fill: #b2432c; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="660" rx="16" class="bg"/>
+
+  <text x="44" y="48" class="kicker">FIRST-TIME SETUP · 10 分钟按需配置路线</text>
+  <text x="44" y="82" class="h1">打开「系统设置」后，按这 4 步一次配齐全部能力</text>
+  <text x="44" y="108" class="sub">每一步彼此独立、按需启用：不配大模型也能看盘监控，不配大 V 也能单独做个股排雷与持仓巡检</text>
+
+  <!-- Step 0 -->
+  <rect x="44" y="136" width="262" height="390" rx="14" class="card-hi"/>
+  <circle cx="80" cy="176" r="18" fill="#1b5e46"/>
+  <text x="80" y="182" text-anchor="middle" class="num">0</text>
+  <rect x="110" y="164" width="96" height="24" rx="12" fill="#ffffff" stroke="#1b5e46" stroke-width="1"/>
+  <text x="158" y="180" text-anchor="middle" class="tag">0 配置立即可用</text>
+  <text x="64" y="226" class="h2">免 API Key 先上手</text>
+  <text x="64" y="254" class="small">装好直接打开，不花一分钱：</text>
+  <text x="64" y="286" class="small">• 行情总览全部 16 项视图</text>
+  <text x="64" y="312" class="small">• 盘中 / 日 K 四维共振扫描</text>
+  <text x="64" y="338" class="small">• 监控中心雷达与异动提醒</text>
+  <text x="64" y="364" class="small">• 短线连板与趋势题材 K 线</text>
+  <text x="64" y="390" class="small">• 21 位游资心法原文检索</text>
+  <text x="64" y="416" class="small">• 个股「量化速览」拐点底座</text>
+  <rect x="64" y="452" width="222" height="52" rx="8" fill="#ffffff" stroke="#c7ddd3"/>
+  <text x="76" y="474" class="tag">建议动作</text>
+  <text x="76" y="494" class="small">先随便点开行情与量化速览熟悉界面</text>
+
+  <!-- Step 1 -->
+  <rect x="326" y="136" width="262" height="390" rx="14" class="card"/>
+  <circle cx="362" cy="176" r="18" fill="#141413"/>
+  <text x="362" y="182" text-anchor="middle" class="num">1</text>
+  <rect x="392" y="164" width="124" height="24" rx="12" fill="#fbeee9" stroke="#b2432c" stroke-width="1"/>
+  <text x="454" y="180" text-anchor="middle" class="tag-w">核心必配 · 3 分钟</text>
+  <text x="346" y="226" class="h2">大模型与运行引擎</text>
+  <text x="346" y="254" class="small">系统设置 → 大模型和运行时配置</text>
+  <text x="346" y="286" class="small">• 选运行时：默认 Hermes（稳）</text>
+  <text x="346" y="312" class="small">  或按需切 Codex（Beta）</text>
+  <text x="346" y="338" class="small">• 选服务商：DeepSeek / Kimi /</text>
+  <text x="346" y="364" class="small">  通义 / OpenAI 兼容接口</text>
+  <text x="346" y="390" class="small">• 粘开放平台 API Key → 获取模型</text>
+  <text x="346" y="416" class="small">• 点「保存并测试连接」看耗时</text>
+  <rect x="346" y="452" width="222" height="52" rx="8" fill="#fbf4f1" stroke="#e4c2b8"/>
+  <text x="358" y="474" class="tag-w">最常见误区</text>
+  <text x="358" y="494" class="small">网页/App 会员 ≠ 开放平台 API 余额</text>
+
+  <!-- Step 2 -->
+  <rect x="608" y="136" width="262" height="390" rx="14" class="card"/>
+  <circle cx="644" cy="176" r="18" fill="#141413"/>
+  <text x="644" y="182" text-anchor="middle" class="num">2</text>
+  <rect x="674" y="164" width="110" height="24" rx="12" fill="#eaf3ef" stroke="#1b5e46" stroke-width="1"/>
+  <text x="729" y="180" text-anchor="middle" class="tag">强烈推荐 · 3 分钟</text>
+  <text x="628" y="226" class="h2">飞书 / 钉钉机器人</text>
+  <text x="628" y="254" class="small">系统设置 → 钉钉与飞书机器人</text>
+  <text x="628" y="286" class="small">• 建一个只有自己的个人投研群</text>
+  <text x="628" y="312" class="small">• 群设置加自定义机器人拿 Webhook</text>
+  <text x="628" y="338" class="small">• 按需填加签密钥 / 安全关键词</text>
+  <text x="628" y="364" class="small">• 点「测试发送」验证群内收到消息</text>
+  <text x="628" y="390" class="small">• 勾选启用通知并单独保存即可</text>
+  <text x="628" y="416" class="small">• 不依赖大模型，盯盘预警可直用</text>
+  <rect x="628" y="452" width="222" height="52" rx="8" fill="#f3f1eb" stroke="#d8d4c8"/>
+  <text x="640" y="474" class="tag">后续复利</text>
+  <text x="640" y="494" class="small">复盘、巡检与监控规则可直接勾推送</text>
+
+  <!-- Step 3 -->
+  <rect x="890" y="136" width="266" height="390" rx="14" class="card"/>
+  <circle cx="926" cy="176" r="18" fill="#141413"/>
+  <text x="926" y="182" text-anchor="middle" class="num">3</text>
+  <rect x="956" y="164" width="112" height="24" rx="12" fill="#f3f1eb" stroke="#cbc6ba" stroke-width="1"/>
+  <text x="1012" y="180" text-anchor="middle" class="small">按需开启 · 4 分钟</text>
+  <text x="910" y="226" class="h2">大 V 复盘平台授权</text>
+  <text x="910" y="254" class="small">系统设置 → 大V复盘自动化</text>
+  <text x="910" y="286" class="small">• 雪球 / 淘股吧 / X：内置窗口登录</text>
+  <text x="910" y="312" class="small">  免手抄 Cookie，过验证码即保存</text>
+  <text x="910" y="338" class="small">• 知识星球：点「扫码授权」</text>
+  <text x="910" y="364" class="small">  内置官方 zsxq-cli 存系统钥匙串</text>
+  <text x="910" y="390" class="small">• 公众号 &amp; 公开 X 帖：直接贴链接</text>
+  <text x="910" y="416" class="small">• 定时同步按深交所日历自动避休市</text>
+  <rect x="910" y="452" width="226" height="52" rx="8" fill="#f3f1eb" stroke="#d8d4c8"/>
+  <text x="922" y="474" class="tag">权限提醒</text>
+  <text x="922" y="494" class="small">知识星球需星主开通 Skill 权限</text>
+
+  <!-- Privacy Footer Strip -->
+  <rect x="44" y="550" width="1112" height="76" rx="12" class="card-muted"/>
+  <text x="68" y="582" class="kicker">本机安全与排障入口</text>
+  <text x="68" y="608" class="sub">所有 API Key、Webhook、加签密钥仅以 0600 权限保存在本机配置文件（知识星球凭据由官方 CLI 存系统钥匙串）；遇异常可在「系统设置 → 运行日志」一键打开脱敏日志目录</text>
+</svg>
