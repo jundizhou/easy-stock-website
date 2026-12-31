@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运营数据看板 — easy-stock.org</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="module" src="/src/scripts/admin-stats.js"></script>
+</head>
+<body class="stats-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">OPS STATS</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题" title="切换主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="/blog/">博客</a>
+        <a class="btn btn-secondary btn-sm" href="/">返回官网</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container stats-main">
+    <!-- Auth Gate -->
+    <section class="stats-auth-card" data-auth-panel>
+      <p class="eyebrow">PRIVATE DASHBOARD · 第一方无 Cookie 运营统计</p>
+      <h1>easy-stock.org 运营数据看板</h1>
+      <p class="stats-auth-lead">
+        输入在 Cloudflare Pages 环境变量中配置的 <code>STATS_TOKEN</code> 查看实时 PV/UV、博客完读率、各平台安装包下载点击、渠道归因与 GitHub 增长数据。
+      </p>
+
+      <form class="stats-auth-form" data-auth-form>
+        <label class="stats-field">
+          <span>访问口令（STATS_TOKEN）</span>
+          <input type="password" name="token" autocomplete="current-password" placeholder="粘贴你的 STATS_TOKEN" required>
+        </label>
+        <label class="stats-checkbox">
+          <input type="checkbox" name="remember" checked>
+          <span>在此浏览器记住口令（本地 localStorage，随时可退出清除）</span>
+        </label>
+        <p class="stats-error" data-auth-error hidden></p>
+        <div class="stats-auth-actions">
+          <button type="submit" class="btn btn-primary">进入运营看板</button>
+          <button type="button" class="btn btn-secondary" data-demo-btn>加载演示数据预览布局</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="stats-app" data-stats-app hidden>
+      <div class="stats-toolbar">
+        <div>
+          <p class="eyebrow" data-stats-subtitle>实时统计 · 北京时间（UTC+8）</p>
+          <h1>官网运营数据看板</h1>
+        </div>
+
+        <div class="stats-controls">
+          <div class="stats-seg" role="group" aria-label="统计周期" data-range-group>
+            <button type="button" data-days="7">7 天</button>
+            <button type="button" class="active" data-days="14">14 天</button>
+            <button type="button" data-days="30">30 天</button>
+            <button type="button" data-days="90">90 天</button>
+          </div>
+          <label class="stats-scope-toggle" title="将下方分布表切换为仅看昨日单日数据">
+            <input type="checkbox" data-yesterday-only>
+            <span>明细仅看昨日</span>
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" data-refresh-btn>刷新</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-report-btn>复制日报</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>退出</button>
+        </div>
+      </div>
+
+      <p class="stats-banner" data-demo-banner hidden>
+        当前正在预览<strong>模拟演示数据</strong>（本地未连接生产 D1）。在 Cloudflare Pages 绑定 <code>DB</code> 并配置 <code>STATS_TOKEN</code> 后，即可用真实口令查看线上数据。
+      </p>
+      <p class="stats-error" data-runtime-error hidden></p>
+
+      <!-- Top 6 KPIs -->
+      <div class="stats-kpi-grid" data-kpi-grid></div>
+
+      <!-- Trend Chart -->
+      <section class="stats-panel">
+        <div class="stats-panel-head">
+          <div>
+            <h2>每日流量与下载趋势</h2>
+            <p class="stats-panel-sub" data-chart-caption>鼠标悬停任意日期柱/节点查看当天详细数据</p>
+          </div>
+          <div class="stats-legend">
+            <span><i class="dot-pv"></i>PV</span>
+            <span><i class="dot-uv"></i>UV</span>
+            <span><i class="dot-dl"></i>下载点击</span>
+          </div>
+        </div>
+        <div class="stats-chart-wrap" data-trend-chart></div>
+      </section>
+
+      <!-- Row 1: Top Blogs + Download Breakdown -->
+      <div class="stats-two-col">
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>博客文章阅读与完读率</h2>
+              <p class="stats-panel-sub">衡量每篇场景实战教程的吸引力与深度阅读转化</p>
+            </div>
+          </div>
+          <div data-blogs-table></div>
+        </section>
+
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>安装包下载与外链转化</h2>
+              <p class="stats-panel-sub">区分 macOS Apple/Intel、Windows、Gitee 与 QQ 群点击</p>
+            </div>
+          </div>
+          <div data-downloads-panel></div>
+        </section>
+      </div>
+
+      <!-- Row 2: Channels & Referrers + Top All Pages -->
+      <div class="stats-two-col">
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>流量来源渠道与 UTM 归因</h2>
+              <p class="stats-panel-sub">自动识别 GitHub、知乎、微信、AI 搜索及推广 UTM 参数</p>
+            </div>
+          </div>
+          <div data-channels-panel></div>
+        </section>
+
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>全站热门页面排行</h2>
+              <p class="stats-panel-sub">按 PV 降序统计首页、博客、专题页与英文站表现</p>
+            </div>
+          </div>
+          <div data-pages-table></div>
+        </section>
+      </div>
+
+      <!-- Row 3: Geo/Device/Video + GitHub Releases -->
+      <div class="stats-two-col">
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>地域分布、设备与视频章节</h2>
+              <p class="stats-panel-sub">基于 Cloudflare Edge 零 IP 存储统计访客地域与设备结构</p>
+            </div>
+          </div>
+          <div data-geo-panel></div>
+        </section>
+
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>GitHub 仓库与发行版真实下载</h2>
+              <p class="stats-panel-sub">与官网点击转化互相印证真实安装包拉取量</p>
+            </div>
+          </div>
+          <div data-github-panel></div>
+        </section>
+      </div>
+
+      <!-- Live Recent Events -->
+      <section class="stats-panel">
+        <div class="stats-panel-head">
+          <div>
+            <h2>最近 30 条实时动态（脱敏）</h2>
+            <p class="stats-panel-sub">北京时间精确到秒，随时核对埋点上报与当前访客动向</p>
+          </div>
+        </div>
+        <div data-recent-table></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

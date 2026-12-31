@@ -304,3 +304,110 @@ if (blogFilterBar) {
     });
   });
 }
+
+// First-party, cookie-free analytics collector (/api/collect)
+(function initFirstPartyAnalytics() {
+  const path = window.location.pathname || '/';
+  if (path.startsWith('/admin/') || navigator.webdriver) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const utmSource = params.get('utm_source') || '';
+  const utmMedium = params.get('utm_medium') || '';
+  const utmCampaign = params.get('utm_campaign') || '';
+  const lang = document.documentElement.lang || '';
+
+  function sendEvent(eventType, target = '') {
+    const payload = JSON.stringify({
+      t: eventType,
+      p: path,
+      k: target,
+      r: document.referrer || '',
+      us: utmSource,
+      um: utmMedium,
+      uc: utmCampaign,
+      l: lang,
+    });
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
+        if (navigator.sendBeacon('/api/collect', blob)) return;
+      }
+      fetch('/api/collect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      // silent failure: analytics must never disrupt user experience
+    }
+  }
+
+  // 1. Pageview
+  sendEvent('pageview');
+
+  // 2. Download & Outbound click delegation
+  document.addEventListener('click', event => {
+    const link = event.target?.closest?.('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('#')) return;
+
+    const lower = href.toLowerCase();
+    if (lower.includes('macos-arm64.dmg')) {
+      sendEvent('download_click', 'macos-arm64');
+    } else if (lower.includes('macos-x64.dmg')) {
+      sendEvent('download_click', 'macos-x64');
+    } else if (lower.includes('windows-x64-setup.exe')) {
+      sendEvent('download_click', 'windows-x64');
+    } else if (lower.includes('sha256sums.txt')) {
+      sendEvent('download_click', 'sha256');
+    } else if (lower.includes('gitee.com/zhoujundi/easy-stock/releases')) {
+      sendEvent('download_click', 'gitee-releases');
+    } else if (lower.includes('github.com/jundizhou/easy-stock/releases')) {
+      sendEvent('download_click', 'github-releases');
+    } else if (lower.includes('github.com/jundizhou/easy-stock')) {
+      sendEvent('outbound_click', 'github-repo');
+    } else if (lower.includes('qm.qq.com')) {
+      sendEvent('outbound_click', 'qq-group');
+    } else if (lower.includes('gitee.com/zhoujundi/easy-stock')) {
+      sendEvent('outbound_click', 'gitee-repo');
+    } else if (lower.includes('zhuanlan.zhihu.com')) {
+      sendEvent('outbound_click', 'zhihu-article');
+    }
+  });
+
+  // 3. Homepage video engagement
+  if (introVideo) {
+    let playTracked = false;
+    introVideo.addEventListener('play', () => {
+      if (playTracked) return;
+      playTracked = true;
+      sendEvent('video_play', 'intro-video');
+    });
+    chapterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sendEvent('video_chapter', `chapter-${btn.dataset.chapterTime || '0'}`);
+      });
+    });
+  }
+
+  // 4. Blog read completion (fires once when reader reaches bottom nav/CTA)
+  const blogArticle = document.querySelector('.blog-article');
+  const endSentinel = blogArticle?.querySelector('.blog-prev-next, .cta-band');
+  if (blogArticle && endSentinel && 'IntersectionObserver' in window) {
+    let readTracked = false;
+    const readObserver = new IntersectionObserver(
+      entries => {
+        if (readTracked) return;
+        if (entries.some(e => e.isIntersecting)) {
+          readTracked = true;
+          sendEvent('blog_read_complete');
+          readObserver.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    readObserver.observe(endSentinel);
+  }
+})();

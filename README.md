@@ -28,6 +28,10 @@ npm run preview   # 预览 dist/ 生产构建
 
 仓库已配置 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)。每次推送到 `main` 分支，GitHub Actions 会自动执行 `npm run build` 并将 `dist/` 发布到 Cloudflare Pages 项目 `easy-stock-website`（绑定域名 `https://easy-stock.org`）。
 
+## 运营数据看板与每日日报
+
+官网内置第一方无 Cookie 统计（Cloudflare Pages Functions + D1），私有看板入口为 `/admin/stats/`（`noindex`，需 `STATS_TOKEN` 登录；支持 `/admin/stats/?demo=1` 本地演示预览），并配套每日北京时间 09:00 飞书/钉钉自动日报（`.github/workflows/daily-report.yml`）。首次启用步骤见 [docs/analytics-setup.md](./docs/analytics-setup.md)。
+
 ## 升级安装包版本
 
 当 [jundizhou/easy-stock](https://github.com/jundizhou/easy-stock/releases) 发布新版本时，更新 `index.html`、`en/index.html`、`content/blog/01-first-time-setup.md`、`scripts/blog.mjs` 与 `en/guide/index.html` 中的版本号和下载链接，推送至 `main` 后 Cloudflare Pages 自动重新上线。

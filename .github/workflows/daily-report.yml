@@ -1,0 +1,33 @@
+name: Daily Operations Report (Feishu / DingTalk)
+
+on:
+  schedule:
+    # 每天北京时间 09:00（UTC 01:00）推送昨日官网运营日报
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-report:
+    name: Push yesterday's stats to Feishu / DingTalk
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send daily operations digest
+        env:
+          SITE_URL: https://easy-stock.org
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+        run: node scripts/daily-report.mjs

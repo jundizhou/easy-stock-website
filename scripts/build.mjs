@@ -23,6 +23,7 @@ const htmlEntries = [
   'features/portfolio-audit/index.html',
   'features/market-resonance/index.html',
   'changelog/index.html',
+  'admin/stats/index.html',
 ];
 
 function shortHash(buffer) {
@@ -36,10 +37,13 @@ await cp(publicDir, distDir, { recursive: true });
 // Hash & write CSS and JS assets for immutable edge caching
 const cssRaw = await readFile(path.join(root, 'src/styles/main.css'));
 const jsRaw = await readFile(path.join(root, 'src/scripts/main.js'));
+const adminJsRaw = await readFile(path.join(root, 'src/scripts/admin-stats.js'));
 const cssName = `main.${shortHash(cssRaw)}.css`;
 const jsName = `main.${shortHash(jsRaw)}.js`;
+const adminJsName = `admin-stats.${shortHash(adminJsRaw)}.js`;
 await writeFile(path.join(distDir, 'assets', cssName), cssRaw);
 await writeFile(path.join(distDir, 'assets', jsName), jsRaw);
+await writeFile(path.join(distDir, 'assets', adminJsName), adminJsRaw);
 
 const missingAssets = [];
 const invalidJsonLd = [];
@@ -98,7 +102,8 @@ for (const entry of htmlEntries) {
   let html = await readFile(srcPath, 'utf8');
   html = html
     .replaceAll('/src/styles/main.css', `/assets/${cssName}`)
-    .replaceAll('/src/scripts/main.js', `/assets/${jsName}`);
+    .replaceAll('/src/scripts/main.js', `/assets/${jsName}`)
+    .replaceAll('/src/scripts/admin-stats.js', `/assets/${adminJsName}`);
   await validateAndWriteHtml(entry, html, knownBlogPaths);
 }
 
