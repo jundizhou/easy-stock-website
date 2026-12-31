@@ -58,3 +58,4 @@
 - [稀土掘金技术架构实录](https://juejin.cn/post/7725009021104242703): 用 Electron + Go + SQLite + 双 Agent 搭本地 A 股 AI 投研工作台、消灭财报幻觉的工程实践
 - [CSDN 架构解析](https://blog.csdn.net/weixin_38131040/article/details/173336359): Go 本地计算引擎 + 双 Agent 运行时与 6 路公开数据源降级拆解
 - [腾讯云开发者社区工程实践](https://cloud.tencent.com/developer/article/2826623): 确定性计算层与大模型推理层硬解耦、截止日门控防时间泄露与四维持仓结构诊断
+- [B 站 1080p60 实机演示视频](https://www.bilibili.com/video/BV1rQ2SzCEiZ/): 2 分 21 秒中文配音与同步字幕演示（含 6 段功能章节跳转）
