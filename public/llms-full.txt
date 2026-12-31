@@ -129,4 +129,5 @@
 - 知乎深度实测专栏：https://zhuanlan.zhihu.com/p/2121776823390491758
 - 稀土掘金架构实践：https://juejin.cn/post/7725009021104242703
 - CSDN 架构解析：https://blog.csdn.net/weixin_38131040/article/details/173336359
+- 腾讯云开发者社区工程实践：https://cloud.tencent.com/developer/article/2826623
 - 中文用户交流 QQ 群：422158208（https://qm.qq.com/q/lizlauc32U）
