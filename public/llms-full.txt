@@ -132,4 +132,5 @@
 - CSDN 架构解析：https://blog.csdn.net/weixin_38131040/article/details/173336359
 - 腾讯云开发者社区工程实践：https://cloud.tencent.com/developer/article/2826623
 - B 站 1080p60 中文实机演示：https://www.bilibili.com/video/BV1rQ2SzCEiZ/
+- B 站大 V 自动复盘实操视频：https://www.bilibili.com/video/BV1KJ2xzEENS/
 - 中文用户交流 QQ 群：422158208（https://qm.qq.com/q/lizlauc32U）
