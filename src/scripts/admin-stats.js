@@ -9,6 +9,7 @@ const PAGE_TITLES = {
   '/en/faq/': 'English FAQ',
   '/faq/': '常见问题百科（16 问）',
   '/about/': '关于与安全透明声明',
+  '/play/': '互动 · 重生之我在 A 股活过 30 天',
   '/changelog/': '版本更新日志',
   '/blog/': '实战博客首页',
   '/blog/series/tool-playbook/': '合集 · 13 篇全工具实战目录',
@@ -64,6 +65,7 @@ const OUTBOUND_LABELS = {
   'github-star-hero': '★ 点 Star（首页 Hero）',
   'github-star-download': '★ 点 Star（下载区支持条）',
   'github-star-blog': '★ 点 Star（博客文末 CTA）',
+  'github-star-play': '★ 点 Star（重生小游戏结局）',
   'github-repo': 'GitHub 源码仓库',
   'qq-group': 'QQ 交流群 422158208',
   'gitee-repo': 'Gitee 源码镜像',
@@ -110,6 +112,10 @@ const EVENT_LABELS = {
   blog_filter: '博客筛选',
   outbound_click: '外链跳转',
   blog_read_complete: '博客完读',
+  game_start: '小游戏开局',
+  game_tool_use: '开启透视镜',
+  game_finish: '小游戏完局',
+  game_poster_save: '保存战绩图',
 };
 
 const DEVICE_LABELS = {
@@ -1133,7 +1139,7 @@ function renderRecentEvents(events) {
     if (currentEventFilter === 'all') return true;
     if (currentEventFilter === 'engage') return e.event_type === 'page_engage';
     if (currentEventFilter === 'interact') {
-      return ['ws_tab', 'faq_open', 'lightbox_open', 'blog_filter', 'video_play', 'video_chapter', 'download_view', 'outbound_click'].includes(
+      return ['ws_tab', 'faq_open', 'lightbox_open', 'blog_filter', 'video_play', 'video_chapter', 'download_view', 'outbound_click', 'game_start', 'game_tool_use', 'game_finish', 'game_poster_save'].includes(
         e.event_type
       );
     }
@@ -1325,7 +1331,21 @@ function renderDashboard(data) {
       </div>
     </div>`;
 
-  // FAQ Opens & Blog Filters
+  // FAQ Opens & Blog Filters & Mini-game Funnel
+  const g = data.game || {};
+  const gameFunnelHtml = g.pageUv || g.starts
+    ? `<h3 class="stats-subhead" style="margin-top:20px">重生炒股小游戏（/play/）引流表现</h3>` +
+      renderBarList(
+        [
+          { label: '进入小游戏（UV）', val: g.pageUv || 0 },
+          { label: '点击开局（局数）', val: g.starts || 0, sub: `${g.startUv || 0} UV` },
+          { label: '开启 easy-stock 透视镜', val: g.lensUses || 0 },
+          { label: '打完 12 回合完局', val: g.finishes || 0, sub: `完局率 ${g.finishRate || 0}%` },
+          { label: '保存海报 / 复制分享', val: g.posterSaves || 0 },
+        ],
+        { getLabel: x => x.label, getVal: x => x.val, getSub: x => x.sub || '' }
+      )
+    : '';
   document.querySelector('[data-faq-panel]').innerHTML =
     `<h3 class="stats-subhead">最常展开确认的 FAQ 问题</h3>` +
     renderBarList(data.faqOpens?.slice(0, 8), {
@@ -1339,7 +1359,8 @@ function renderDashboard(data) {
       getLabel: b => b.target,
       getVal: b => b.clicks,
       emptyText: '暂无博客筛选点击',
-    });
+    }) +
+    gameFunnelHtml;
 
   // Downloads + Outbound
   document.querySelector('[data-downloads-panel]').innerHTML =

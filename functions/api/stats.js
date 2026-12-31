@@ -218,7 +218,7 @@ export async function onRequestGet(context) {
   const breakdownStart = scope === 'yesterday' ? yesterday : startDay;
   const breakdownEnd = scope === 'yesterday' ? yesterday : today;
 
-  const INTERACTIVE_TYPES = `'download_click','video_play','video_chapter','blog_read_complete','ws_tab','faq_open','lightbox_open','blog_filter','outbound_click'`;
+  const INTERACTIVE_TYPES = `'download_click','video_play','video_chapter','blog_read_complete','ws_tab','faq_open','lightbox_open','blog_filter','outbound_click','game_start','game_tool_use','game_finish','game_poster_save'`;
 
   try {
     const [
@@ -251,6 +251,7 @@ export async function onRequestGet(context) {
       osRes,
       browsersRes,
       langsRes,
+      gameSummaryRow,
       recentRes,
       githubData,
     ] = await Promise.all([
@@ -646,6 +647,21 @@ export async function onRequestGet(context) {
         .all(),
 
       env.DB.prepare(
+        `SELECT
+          COUNT(DISTINCT CASE WHEN event_type = 'pageview' AND path = '/play/' THEN visitor_hash END) AS page_uv,
+          SUM(CASE WHEN event_type = 'game_start' THEN 1 ELSE 0 END) AS starts,
+          COUNT(DISTINCT CASE WHEN event_type = 'game_start' THEN visitor_hash END) AS start_uv,
+          SUM(CASE WHEN event_type = 'game_tool_use' THEN 1 ELSE 0 END) AS lens_uses,
+          SUM(CASE WHEN event_type = 'game_finish' THEN 1 ELSE 0 END) AS finishes,
+          COUNT(DISTINCT CASE WHEN event_type = 'game_finish' THEN visitor_hash END) AS finish_uv,
+          SUM(CASE WHEN event_type = 'game_poster_save' THEN 1 ELSE 0 END) AS poster_saves
+        FROM events
+        WHERE day >= ?1 AND day <= ?2`
+      )
+        .bind(breakdownStart, breakdownEnd)
+        .first(),
+
+      env.DB.prepare(
         `SELECT ts, day, event_type, path, target, channel, country, region, device, os, browser, duration_sec, scroll_pct
         FROM events
         ORDER BY id DESC
@@ -927,6 +943,21 @@ export async function onRequestGet(context) {
         pv: Number(r.pv || 0),
         uv: Number(r.uv || 0),
       })),
+      game: (() => {
+        const g = gameSummaryRow || {};
+        const starts = Number(g.starts || 0);
+        const finishes = Number(g.finishes || 0);
+        return {
+          pageUv: Number(g.page_uv || 0),
+          starts,
+          startUv: Number(g.start_uv || 0),
+          lensUses: Number(g.lens_uses || 0),
+          finishes,
+          finishUv: Number(g.finish_uv || 0),
+          finishRate: starts > 0 ? Math.min(100, Number(((finishes / starts) * 100).toFixed(1))) : 0,
+          posterSaves: Number(g.poster_saves || 0),
+        };
+      })(),
       recentEvents: recentRes.results || [],
       github: githubData,
     });

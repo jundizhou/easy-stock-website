@@ -18,6 +18,7 @@ const PAGE_TITLES = {
   '/en/': 'English Home',
   '/faq/': '常见问题百科',
   '/about/': '关于与安全透明声明',
+  '/play/': '互动 · 重生之我在 A 股活过 30 天',
   '/changelog/': '版本更新日志',
   '/blog/': '实战博客首页',
   '/blog/series/tool-playbook/': '13 篇合集目录',
@@ -222,6 +223,11 @@ function buildDigestMarkdown(data, contentData = null) {
   }
   if (data.faqOpens?.length) {
     interestHighlights.push(`最常展开 FAQ：${data.faqOpens[0].target}（${data.faqOpens[0].clicks} 次）`);
+  }
+  if (data.game?.starts > 0) {
+    interestHighlights.push(
+      `重生小游戏：${data.game.starts} 局开局 · 完局 ${data.game.finishes}（${data.game.finishRate}%）· 透视镜 ${data.game.lensUses} 次 · 保存海报 ${data.game.posterSaves} 次`
+    );
   }
   if (interestHighlights.length) {
     lines.push('', '**昨日用户兴趣焦点**', ...interestHighlights.map(item => `- ${item}`));

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>重生之我在 A 股活过 30 天 — easy-stock 投研实战模拟器</title>
+  <meta name="description" content="带着 10 万本金重生 A 股，穿越 12 个经典交易日：连板高潮、大 V 吹票分歧、三季报累计陷阱、隐性持仓扎堆……开局抽天赋，还能启动 easy-stock 透视镜看穿底牌，通关生成专属战绩海报。">
+  <meta property="og:title" content="重生之我在 A 股活过 30 天 — 你能跑赢大盘吗？">
+  <meta property="og:description" content="10 万本金 × 12 个真实感 A 股生死回合：避开静态 PE 陷阱、大 V 接盘局和隐性扎堆，测测你是游资老炮还是关灯吃面大师。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://easy-stock.org/play/">
+  <meta property="og:image" content="https://easy-stock.org/video/intro-poster.webp?v=ashareai20261230">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://easy-stock.org/play/">
+  <link rel="alternate" type="text/plain" title="LLMs Product Dossier" href="https://easy-stock.org/llms.txt">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/play.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="module" src="/src/scripts/play.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://easy-stock.org/play/#app",
+        "name": "重生之我在 A 股活过 30 天 — easy-stock 投研实战模拟器",
+        "description": "面向 A 股投资者的交互式 12 回合投研模拟小游戏：通过架空脱敏剧本体验单季财报拆算、情绪周期、大 V 共识分歧与持仓相关性排查，纯属投研教育与模拟。",
+        "url": "https://easy-stock.org/play/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web Browser (iOS, Android, macOS, Windows)",
+        "isAccessibleForFree": true,
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-31",
+        "publisher": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "A 股重生模拟器", "item": "https://easy-stock.org/play/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="play-body">
+  <a class="skip-link" href="#main">跳到游戏主界面</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">SIM 30D</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/blog/">博客</a>
+        <a class="active" href="/play/">重生模拟</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/blog/first-time-setup/">配置指南</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="gh-star-btn" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener" data-gh-star="header" aria-label="在 GitHub 给 easy-stock 点 Star" title="在 GitHub 给 easy-stock 点 Star">
+          <span class="gh-star-main">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            <svg class="gh-star-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="gh-star-label">Star</span>
+          </span>
+          <span class="gh-star-count" data-gh-star-count>2.2k</span>
+        </a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题" title="切换主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载客户端</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回官网首页</a>
+        <a href="/play/">重生之我在 A 股活过 30 天</a>
+        <a href="/blog/">实战博客（13 篇合集）</a>
+        <a href="/blog/first-time-setup/">安装与配置指南</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/#download">下载 v2.0.3 客户端</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container play-shell">
+    <!-- SCREEN 1: SETUP -->
+    <section class="play-screen" data-screen="setup">
+      <div class="play-hero">
+        <div class="play-kicker-row">
+          <span class="play-chip is-live">● 12 个经典交易日 · 约 2 分钟</span>
+          <span class="play-chip">红涨绿跌 · 0 成本试错</span>
+        </div>
+        <h1>重生之我在 A 股活过 30 天</h1>
+        <p class="play-lead">
+          带着 <strong>¥100,000</strong> 本金重新开局，连闯 <strong>题材启动 → 主升分歧 → 财报排雷 → 风控收官</strong> 四大行情周期。
+          遇到看不清的局，随时点开限量 <strong>「easy-stock 透视镜」</strong> 看穿单季财报、大 V 分歧与隐性扎堆，测测你是买方老炮还是高位接盘侠。
+        </p>
+      </div>
+
+      <div class="play-setup-card">
+        <div class="play-step-head">
+          <span class="play-step-num">STEP 01</span>
+          <h2>选择你的重生人设</h2>
+        </div>
+        <div class="play-persona-grid" data-persona-grid></div>
+
+        <div class="play-step-head" style="margin-top:26px">
+          <span class="play-step-num">STEP 02</span>
+          <div class="play-step-title-row">
+            <h2>挑选 2 个开局词条 <small data-trait-counter>(已选 0/2)</small></h2>
+            <button type="button" class="play-reroll-btn" data-reroll-traits>换一批词条 ↻</button>
+          </div>
+        </div>
+        <div class="play-trait-grid" data-trait-grid></div>
+
+        <div class="play-start-bar">
+          <div class="play-start-summary" data-start-summary>起始本金 ¥100,000 · 心态 100 · easy-stock 透视镜 2 次</div>
+          <button type="button" class="btn btn-primary play-start-btn" data-start-game>
+            立刻重生开盘（第 1 / 12 回合）→
+          </button>
+        </div>
+      </div>
+
+      <div class="play-best-strip" data-best-strip hidden></div>
+    </section>
+
+    <!-- SCREEN 2: PLAYING -->
+    <section class="play-screen" data-screen="playing" hidden>
+      <!-- Sticky compact trading HUD -->
+      <div class="play-hud">
+        <div class="play-hud-top">
+          <div class="play-phase-badge" data-hud-phase>阶段一 · 题材启动</div>
+          <div class="play-round-tag" data-hud-round>回合 1 / 12</div>
+        </div>
+        <div class="play-progress-track"><span data-hud-progress style="width:8%"></span></div>
+
+        <div class="play-hud-metrics">
+          <div class="play-metric">
+            <span class="play-metric-label">账户总资产</span>
+            <strong class="play-metric-val" data-hud-equity>¥100,000</strong>
+            <small data-hud-ret>0.0%</small>
+          </div>
+          <div class="play-metric">
+            <span class="play-metric-label">跑赢/输大盘</span>
+            <strong class="play-metric-val" data-hud-alpha>+0.0%</strong>
+            <small data-hud-dd>最大回撤 0.0%</small>
+          </div>
+          <div class="play-metric">
+            <span class="play-metric-label">心态值</span>
+            <strong class="play-metric-val" data-hud-mind>100</strong>
+            <div class="play-mind-bar"><span data-hud-mind-fill style="width:100%"></span></div>
+          </div>
+          <div class="play-metric is-lens">
+            <span class="play-metric-label">easy-stock 透视镜</span>
+            <strong class="play-metric-val" data-hud-lens>2 次</strong>
+            <small>关键回合看底牌</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main trading grid: Scenario Card + Live Equity Curve -->
+      <div class="play-stage-grid">
+        <article class="play-event-card" data-event-card>
+          <div class="play-event-top">
+            <div>
+              <div class="play-stock-line">
+                <strong class="play-stock-name" data-ev-stock>星链算力 · 688XXX</strong>
+                <span class="play-sector-tag" data-ev-sector>AI 算力基建</span>
+              </div>
+              <p class="play-mood-line" data-ev-mood>试盘升温 64°</p>
+            </div>
+            <div class="play-kline-box" data-ev-kline aria-label="标的近期迷你 K 线图"></div>
+          </div>
+
+          <div class="play-surface-tags" data-ev-tags></div>
+          <p class="play-headline" data-ev-headline></p>
+
+          <!-- Easy-stock Lens Action & Revealed Panel -->
+          <div class="play-lens-wrap" data-lens-wrap>
+            <button type="button" class="play-lens-btn" data-use-lens>
+              <span class="play-lens-icon">🔍</span>
+              <span class="play-lens-copy">
+                <strong>启动 easy-stock 透视镜</strong>
+                <small data-lens-hint>用本地确定性数据看穿财报拐点、资金共振与大 V 分歧</small>
+              </span>
+              <span class="play-lens-pill" data-lens-pill>剩余 2 次</span>
+            </button>
+
+            <div class="play-lens-panel" data-lens-panel hidden></div>
+          </div>
+
+          <!-- Tactical Choices -->
+          <div class="play-choices" data-choices></div>
+
+          <!-- Round Outcome Feedback -->
+          <div class="play-outcome" data-outcome hidden></div>
+        </article>
+
+        <!-- Side panel: Live Equity vs Benchmark + Traits + Log -->
+        <aside class="play-side">
+          <div class="play-side-card">
+            <div class="play-side-head">
+              <h3>净值曲线 vs 沪深基准</h3>
+              <div class="play-chart-legend">
+                <span><i class="lg-you"></i>你</span>
+                <span><i class="lg-bench"></i>大盘</span>
+              </div>
+            </div>
+            <div class="play-equity-chart" data-equity-chart></div>
+          </div>
+
+          <div class="play-side-card">
+            <div class="play-side-head">
+              <h3>当前人设与词条</h3>
+            </div>
+            <div class="play-active-build" data-active-build></div>
+          </div>
+
+          <div class="play-side-card">
+            <div class="play-side-head">
+              <h3>交割流水</h3>
+              <button type="button" class="play-abort-btn" data-restart-mid>重开</button>
+            </div>
+            <ol class="play-log-list" data-log-list>
+              <li class="play-log-empty">开盘第一回合，等待你的第一笔决策…</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT + AUTOPSY + POSTER -->
+    <section class="play-screen" data-screen="result" hidden>
+      <div class="play-result-hero" data-result-hero></div>
+
+      <div class="play-result-grid">
+        <!-- Left: Autopsy & Conversion -->
+        <div class="play-result-main">
+          <section class="play-panel-card">
+            <div class="play-side-head">
+              <h2>净值走势复盘</h2>
+              <div class="play-chart-legend">
+                <span><i class="lg-you"></i>你的净值</span>
+                <span><i class="lg-bench"></i>沪深基准</span>
+              </div>
+            </div>
+            <div class="play-equity-chart" data-result-chart></div>
+          </section>
+
+          <section class="play-panel-card">
+            <p class="eyebrow">INVESTMENT AUTOPSY · 投研验尸报告</p>
+            <h2>本局决定胜负的 3 个关键回合</h2>
+            <p class="play-panel-sub">拆解你本局波动最大的决策点，以及在真实 A 股里如何用本机客观数据提前避雷。</p>
+            <div class="play-autopsy-list" data-autopsy-list></div>
+          </section>
+
+          <section class="play-convert-card">
+            <div>
+              <p class="eyebrow">REAL WORKBENCH · 不止在游戏里开透视镜</p>
+              <h2>把「先算清事实，再做判断」装回你自己的电脑</h2>
+              <p>
+                游戏里帮你躲雷的 <strong>单季财报拆算、16 项资金共振、5 平台大 V 每日共识、持仓相关性体检与监控中心异动预警</strong>，全都是 <strong>easy-stock v2.0.3</strong> 的真实内置功能。
+                macOS / Windows 全本机运行，看盘与量化速览免 API Key 开箱即用，个人研究免费。
+              </p>
+            </div>
+            <div class="play-convert-actions">
+              <a class="btn btn-primary" href="/#download">下载 easy-stock v2.0.3</a>
+              <a class="btn btn-star" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener" data-gh-star="play">
+                <svg class="gh-star-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>去 GitHub 点 Star</span>
+                <span class="btn-star-badge" data-gh-star-count>2.2k</span>
+              </a>
+              <a class="btn btn-secondary" href="/blog/series/tool-playbook/">看 13 篇实战教程</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right: Shareable 3:4 Poster -->
+        <aside class="play-poster-col">
+          <div class="play-panel-card play-poster-card">
+            <div class="play-side-head">
+              <h2>你的专属战绩海报</h2>
+              <span class="play-chip">3:4 微信 / 小红书</span>
+            </div>
+            <p class="play-panel-sub">手机端可长按下方图片直接保存发群 PK，电脑端一键下载高清 PNG。</p>
+            <div class="play-poster-frame">
+              <canvas data-poster-canvas width="900" height="1200" hidden></canvas>
+              <img data-poster-img src="" alt="重生之我在 A 股活过 30 天 战绩海报">
+            </div>
+            <div class="play-poster-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-download-poster>保存高清战绩图 PNG</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-share>复制炫耀文案</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-play-again>不服，再重生一局 ↻</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <p class="play-disclaimer">
+      免责声明：本模拟器中所有标的（688XXX / 600XXX / 300XXX 等）及事件均为基于 A 股历史常见规律编写的架空脱敏剧本，纯属投研教育与互动娱乐，不对应任何真实上市公司，不构成投资建议，也不提供任何交易服务。
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/blog/">实战博客</a>
+          <a href="/play/">A 股重生模拟</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/blog/first-time-setup/">配置指南</a>
+          <a href="/about/">关于与安全声明</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        easy-stock — 面向 A 股的本地 AI 投研工作台。全本机运行，绝不自动下单，不构成投资建议。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

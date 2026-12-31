@@ -464,6 +464,7 @@ function renderSiteHeader({ activeNav = 'blog', enHref = '/en/' } = {}) {
         <a href="/blog/series/tool-playbook/">全工具实战合集（13 篇路线图）</a>
         <a href="/blog/compare-vs-generic-ai/">对比通用大模型聊 A 股</a>
         <a href="/blog/first-time-setup/">安装与首次配置指南</a>
+        <a href="/play/">互动 · 重生之我在 A 股活过 30 天</a>
         <a href="/faq/">完整常见问题</a>
         <a href="/changelog/">版本更新日志</a>
         <a href="/#download">下载 ${APP_VERSION}</a>
@@ -483,6 +484,7 @@ function renderSiteFooter() {
         <div class="footer-links">
           <a href="/">首页</a>
           <a href="/blog/">实战博客</a>
+          <a href="/play/">A 股重生模拟</a>
           <a href="/blog/compare-vs-generic-ai/">对比聊天框</a>
           <a href="/faq/">常见问题</a>
           <a href="/blog/first-time-setup/">配置指南</a>

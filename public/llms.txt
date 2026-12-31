@@ -17,6 +17,7 @@
 - [中文官网首页](https://easy-stock.org/): 产品定位、2 分 21 秒中文配音演示短片、9 大工作区（12 张实机界面）与下载入口
 - [English Home](https://easy-stock.org/en/): English overview, 2:21 narrated walkthrough with English captions, and v2.0.3 installers
 - [关于项目与安全透明声明](https://easy-stock.org/about/): 官网域名与 GitHub 仓库官方绑定证明、SHA256 安装校验、隐私审计边界与开源许可说明
+- [互动模拟：重生之我在 A 股活过 30 天](https://easy-stock.org/play/): 12 回合架空脱敏 A 股投研模拟小游戏，体验单季财报排雷、大 V 共识分歧、持仓隐性扎堆与战绩海报生成
 - [实战博客与全工具合集](https://easy-stock.org/blog/): 面向真实 A 股交易与投研场景的 13 篇全完结实战教程合集 + 深度对比文章，含实机标注配图
 - [全工具实战合集路线图](https://easy-stock.org/blog/series/tool-playbook/): 00–12 共 13 篇按真实交易日动线编排的完整工具操作手册目录
 - [A 股 AI 投研常见问题百科](https://easy-stock.org/faq/): 16 个高频问题解答（费用、免 Key 功能、模型支持、数据来源、合规边界、隐私安全等）
