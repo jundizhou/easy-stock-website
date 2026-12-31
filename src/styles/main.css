@@ -2258,6 +2258,49 @@ html[lang^="zh"] .hero h1 {
   font-size: clamp(24px, 3vw, 32px);
 }
 
+.stats-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.stats-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.stats-live-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.stats-live-pill.is-active {
+  border-color: rgba(27, 94, 70, 0.35);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stats-live-pill.is-active i {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(27, 94, 70, 0.18);
+  animation: stats-pulse 2s infinite;
+}
+
+@keyframes stats-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
 .stats-controls {
   display: flex;
   align-items: center;
@@ -2326,7 +2369,7 @@ html[lang^="zh"] .hero h1 {
 
 .stats-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 20px;
 }
@@ -2569,6 +2612,115 @@ html[lang^="zh"] .hero h1 {
   margin: 8px 0;
   font-size: 13px;
   color: var(--text-3);
+}
+
+.stats-path-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.stats-hourly-svg {
+  min-width: 420px;
+}
+
+.chart-band-market {
+  fill: rgba(27, 94, 70, 0.07);
+}
+
+.chart-band-review {
+  fill: rgba(178, 67, 44, 0.06);
+}
+
+.chart-band-label {
+  fill: var(--text-3);
+  font-size: 10px;
+  font-family: var(--font-sans);
+}
+
+.chart-bar-hour {
+  fill: var(--accent);
+  opacity: 0.78;
+}
+
+.stats-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.funnel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.funnel-name b {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-right: 5px;
+}
+
+.funnel-nums {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.funnel-nums small {
+  color: var(--text-3);
+}
+
+.funnel-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.funnel-fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+.funnel-fill.is-step-0 { opacity: 0.42; }
+.funnel-fill.is-step-1 { opacity: 0.62; }
+.funnel-fill.is-step-2 { opacity: 0.82; }
+.funnel-fill.is-step-3 { background: var(--warn); opacity: 0.88; }
+
+.stats-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stats-filter-pills button {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text-2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stats-filter-pills button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 1120px) {
+  .stats-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {

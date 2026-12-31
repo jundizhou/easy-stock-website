@@ -18,7 +18,12 @@ CREATE TABLE IF NOT EXISTS events (
   country TEXT NOT NULL DEFAULT '',
   region TEXT NOT NULL DEFAULT '',
   device TEXT NOT NULL DEFAULT 'desktop',
-  lang TEXT NOT NULL DEFAULT ''
+  lang TEXT NOT NULL DEFAULT '',
+  duration_sec INTEGER NOT NULL DEFAULT 0,
+  scroll_pct INTEGER NOT NULL DEFAULT 0,
+  os TEXT NOT NULL DEFAULT '',
+  browser TEXT NOT NULL DEFAULT '',
+  hour INTEGER NOT NULL DEFAULT -1
 );
 
 CREATE INDEX IF NOT EXISTS idx_events_day_type ON events(day, event_type);
@@ -32,5 +37,6 @@ CREATE TABLE IF NOT EXISTS daily_github_snapshots (
   forks INTEGER NOT NULL DEFAULT 0,
   release_downloads INTEGER NOT NULL DEFAULT 0,
   latest_tag TEXT NOT NULL DEFAULT '',
+  releases_json TEXT NOT NULL DEFAULT '[]',
   updated_at INTEGER NOT NULL
 );

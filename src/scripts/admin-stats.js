@@ -1,7 +1,20 @@
 // Private editorial operations analytics dashboard for easy-stock.org (/admin/stats/)
 const STORAGE_KEY = 'easy_stock_stats_token';
 
-const BLOG_TITLES = {
+const PAGE_TITLES = {
+  '/': '官网首页（中文）',
+  '/en/': 'English Home',
+  '/en/guide/': 'English Quickstart',
+  '/en/compare/': 'English Comparison',
+  '/en/faq/': 'English FAQ',
+  '/faq/': '常见问题百科（16 问）',
+  '/changelog/': '版本更新日志',
+  '/blog/': '实战博客首页',
+  '/blog/series/tool-playbook/': '合集 · 13 篇全工具实战目录',
+  '/features/stock-research/': '专题 · AI 个股估值排雷',
+  '/features/daily-review/': '专题 · 大 V 自动复盘共识',
+  '/features/portfolio-audit/': '专题 · AI 持仓风控体检',
+  '/features/market-resonance/': '专题 · 16 项资金共振与游资心法',
   '/blog/compare-vs-generic-ai/': '深度对比 · 通用大模型 vs easy-stock',
   '/blog/daily-workflow-roadmap/': '00 · 全景导读：一个交易日完整动线',
   '/blog/first-time-setup/': '01 · 安装与首次配置指南',
@@ -29,9 +42,9 @@ const CHANNEL_LABELS = {
   baidu: '百度搜索',
   google: 'Google 搜索',
   bing: 'Bing 搜索',
-  ai_search: 'AI 搜索（ChatGPT/Perplexity/Kimi 等）',
-  dev_community: '开发者社区（V2EX/掘金/HN）',
-  social: '社交平台（X/小红书/微博）',
+  ai_search: 'AI 搜索（ChatGPT/Kimi/Perplexity 等）',
+  dev_community: '开发者社区（V2EX/掘金/CSDN/LinuxDo）',
+  social: '社交平台（X/小红书/微博/抖音）',
   campaign: 'UTM 推广活动',
   referral: '其他外链',
 };
@@ -61,11 +74,35 @@ const CHAPTER_LABELS = {
   'chapter-97': '01:37 连板、心法与双引擎',
 };
 
+const WS_TAB_LABELS = {
+  'ws-stock': '工作台 · AI 个股研报',
+  'ws-cockpit': '工作台 · AI 总控台',
+  'ws-review': '工作台 · AI 大 V 复盘',
+  'ws-portfolio': '工作台 · AI 持仓巡检',
+  'ws-chat': '工作台 · AI 对话与看板',
+  'ws-overview': '工作台 · 行情总览 16 视图',
+  'ws-monitor': '工作台 · 监控中心',
+  'ws-market': '工作台 · 连板与题材',
+  'ws-mastery': '工作台 · 21 位游资心法',
+  'sub:rev-diary': '子视图 · 复盘日记',
+  'sub:rev-consensus': '子视图 · 每日共识',
+  'sub:port-inspect': '子视图 · 持仓巡检',
+  'sub:port-opt': '子视图 · 调仓对比',
+  'sub:mkt-ladder': '子视图 · 短线连板',
+  'sub:mkt-theme': '子视图 · 趋势题材',
+};
+
 const EVENT_LABELS = {
   pageview: '浏览页面',
+  page_engage: '停留上报',
   download_click: '下载点击',
+  download_view: '触达下载区',
   video_play: '播放短片',
   video_chapter: '视频章节',
+  ws_tab: '工作台 Tab',
+  lightbox_open: '放大截图',
+  faq_open: '展开 FAQ',
+  blog_filter: '博客筛选',
   outbound_click: '外链跳转',
   blog_read_complete: '博客完读',
 };
@@ -88,13 +125,23 @@ function fmtNum(n) {
   return Number(n || 0).toLocaleString('zh-CN');
 }
 
-function fmtDelta(curr, prev) {
+function fmtDur(sec) {
+  const s = Math.round(Number(sec || 0));
+  if (!s) return '—';
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return rem ? `${m}m ${rem}s` : `${m}m`;
+}
+
+function fmtDelta(curr, prev, suffix = '较前日', invert = false) {
   if (prev === null || prev === undefined) return '';
-  if (prev === 0) return curr > 0 ? '<span class="stats-delta is-up">新增</span>' : '<span class="stats-delta">持平</span>';
+  if (prev === 0) return curr > 0 ? `<span class="stats-delta is-up">新增</span>` : `<span class="stats-delta">持平</span>`;
   const pct = ((curr - prev) / prev) * 100;
   const sign = pct > 0 ? '+' : '';
-  const cls = pct > 0 ? 'is-up' : pct < 0 ? 'is-down' : '';
-  return `<span class="stats-delta ${cls}">${sign}${pct.toFixed(1)}% 较前日</span>`;
+  const good = invert ? pct < 0 : pct > 0;
+  const cls = pct === 0 ? '' : good ? 'is-up' : 'is-down';
+  return `<span class="stats-delta ${cls}">${sign}${pct.toFixed(1)}% ${suffix}</span>`;
 }
 
 function fmtIntDelta(delta, label = '较昨日') {
@@ -114,6 +161,27 @@ function fmtBeijingTime(tsSec) {
   return `${mm}-${dd} ${hh}:${mi}:${ss}`;
 }
 
+function pageTitle(path) {
+  return PAGE_TITLES[path] || path;
+}
+
+function formatEventTarget(e) {
+  if (e.event_type === 'page_engage') {
+    const parts = [];
+    if (e.duration_sec) parts.push(`停留 ${fmtDur(e.duration_sec)}`);
+    if (e.scroll_pct) parts.push(`滚动 ${e.scroll_pct}%`);
+    return parts.join(' · ') || '—';
+  }
+  return (
+    DOWNLOAD_LABELS[e.target] ||
+    OUTBOUND_LABELS[e.target] ||
+    CHAPTER_LABELS[e.target] ||
+    WS_TAB_LABELS[e.target] ||
+    e.target ||
+    '—'
+  );
+}
+
 function buildDemoData(days = 14) {
   const now = Date.now();
   const series = [];
@@ -122,54 +190,106 @@ function buildDemoData(days = 14) {
     const day = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
     const wave = Math.round(Math.sin(i * 0.7) * 85 + (days - i) * 12);
     const uv = Math.max(95, 220 + wave);
-    const pv = Math.round(uv * 2.35);
-    const downloads = Math.max(12, Math.round(uv * 0.19));
-    series.push({ day, pv, uv, downloads, videoPlays: Math.round(uv * 0.24), blogReads: Math.round(uv * 0.31) });
+    const pv = Math.round(uv * 2.45);
+    const downloads = Math.max(12, Math.round(uv * 0.21));
+    series.push({
+      day,
+      pv,
+      uv,
+      downloads,
+      videoPlays: Math.round(uv * 0.24),
+      blogReads: Math.round(uv * 0.31),
+      interactions: Math.round(uv * 0.58),
+    });
   }
   const today = series[series.length - 1];
   const yesterday = series[Math.max(0, series.length - 2)];
   const dayBefore = series[Math.max(0, series.length - 3)];
   const sum = key => series.reduce((acc, item) => acc + item[key], 0);
   const totalUv = sum('uv');
+  const totalPv = sum('pv');
   const totalDl = sum('downloads');
+  const dlUv = Math.round(totalDl * 0.84);
+
+  const hourlyWeights = [16, 8, 5, 4, 3, 4, 9, 24, 68, 92, 86, 72, 54, 78, 88, 76, 62, 58, 66, 82, 108, 122, 98, 52];
+  const hourlySeries = hourlyWeights.map((w, hour) => ({ hour, uv: w, pv: Math.round(w * 2.3) }));
+
   return {
     generatedAt: new Date(now).toISOString(),
     timezone: 'Asia/Shanghai',
     days,
     scope: 'range',
+    realtime: { active5m: 9, active30m: 28 },
     today: { ...today, downloadUv: Math.round(today.downloads * 0.85), downloadRate: Number(((today.downloads * 0.85 / today.uv) * 100).toFixed(1)) },
     yesterday: { ...yesterday, downloadUv: Math.round(yesterday.downloads * 0.85), downloadRate: Number(((yesterday.downloads * 0.85 / yesterday.uv) * 100).toFixed(1)) },
     dayBefore: { ...dayBefore, downloadUv: Math.round(dayBefore.downloads * 0.85), downloadRate: Number(((dayBefore.downloads * 0.85 / dayBefore.uv) * 100).toFixed(1)) },
     summary: {
-      pv: sum('pv'),
+      pv: totalPv,
       uv: totalUv,
       downloads: totalDl,
-      downloadUv: Math.round(totalDl * 0.84),
-      downloadRate: Number(((totalDl * 0.84 / totalUv) * 100).toFixed(1)),
+      downloadUv: dlUv,
+      downloadRate: Number(((dlUv / totalUv) * 100).toFixed(1)),
+      downloadViews: Math.round(totalUv * 0.42),
       videoPlays: sum('videoPlays'),
       blogReads: sum('blogReads'),
       outboundClicks: Math.round(totalUv * 0.28),
+      interactions: sum('interactions'),
     },
+    prevSummary: {
+      pv: Math.round(totalPv * 0.86),
+      uv: Math.round(totalUv * 0.84),
+      downloads: Math.round(totalDl * 0.81),
+      downloadUv: Math.round(dlUv * 0.81),
+      downloadRate: Number((((dlUv * 0.81) / (totalUv * 0.84)) * 100).toFixed(1)),
+    },
+    quality: {
+      sessions: totalUv,
+      pagesPerVisit: 2.45,
+      bounceRate: 34.2,
+      engagedRate: 63.8,
+      avgDwellSec: 118,
+      avgScrollPct: 68,
+    },
+    funnel: [
+      { key: 'visited', label: '访问官网', uv: totalUv, rate: 100 },
+      { key: 'engaged', label: '深度参与（多页 / 停留≥15s / 交互）', uv: Math.round(totalUv * 0.638), rate: 63.8 },
+      { key: 'high_intent', label: '高意向触达（下载区 / 视频 / 博客完读 / 配置指南）', uv: Math.round(totalUv * 0.415), rate: 41.5 },
+      { key: 'downloaded', label: '点击下载安装包', uv: dlUv, rate: Number(((dlUv / totalUv) * 100).toFixed(1)) },
+    ],
     dailySeries: series,
+    hourlySeries,
     topPages: [
-      { path: '/', pv: 2480, uv: 1320, completions: 0, completionRate: 0 },
-      { path: '/blog/first-time-setup/', pv: 920, uv: 615, completions: 358, completionRate: 58.2 },
-      { path: '/blog/compare-vs-generic-ai/', pv: 780, uv: 540, completions: 332, completionRate: 61.5 },
-      { path: '/blog/', pv: 690, uv: 430, completions: 0, completionRate: 0 },
-      { path: '/blog/stock-ai-valuation-and-redflags/', pv: 510, uv: 355, completions: 224, completionRate: 63.1 },
-      { path: '/blog/daily-review-and-consensus/', pv: 438, uv: 302, completions: 178, completionRate: 58.9 },
-      { path: '/blog/intraday-resonance-and-pulse/', pv: 392, uv: 274, completions: 162, completionRate: 59.1 },
-      { path: '/blog/ai-cockpit-all-day/', pv: 345, uv: 240, completions: 138, completionRate: 57.5 },
-      { path: '/faq/', pv: 310, uv: 215, completions: 0, completionRate: 0 },
-      { path: '/en/', pv: 220, uv: 165, completions: 0, completionRate: 0 },
+      { path: '/', pv: 2480, uv: 1320, avgDur: 94, avgScroll: 71, dlClicks: 468, dlUv: 392, dlRate: 29.7, completions: 0, completionRate: 0 },
+      { path: '/blog/first-time-setup/', pv: 920, uv: 615, avgDur: 185, avgScroll: 82, dlClicks: 142, dlUv: 118, dlRate: 19.2, completions: 358, completionRate: 58.2 },
+      { path: '/blog/compare-vs-generic-ai/', pv: 780, uv: 540, avgDur: 162, avgScroll: 79, dlClicks: 76, dlUv: 64, dlRate: 11.9, completions: 332, completionRate: 61.5 },
+      { path: '/blog/', pv: 690, uv: 430, avgDur: 54, avgScroll: 64, dlClicks: 18, dlUv: 15, dlRate: 3.5, completions: 0, completionRate: 0 },
+      { path: '/blog/stock-ai-valuation-and-redflags/', pv: 510, uv: 355, avgDur: 204, avgScroll: 84, dlClicks: 44, dlUv: 38, dlRate: 10.7, completions: 224, completionRate: 63.1 },
+      { path: '/blog/daily-review-and-consensus/', pv: 438, uv: 302, avgDur: 176, avgScroll: 77, dlClicks: 28, dlUv: 24, dlRate: 7.9, completions: 178, completionRate: 58.9 },
+      { path: '/blog/intraday-resonance-and-pulse/', pv: 392, uv: 274, avgDur: 158, avgScroll: 75, dlClicks: 22, dlUv: 19, dlRate: 6.9, completions: 162, completionRate: 59.1 },
+      { path: '/faq/', pv: 310, uv: 215, avgDur: 112, avgScroll: 73, dlClicks: 26, dlUv: 22, dlRate: 10.2, completions: 0, completionRate: 0 },
+      { path: '/features/stock-research/', pv: 260, uv: 188, avgDur: 126, avgScroll: 74, dlClicks: 19, dlUv: 16, dlRate: 8.5, completions: 0, completionRate: 0 },
+      { path: '/en/', pv: 220, uv: 165, avgDur: 78, avgScroll: 62, dlClicks: 16, dlUv: 14, dlRate: 8.5, completions: 0, completionRate: 0 },
     ],
     topBlogs: [
-      { path: '/blog/first-time-setup/', pv: 920, uv: 615, completions: 358, completionRate: 58.2 },
-      { path: '/blog/compare-vs-generic-ai/', pv: 780, uv: 540, completions: 332, completionRate: 61.5 },
-      { path: '/blog/stock-ai-valuation-and-redflags/', pv: 510, uv: 355, completions: 224, completionRate: 63.1 },
-      { path: '/blog/daily-review-and-consensus/', pv: 438, uv: 302, completions: 178, completionRate: 58.9 },
-      { path: '/blog/intraday-resonance-and-pulse/', pv: 392, uv: 274, completions: 162, completionRate: 59.1 },
-      { path: '/blog/ai-cockpit-all-day/', pv: 345, uv: 240, completions: 138, completionRate: 57.5 },
+      { path: '/blog/first-time-setup/', pv: 920, uv: 615, avgDur: 185, avgScroll: 82, dlClicks: 142, dlUv: 118, dlRate: 19.2, completions: 358, completionRate: 58.2 },
+      { path: '/blog/compare-vs-generic-ai/', pv: 780, uv: 540, avgDur: 162, avgScroll: 79, dlClicks: 76, dlUv: 64, dlRate: 11.9, completions: 332, completionRate: 61.5 },
+      { path: '/blog/stock-ai-valuation-and-redflags/', pv: 510, uv: 355, avgDur: 204, avgScroll: 84, dlClicks: 44, dlUv: 38, dlRate: 10.7, completions: 224, completionRate: 63.1 },
+      { path: '/blog/daily-review-and-consensus/', pv: 438, uv: 302, avgDur: 176, avgScroll: 77, dlClicks: 28, dlUv: 24, dlRate: 7.9, completions: 178, completionRate: 58.9 },
+      { path: '/blog/intraday-resonance-and-pulse/', pv: 392, uv: 274, avgDur: 158, avgScroll: 75, dlClicks: 22, dlUv: 19, dlRate: 6.9, completions: 162, completionRate: 59.1 },
+    ],
+    landingPages: [
+      { path: '/', entries: 1180 },
+      { path: '/blog/compare-vs-generic-ai/', entries: 412 },
+      { path: '/blog/first-time-setup/', entries: 365 },
+      { path: '/blog/stock-ai-valuation-and-redflags/', entries: 248 },
+      { path: '/blog/', entries: 194 },
+    ],
+    exitPages: [
+      { path: '/', exits: 860 },
+      { path: '/blog/first-time-setup/', exits: 492 },
+      { path: '/blog/compare-vs-generic-ai/', exits: 318 },
+      { path: '/faq/', exits: 186 },
+      { path: '/blog/stock-ai-valuation-and-redflags/', exits: 174 },
     ],
     downloads: [
       { target: 'windows-x64', clicks: 312, uv: 268 },
@@ -184,20 +304,44 @@ function buildDemoData(days = 14) {
       { target: 'chapter-56', clicks: 98 },
       { target: 'chapter-70', clicks: 85 },
     ],
+    wsTabs: [
+      { target: 'ws-cockpit', clicks: 238, uv: 196 },
+      { target: 'ws-review', clicks: 214, uv: 182 },
+      { target: 'ws-portfolio', clicks: 192, uv: 164 },
+      { target: 'ws-overview', clicks: 168, uv: 144 },
+      { target: 'ws-market', clicks: 146, uv: 128 },
+      { target: 'sub:rev-consensus', clicks: 118, uv: 104 },
+      { target: 'ws-mastery', clicks: 104, uv: 92 },
+    ],
+    faqOpens: [
+      { target: '支持哪些大模型？网页版会员能当 API Key 用吗？', clicks: 164, uv: 148 },
+      { target: '国内从 GitHub 下载安装包慢怎么办？', clicks: 142, uv: 126 },
+      { target: '我的持仓明细、复盘日记和 API Key 会上传到云端服务器吗？', clicks: 118, uv: 106 },
+      { target: 'AI 调用费用贵吗？怎么查看每个模块花了多少 Token？', clicks: 96, uv: 88 },
+    ],
+    lightboxOpens: [
+      { target: 'readme-stock-analysis-2026-12.webp', clicks: 128, uv: 112 },
+      { target: 'readme-daily-consensus-2026-12.webp', clicks: 94, uv: 82 },
+      { target: 'readme-portfolio-inspection-2026-12.webp', clicks: 76, uv: 68 },
+    ],
+    blogFilters: [
+      { target: '免 Key 可用', clicks: 132 },
+      { target: '盘后复盘', clicks: 98 },
+      { target: '盘中盯盘', clicks: 86 },
+      { target: '盘前准备', clicks: 64 },
+    ],
     outbound: [
       { target: 'github-repo', clicks: 418, uv: 352 },
       { target: 'qq-group', clicks: 196, uv: 172 },
       { target: 'gitee-repo', clicks: 94, uv: 82 },
     ],
     channels: [
-      { channel: 'github', pv: 2140, uv: 1120 },
-      { channel: 'direct', pv: 1850, uv: 960 },
-      { channel: 'zhihu', pv: 1420, uv: 780 },
-      { channel: 'wechat', pv: 860, uv: 510 },
-      { channel: 'ai_search', pv: 510, uv: 318 },
-      { channel: 'bing', pv: 420, uv: 254 },
-      { channel: 'google', pv: 365, uv: 212 },
-      { channel: 'baidu', pv: 290, uv: 185 },
+      { channel: 'github', pv: 2140, uv: 1120, dlClicks: 320, dlUv: 274, dlRate: 24.5, bounceRate: 26.4, avgDur: 138 },
+      { channel: 'direct', pv: 1850, uv: 960, dlClicks: 192, dlUv: 168, dlRate: 17.5, bounceRate: 38.2, avgDur: 104 },
+      { channel: 'zhihu', pv: 1420, uv: 780, dlClicks: 164, dlUv: 142, dlRate: 18.2, bounceRate: 31.5, avgDur: 152 },
+      { channel: 'wechat', pv: 860, uv: 510, dlClicks: 68, dlUv: 58, dlRate: 11.4, bounceRate: 41.0, avgDur: 116 },
+      { channel: 'ai_search', pv: 510, uv: 318, dlClicks: 74, dlUv: 66, dlRate: 20.8, bounceRate: 28.9, avgDur: 144 },
+      { channel: 'bing', pv: 420, uv: 254, dlClicks: 42, dlUv: 36, dlRate: 14.2, bounceRate: 39.4, avgDur: 92 },
     ],
     referrers: [
       { host: 'github.com', pv: 2140, uv: 1120 },
@@ -215,7 +359,6 @@ function buildDemoData(days = 14) {
       { country: 'HK', pv: 410, uv: 220 },
       { country: 'US', pv: 390, uv: 215 },
       { country: 'SG', pv: 245, uv: 138 },
-      { country: 'JP', pv: 120, uv: 72 },
     ],
     cnRegions: [
       { region: 'Guangdong', pv: 1280, uv: 710 },
@@ -229,14 +372,35 @@ function buildDemoData(days = 14) {
       { device: 'mobile', pv: 1620, uv: 960 },
       { device: 'tablet', pv: 125, uv: 74 },
     ],
+    oses: [
+      { os: 'Windows', pv: 3320, uv: 1780 },
+      { os: 'macOS', pv: 2440, uv: 1290 },
+      { os: 'iOS', pv: 980, uv: 590 },
+      { os: 'Android', pv: 640, uv: 370 },
+      { os: 'Linux', pv: 130, uv: 78 },
+    ],
+    browsers: [
+      { browser: 'Chrome', pv: 4120, uv: 2190 },
+      { browser: 'Safari', pv: 1460, uv: 820 },
+      { browser: 'Edge', pv: 1120, uv: 615 },
+      { browser: 'WeChat', pv: 720, uv: 430 },
+      { browser: 'Firefox', pv: 215, uv: 120 },
+    ],
+    langs: [
+      { lang: 'zh-CN', pv: 7120, uv: 3860 },
+      { lang: 'en', pv: 515, uv: 294 },
+    ],
     recentEvents: [
-      { ts: Math.floor(now / 1000) - 45, event_type: 'download_click', path: '/', target: 'macos-arm64', channel: 'github', country: 'CN', region: 'Zhejiang', device: 'desktop' },
-      { ts: Math.floor(now / 1000) - 110, event_type: 'blog_read_complete', path: '/blog/first-time-setup/', target: '', channel: 'zhihu', country: 'CN', region: 'Shanghai', device: 'desktop' },
-      { ts: Math.floor(now / 1000) - 190, event_type: 'pageview', path: '/blog/compare-vs-generic-ai/', target: '', channel: 'ai_search', country: 'CN', region: 'Beijing', device: 'mobile' },
-      { ts: Math.floor(now / 1000) - 280, event_type: 'video_play', path: '/', target: 'intro-video', channel: 'wechat', country: 'CN', region: 'Guangdong', device: 'mobile' },
+      { ts: Math.floor(now / 1000) - 45, event_type: 'download_click', path: '/', target: 'macos-arm64', channel: 'github', country: 'CN', region: 'Zhejiang', device: 'desktop', os: 'macOS', browser: 'Chrome' },
+      { ts: Math.floor(now / 1000) - 72, event_type: 'ws_tab', path: '/', target: 'ws-portfolio', channel: 'zhihu', country: 'CN', region: 'Shanghai', device: 'desktop', os: 'Windows', browser: 'Edge' },
+      { ts: Math.floor(now / 1000) - 110, event_type: 'page_engage', path: '/blog/first-time-setup/', target: '', duration_sec: 164, scroll_pct: 92, channel: 'zhihu', country: 'CN', region: 'Shanghai', device: 'desktop', os: 'Windows', browser: 'Chrome' },
+      { ts: Math.floor(now / 1000) - 140, event_type: 'faq_open', path: '/faq/', target: '支持哪些大模型？网页版会员能当 API Key 用吗？', channel: 'ai_search', country: 'CN', region: 'Beijing', device: 'desktop', os: 'macOS', browser: 'Safari' },
+      { ts: Math.floor(now / 1000) - 190, event_type: 'blog_read_complete', path: '/blog/compare-vs-generic-ai/', target: '', channel: 'ai_search', country: 'CN', region: 'Beijing', device: 'mobile', os: 'iOS', browser: 'WeChat' },
     ],
     github: {
       available: true,
+      source: 'live',
+      snapshotDay: today.day,
       stars: 428,
       forks: 62,
       releaseDownloads: 3842,
@@ -259,7 +423,7 @@ function renderTrendChart(container, series, captionEl) {
   }
 
   const W = 960;
-  const H = 260;
+  const H = 250;
   const pad = { top: 20, right: 20, bottom: 34, left: 48 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
@@ -314,12 +478,100 @@ function renderTrendChart(container, series, captionEl) {
     hit.addEventListener('mouseenter', () => {
       const d = series[Number(hit.dataset.idx)];
       if (!d) return;
-      captionEl.textContent = `${d.day} · PV ${fmtNum(d.pv)} · UV ${fmtNum(d.uv)} · 下载点击 ${fmtNum(d.downloads)} · 视频播放 ${fmtNum(d.videoPlays)} · 博客完读 ${fmtNum(d.blogReads)}`;
+      captionEl.textContent = `${d.day} · PV ${fmtNum(d.pv)} · UV ${fmtNum(d.uv)} · 下载 ${fmtNum(d.downloads)} · 视频 ${fmtNum(d.videoPlays)} · 完读 ${fmtNum(d.blogReads)} · 交互 ${fmtNum(d.interactions)}`;
     });
   });
   container.addEventListener('mouseleave', () => {
     captionEl.textContent = defaultCaption;
   });
+}
+
+function renderHourlyChart(container, hourlySeries, captionEl) {
+  if (!hourlySeries || hourlySeries.length === 0) {
+    container.innerHTML = '<p class="stats-empty">暂无小时分布数据</p>';
+    return;
+  }
+
+  const W = 540;
+  const H = 220;
+  const pad = { top: 24, right: 12, bottom: 30, left: 36 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+  const maxUv = Math.max(4, ...hourlySeries.map(d => d.uv));
+  const slotW = plotW / 24;
+  const barW = Math.max(8, slotW * 0.64);
+
+  // Trading & evening review bands (Beijing time)
+  const bandRect = (hStart, hEnd, label, cls) => {
+    const x1 = pad.left + hStart * slotW;
+    const w = (hEnd - hStart) * slotW;
+    return `<rect x="${x1.toFixed(1)}" y="${pad.top}" width="${w.toFixed(1)}" height="${plotH}" class="${cls}" />` +
+      `<text x="${(x1 + w / 2).toFixed(1)}" y="${pad.top - 7}" text-anchor="middle" class="chart-band-label">${label}</text>`;
+  };
+
+  const bars = hourlySeries.map((d, i) => {
+    const x = pad.left + i * slotW + (slotW - barW) / 2;
+    const bh = (d.uv / maxUv) * plotH;
+    const y = pad.top + plotH - bh;
+    const showLbl = i % 3 === 0 || i === 23;
+    return `
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1.5, bh).toFixed(1)}" rx="2" class="chart-bar-hour" />
+      ${showLbl ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" class="chart-axis">${String(i).padStart(2, '0')}</text>` : ''}
+      <rect x="${(pad.left + i * slotW).toFixed(1)}" y="${pad.top}" width="${slotW.toFixed(1)}" height="${plotH}" fill="transparent" class="chart-hit" data-h="${i}" />
+    `;
+  });
+
+  const gridLines = [0, 0.5, 1].map(frac => {
+    const y = pad.top + plotH * (1 - frac);
+    return `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" class="chart-grid" />` +
+      `<text x="${pad.left - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="chart-axis">${Math.round(maxUv * frac)}</text>`;
+  });
+
+  container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="stats-svg stats-hourly-svg" role="img" aria-label="24 小时访问分布柱状图">
+    ${bandRect(9, 15, 'A 股盘中 09–15', 'chart-band-market')}
+    ${bandRect(19, 23, '晚间复盘 19–23', 'chart-band-review')}
+    ${gridLines.join('')}
+    ${bars.join('')}
+  </svg>`;
+
+  const peak = [...hourlySeries].sort((a, b) => b.uv - a.uv)[0];
+  const defaultCaption = peak && peak.uv > 0
+    ? `访问高峰：${String(peak.hour).padStart(2, '0')}:00–${String((peak.hour + 1) % 24).padStart(2, '0')}:00（${fmtNum(peak.uv)} UV）· 悬停柱条查看各时段`
+    : '对照 A 股盘中与晚间复盘时段，辅助选择内容发布时机';
+  captionEl.textContent = defaultCaption;
+  container.querySelectorAll('.chart-hit').forEach(hit => {
+    hit.addEventListener('mouseenter', () => {
+      const h = Number(hit.dataset.h);
+      const d = hourlySeries[h];
+      if (!d) return;
+      captionEl.textContent = `${String(h).padStart(2, '0')}:00–${String((h + 1) % 24).padStart(2, '0')}:00（北京）· UV ${fmtNum(d.uv)} · PV ${fmtNum(d.pv)}`;
+    });
+  });
+  container.addEventListener('mouseleave', () => {
+    captionEl.textContent = defaultCaption;
+  });
+}
+
+function renderFunnel(container, funnel) {
+  if (!funnel || funnel.length === 0 || funnel[0].uv === 0) {
+    container.innerHTML = '<p class="stats-empty">暂无转化漏斗数据</p>';
+    return;
+  }
+  const base = Math.max(1, funnel[0].uv);
+  container.innerHTML = `<div class="stats-funnel">${funnel
+    .map((step, i) => {
+      const widthPct = Math.max(6, Math.round((step.uv / base) * 100));
+      const prevUv = i > 0 ? funnel[i - 1].uv : step.uv;
+      const stepRate = i > 0 && prevUv > 0 ? ((step.uv / prevUv) * 100).toFixed(1) : '100.0';
+      return `<div class="funnel-step">
+        <div class="funnel-head">
+          <span class="funnel-name"><b>0${i + 1}</b> ${esc(step.label)}</span>
+          <span class="funnel-nums"><strong>${fmtNum(step.uv)}</strong> <small>总 ${step.rate}%${i > 0 ? ` · 步进 ${stepRate}%` : ''}</small></span>
+        </div>
+        <div class="funnel-track"><span class="funnel-fill is-step-${i}" style="width:${widthPct}%"></span></div>
+      </div>`;
+    })
+    .join('')}</div>`;
 }
 
 function renderBarList(items, { getLabel, getVal, getSub = () => '', emptyText = '暂无记录' }) {
@@ -332,7 +584,7 @@ function renderBarList(items, { getLabel, getVal, getSub = () => '', emptyText =
       const sub = getSub(item);
       return `<div class="stats-bar-row">
         <div class="stats-bar-head">
-          <span class="stats-bar-label">${esc(getLabel(item))}</span>
+          <span class="stats-bar-label" title="${esc(getLabel(item))}">${esc(getLabel(item))}</span>
           <span class="stats-bar-num"><strong>${fmtNum(val)}</strong>${sub ? ` <small>${esc(sub)}</small>` : ''}</span>
         </div>
         <div class="stats-bar-track"><span style="width:${pct}%"></span></div>
@@ -344,13 +596,15 @@ function renderBarList(items, { getLabel, getVal, getSub = () => '', emptyText =
 function buildMarkdownReport(data) {
   const y = data.yesterday || {};
   const db = data.dayBefore || {};
+  const q = data.quality || {};
   const gh = data.github || {};
   const deltaStr = (c, p) => (p > 0 ? `${c >= p ? '+' : ''}${(((c - p) / p) * 100).toFixed(1)}%` : '—');
   const lines = [
     `# easy-stock.org 运营日报（${y.day || '昨日'}）`,
     '',
     `- **昨日流量**：PV **${fmtNum(y.pv)}**（${deltaStr(y.pv, db.pv)}） · UV **${fmtNum(y.uv)}**（${deltaStr(y.uv, db.uv)}）`,
-    `- **昨日转化**：下载点击 **${fmtNum(y.downloads)}** 次（去重转化率 **${y.downloadRate || 0}%**） · 视频播放 **${fmtNum(y.videoPlays)}** · 博客完读 **${fmtNum(y.blogReads)}**`,
+    `- **访问质量**：跳出率 **${q.bounceRate || 0}%** · 人均 **${q.pagesPerVisit || 0} 页** · 平均停留 **${fmtDur(q.avgDwellSec)}** · 平均滚动 **${q.avgScrollPct || 0}%**`,
+    `- **转化表现**：下载点击 **${fmtNum(y.downloads)}** 次（去重转化率 **${y.downloadRate || 0}%**） · 视频播放 **${fmtNum(y.videoPlays)}** · 博客完读 **${fmtNum(y.blogReads)}**`,
     `- **今日实时（${data.today?.day || ''}）**：PV ${fmtNum(data.today?.pv)} · UV ${fmtNum(data.today?.uv)} · 下载点击 ${fmtNum(data.today?.downloads)}`,
   ];
   if (gh.available) {
@@ -358,26 +612,63 @@ function buildMarkdownReport(data) {
       `- **GitHub 增长**：Stars **${fmtNum(gh.stars)}**（${gh.starsDelta >= 0 ? '+' : ''}${gh.starsDelta ?? '—'}） · Releases 累计下载 **${fmtNum(gh.releaseDownloads)}**（${gh.downloadsDelta >= 0 ? '+' : ''}${gh.downloadsDelta ?? '—'}）`
     );
   }
+  if (data.topPages?.length) {
+    lines.push('', '## 热门页面 TOP 5');
+    data.topPages.slice(0, 5).forEach((p, i) => {
+      lines.push(`${i + 1}. ${pageTitle(p.path)}（\`${p.path}\`）— PV ${p.pv} / UV ${p.uv} / 停留 ${fmtDur(p.avgDur)} / 下载 ${p.dlClicks}`);
+    });
+  }
   if (data.topBlogs?.length) {
     lines.push('', '## 热门博客 TOP 5');
     data.topBlogs.slice(0, 5).forEach((b, i) => {
-      lines.push(`${i + 1}. ${BLOG_TITLES[b.path] || b.path} — PV ${b.pv} / UV ${b.uv} / 完读率 ${b.completionRate}%`);
+      lines.push(`${i + 1}. ${pageTitle(b.path)} — UV ${b.uv} / 停留 ${fmtDur(b.avgDur)} / 完读率 ${b.completionRate}%`);
     });
   }
-  if (data.downloads?.length) {
-    lines.push('', '## 安装包下载点击');
-    data.downloads.slice(0, 5).forEach(d => {
-      lines.push(`- ${DOWNLOAD_LABELS[d.target] || d.target}：${d.clicks} 次（${d.uv} UV）`);
+  if (data.wsTabs?.length) {
+    lines.push('', '## 最受关注的功能模块');
+    data.wsTabs.slice(0, 5).forEach(t => {
+      lines.push(`- ${WS_TAB_LABELS[t.target] || t.target}：${t.clicks} 次（${t.uv} UV）`);
     });
   }
   if (data.channels?.length) {
-    lines.push('', '## 来源渠道 TOP 5');
+    lines.push('', '## 来源渠道质量 TOP 5');
     data.channels.slice(0, 5).forEach(c => {
-      lines.push(`- ${CHANNEL_LABELS[c.channel] || c.channel}：${c.uv} UV / ${c.pv} PV`);
+      lines.push(`- ${CHANNEL_LABELS[c.channel] || c.channel}：${c.uv} UV · 转化率 ${c.dlRate}% · 停留 ${fmtDur(c.avgDur)}`);
     });
   }
   lines.push('', `> 私有看板：https://easy-stock.org/admin/stats/`);
   return lines.join('\n');
+}
+
+function downloadCsv(data) {
+  const rows = [
+    ['day', 'pv', 'uv', 'downloads', 'video_plays', 'blog_reads', 'interactions'],
+    ...(data.dailySeries || []).map(d => [d.day, d.pv, d.uv, d.downloads, d.videoPlays, d.blogReads, d.interactions || 0]),
+    [],
+    ['path', 'title', 'pv', 'uv', 'avg_dwell_sec', 'avg_scroll_pct', 'download_clicks', 'download_rate_pct', 'blog_completion_rate_pct'],
+    ...(data.topPages || []).map(p => [
+      p.path,
+      pageTitle(p.path),
+      p.pv,
+      p.uv,
+      p.avgDur || 0,
+      p.avgScroll || 0,
+      p.dlClicks || 0,
+      p.dlRate || 0,
+      p.completionRate || 0,
+    ]),
+  ];
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replaceAll('"', '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `easy-stock-stats-${data.today?.day || 'export'}-${data.days}d.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 500);
 }
 
 // App controller
@@ -389,15 +680,19 @@ const statsApp = document.querySelector('[data-stats-app]');
 const demoBanner = document.querySelector('[data-demo-banner]');
 const runtimeError = document.querySelector('[data-runtime-error]');
 const subtitleEl = document.querySelector('[data-stats-subtitle]');
+const livePillEl = document.querySelector('[data-live-pill]');
 const rangeGroup = document.querySelector('[data-range-group]');
 const yesterdayOnlyEl = document.querySelector('[data-yesterday-only]');
 const refreshBtn = document.querySelector('[data-refresh-btn]');
+const exportCsvBtn = document.querySelector('[data-export-csv-btn]');
 const copyReportBtn = document.querySelector('[data-copy-report-btn]');
 const logoutBtn = document.querySelector('[data-logout-btn]');
+const eventFiltersEl = document.querySelector('[data-event-filters]');
 
 let currentToken = '';
 let isDemoMode = false;
 let currentDays = 14;
+let currentEventFilter = 'all';
 let lastData = null;
 
 function readSavedToken() {
@@ -415,7 +710,7 @@ function saveToken(token, remember) {
     if (remember) localStorage.setItem(STORAGE_KEY, token);
     else sessionStorage.setItem(STORAGE_KEY, token);
   } catch {
-    // ignore storage errors
+    // ignore
   }
 }
 
@@ -428,14 +723,54 @@ function clearToken() {
   }
 }
 
+function renderRecentEvents(events) {
+  const recEl = document.querySelector('[data-recent-table]');
+  const filtered = (events || []).filter(e => {
+    if (currentEventFilter === 'all') return true;
+    if (currentEventFilter === 'engage') return e.event_type === 'page_engage';
+    if (currentEventFilter === 'interact') {
+      return ['ws_tab', 'faq_open', 'lightbox_open', 'blog_filter', 'video_play', 'video_chapter', 'download_view', 'outbound_click'].includes(
+        e.event_type
+      );
+    }
+    return e.event_type === currentEventFilter;
+  });
+
+  if (filtered.length === 0) {
+    recEl.innerHTML = '<p class="stats-empty">当前筛选条件下暂无实时记录。</p>';
+    return;
+  }
+
+  recEl.innerHTML = `<div class="table-wrap stats-table-wrap"><table>
+    <thead><tr><th>时间（北京）</th><th>事件</th><th>页面</th><th>明细 / 目标</th><th>渠道</th><th>环境 / 地域</th></tr></thead>
+    <tbody>${filtered
+      .map(
+        e => `<tr>
+          <td><code>${esc(fmtBeijingTime(e.ts))}</code></td>
+          <td><span class="blog-pill is-subtle">${esc(EVENT_LABELS[e.event_type] || e.event_type)}</span></td>
+          <td><a href="${esc(e.path)}" target="_blank" rel="noopener" title="${esc(e.path)}">${esc(pageTitle(e.path))}</a></td>
+          <td>${esc(formatEventTarget(e))}</td>
+          <td>${esc(CHANNEL_LABELS[e.channel] || e.channel)}</td>
+          <td>${esc([e.os || DEVICE_LABELS[e.device] || e.device, e.browser, [e.country, e.region].filter(Boolean).join('·')].filter(Boolean).join(' / ') || '—')}</td>
+        </tr>`
+      )
+      .join('')}</tbody>
+  </table></div>`;
+}
+
 function renderDashboard(data) {
   lastData = data;
+  const rt = data.realtime || {};
   const t = data.today || {};
   const y = data.yesterday || {};
   const db = data.dayBefore || {};
   const s = data.summary || {};
+  const ps = data.prevSummary || {};
+  const q = data.quality || {};
   const gh = data.github || {};
 
+  livePillEl.innerHTML = `<i></i><span>5m 在线 <b>${fmtNum(rt.active5m)}</b> · 30m 活跃 <b>${fmtNum(rt.active30m)}</b></span>`;
+  livePillEl.classList.toggle('is-active', Number(rt.active30m || 0) > 0);
   subtitleEl.textContent = `更新时间 ${fmtBeijingTime(Math.floor(new Date(data.generatedAt).getTime() / 1000))}（北京时间）· 趋势近 ${data.days} 天 · 明细${data.scope === 'yesterday' ? `仅昨日 (${y.day})` : `近 ${data.days} 天`}`;
   demoBanner.hidden = !isDemoMode;
 
@@ -443,27 +778,37 @@ function renderDashboard(data) {
     <article class="stats-kpi is-accent">
       <span class="stats-kpi-label">今日实时（${esc(t.day || '')}）</span>
       <strong>${fmtNum(t.uv)} <small>UV</small></strong>
-      <span class="stats-kpi-sub">PV ${fmtNum(t.pv)} · 下载点击 ${fmtNum(t.downloads)}（${t.downloadRate || 0}%）</span>
+      <span class="stats-kpi-sub">PV ${fmtNum(t.pv)} · 下载 ${fmtNum(t.downloads)}（${t.downloadRate || 0}%）</span>
     </article>
     <article class="stats-kpi">
       <span class="stats-kpi-label">昨日完整日（${esc(y.day || '')}）</span>
       <strong>${fmtNum(y.uv)} <small>UV</small></strong>
-      <span class="stats-kpi-sub">PV ${fmtNum(y.pv)} ${fmtDelta(y.uv, db.uv)}</span>
+      <span class="stats-kpi-sub">PV ${fmtNum(y.pv)} ${fmtDelta(y.uv, db.uv, '较前日')}</span>
     </article>
     <article class="stats-kpi">
-      <span class="stats-kpi-label">近 ${data.days} 天下载点击</span>
+      <span class="stats-kpi-label">近 ${data.days} 天访客与粘性</span>
+      <strong>${fmtNum(s.uv)} <small>UV</small></strong>
+      <span class="stats-kpi-sub">人均 <b>${q.pagesPerVisit || 0}</b> 页 · 跳出率 <b>${q.bounceRate || 0}%</b> ${fmtDelta(s.uv, ps.uv, '较上期')}</span>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-label">有效停留与参与度</span>
+      <strong>${fmtDur(q.avgDwellSec)}</strong>
+      <span class="stats-kpi-sub">平均滚动 <b>${q.avgScrollPct || 0}%</b> · 深度参与 <b>${q.engagedRate || 0}%</b></span>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-label">近 ${data.days} 天下载转化</span>
       <strong>${fmtNum(s.downloads)} <small>次</small></strong>
-      <span class="stats-kpi-sub">去重 ${fmtNum(s.downloadUv)} 人 · 访问转化率 <b>${s.downloadRate || 0}%</b></span>
+      <span class="stats-kpi-sub">去重 ${fmtNum(s.downloadUv)} 人 · 转化率 <b>${s.downloadRate || 0}%</b> ${fmtDelta(s.downloads, ps.downloads, '较上期')}</span>
     </article>
     <article class="stats-kpi">
-      <span class="stats-kpi-label">近 ${data.days} 天深度互动</span>
-      <strong>${fmtNum(s.blogReads)} <small>完读</small></strong>
-      <span class="stats-kpi-sub">视频播放 ${fmtNum(s.videoPlays)} 次 · 外链点击 ${fmtNum(s.outboundClicks)} 次</span>
+      <span class="stats-kpi-label">深度内容与功能交互</span>
+      <strong>${fmtNum((s.blogReads || 0) + (s.videoPlays || 0) + (s.interactions || 0))} <small>次</small></strong>
+      <span class="stats-kpi-sub">完读 ${fmtNum(s.blogReads)} · 视频 ${fmtNum(s.videoPlays)} · Tab/FAQ ${fmtNum(s.interactions)}</span>
     </article>
     <article class="stats-kpi">
-      <span class="stats-kpi-label">GitHub Stars</span>
+      <span class="stats-kpi-label">GitHub Stars${gh.source === 'snapshot' ? '（快照）' : ''}</span>
       <strong>${gh.available ? fmtNum(gh.stars) : '—'}</strong>
-      <span class="stats-kpi-sub">${gh.available ? `Forks ${fmtNum(gh.forks)} ${fmtIntDelta(gh.starsDelta)}` : '暂未读取到 GitHub 数据'}</span>
+      <span class="stats-kpi-sub">${gh.available ? `Forks ${fmtNum(gh.forks)} ${fmtIntDelta(gh.starsDelta)}` : '等待日报同步或配置 Token'}</span>
     </article>
     <article class="stats-kpi">
       <span class="stats-kpi-label">GitHub Releases 下载</span>
@@ -478,18 +823,67 @@ function renderDashboard(data) {
     document.querySelector('[data-chart-caption]')
   );
 
-  // Blogs table
+  renderFunnel(document.querySelector('[data-funnel-panel]'), data.funnel);
+
+  renderHourlyChart(
+    document.querySelector('[data-hourly-chart]'),
+    data.hourlySeries,
+    document.querySelector('[data-hourly-caption]')
+  );
+
+  // Top Pages Depth Table
+  const pagesEl = document.querySelector('[data-pages-table]');
+  if (data.topPages?.length) {
+    pagesEl.innerHTML = `<div class="table-wrap stats-table-wrap"><table>
+      <thead><tr><th>页面</th><th>PV</th><th>UV</th><th>平均停留</th><th>平均滚动</th><th>本页下载（转化率）</th></tr></thead>
+      <tbody>${data.topPages
+        .slice(0, 18)
+        .map(
+          p => `<tr>
+            <td>
+              <a href="${esc(p.path)}" target="_blank" rel="noopener"><strong>${esc(pageTitle(p.path))}</strong></a>
+              <div class="stats-path-sub"><code>${esc(p.path)}</code></div>
+            </td>
+            <td>${fmtNum(p.pv)}</td>
+            <td>${fmtNum(p.uv)}</td>
+            <td>${fmtDur(p.avgDur)}</td>
+            <td>${p.avgScroll ? `${p.avgScroll}%` : '—'}</td>
+            <td>${p.dlClicks ? `<strong>${fmtNum(p.dlClicks)}</strong> <small class="stats-muted">(${p.dlRate}%)</small>` : '<span class="stats-muted">—</span>'}</td>
+          </tr>`
+        )
+        .join('')}</tbody>
+    </table></div>`;
+  } else {
+    pagesEl.innerHTML = '<p class="stats-empty">暂无页面访问数据</p>';
+  }
+
+  // Landing & Exit Pages
+  document.querySelector('[data-landing-panel]').innerHTML = renderBarList(data.landingPages, {
+    getLabel: p => `${pageTitle(p.path)}`,
+    getVal: p => p.entries,
+    getSub: p => p.path,
+    emptyText: '暂无入口着陆页记录',
+  });
+  document.querySelector('[data-exit-panel]').innerHTML = renderBarList(data.exitPages, {
+    getLabel: p => `${pageTitle(p.path)}`,
+    getVal: p => p.exits,
+    getSub: p => p.path,
+    emptyText: '暂无离开退出页记录',
+  });
+
+  // Blogs health table
   const blogsEl = document.querySelector('[data-blogs-table]');
   if (data.topBlogs?.length) {
     blogsEl.innerHTML = `<div class="table-wrap stats-table-wrap"><table>
-      <thead><tr><th>文章</th><th>PV</th><th>UV</th><th>完读率</th></tr></thead>
+      <thead><tr><th>文章</th><th>UV</th><th>停留</th><th>完读率</th><th>带下载</th></tr></thead>
       <tbody>${data.topBlogs
         .map(
           b => `<tr>
-            <td><a href="${esc(b.path)}" target="_blank" rel="noopener">${esc(BLOG_TITLES[b.path] || b.path)}</a></td>
-            <td>${fmtNum(b.pv)}</td>
-            <td>${fmtNum(b.uv)}</td>
+            <td><a href="${esc(b.path)}" target="_blank" rel="noopener">${esc(pageTitle(b.path))}</a></td>
+            <td>${fmtNum(b.uv)} <small class="stats-muted">(${fmtNum(b.pv)} PV)</small></td>
+            <td>${fmtDur(b.avgDur)}</td>
             <td><strong>${b.completionRate}%</strong> <small class="stats-muted">(${fmtNum(b.completions)})</small></td>
+            <td>${b.dlClicks ? `<strong>${fmtNum(b.dlClicks)}</strong>` : '<span class="stats-muted">—</span>'}</td>
           </tr>`
         )
         .join('')}</tbody>
@@ -497,6 +891,51 @@ function renderDashboard(data) {
   } else {
     blogsEl.innerHTML = '<p class="stats-empty">当前区间暂无博客阅读记录</p>';
   }
+
+  // Product Feature Interest Panel
+  document.querySelector('[data-feature-panel]').innerHTML =
+    `<h3 class="stats-subhead">首页九大工作台与子视图点击</h3>` +
+    renderBarList(data.wsTabs?.slice(0, 8), {
+      getLabel: w => WS_TAB_LABELS[w.target] || w.target,
+      getVal: w => w.clicks,
+      getSub: w => `${w.uv} UV`,
+      emptyText: '等待新埋点收集工作台 Tab 点击',
+    }) +
+    `<div class="stats-mini-grid" style="margin-top:18px">
+      <div>
+        <h3 class="stats-subhead">演示视频章节点击</h3>
+        ${renderBarList(data.videoChapters?.slice(0, 6), {
+          getLabel: v => CHAPTER_LABELS[v.target] || v.target,
+          getVal: v => v.clicks,
+          emptyText: '暂无视频章节点击',
+        })}
+      </div>
+      <div>
+        <h3 class="stats-subhead">最常放大的截图（Lightbox）</h3>
+        ${renderBarList(data.lightboxOpens?.slice(0, 6), {
+          getLabel: l => l.target.replace(/^readme-|-2026-12|\.webp$/g, ''),
+          getVal: l => l.clicks,
+          getSub: l => `${l.uv} UV`,
+          emptyText: '暂无截图放大记录',
+        })}
+      </div>
+    </div>`;
+
+  // FAQ Opens & Blog Filters
+  document.querySelector('[data-faq-panel]').innerHTML =
+    `<h3 class="stats-subhead">最常展开确认的 FAQ 问题</h3>` +
+    renderBarList(data.faqOpens?.slice(0, 8), {
+      getLabel: f => f.target,
+      getVal: f => f.clicks,
+      getSub: f => `${f.uv} UV`,
+      emptyText: '等待访客展开 FAQ 条目后自动记录',
+    }) +
+    `<h3 class="stats-subhead" style="margin-top:20px">博客场景筛选标签点击</h3>` +
+    renderBarList(data.blogFilters?.slice(0, 6), {
+      getLabel: b => b.target,
+      getVal: b => b.clicks,
+      emptyText: '暂无博客筛选点击',
+    });
 
   // Downloads + Outbound
   document.querySelector('[data-downloads-panel]').innerHTML =
@@ -515,25 +954,38 @@ function renderDashboard(data) {
       emptyText: '暂无外链点击记录',
     });
 
-  // Channels + Referrers + UTM
+  // Channel Quality Table + Referrers + UTM
+  const channelTableHtml = data.channels?.length
+    ? `<div class="table-wrap stats-table-wrap"><table>
+        <thead><tr><th>首触渠道</th><th>UV</th><th>跳出率</th><th>平均停留</th><th>下载转化</th></tr></thead>
+        <tbody>${data.channels
+          .slice(0, 10)
+          .map(
+            c => `<tr>
+              <td><strong>${esc(CHANNEL_LABELS[c.channel] || c.channel)}</strong></td>
+              <td>${fmtNum(c.uv)} <small class="stats-muted">(${fmtNum(c.pv)} PV)</small></td>
+              <td>${c.bounceRate}%</td>
+              <td>${fmtDur(c.avgDur)}</td>
+              <td><strong>${c.dlRate}%</strong> <small class="stats-muted">(${fmtNum(c.dlClicks)})</small></td>
+            </tr>`
+          )
+          .join('')}</tbody>
+      </table></div>`
+    : '<p class="stats-empty">暂无渠道数据</p>';
+
   const utmHtml = data.campaigns?.length
-    ? `<h3 class="stats-subhead" style="margin-top:20px">UTM 推广活动归因</h3>` +
+    ? `<h3 class="stats-subhead" style="margin-top:18px">UTM 推广活动归因</h3>` +
       renderBarList(data.campaigns, {
         getLabel: c => `${c.source}${c.campaign ? ` / ${c.campaign}` : ''}`,
         getVal: c => c.uv,
         getSub: c => `${c.pv} PV`,
       })
     : '';
+
   document.querySelector('[data-channels-panel]').innerHTML =
-    `<h3 class="stats-subhead">按渠道 UV 分布</h3>` +
-    renderBarList(data.channels, {
-      getLabel: c => CHANNEL_LABELS[c.channel] || c.channel,
-      getVal: c => c.uv,
-      getSub: c => `${c.pv} PV`,
-      emptyText: '暂无渠道数据',
-    }) +
-    `<h3 class="stats-subhead" style="margin-top:20px">主要引荐域名（Referer）</h3>` +
-    renderBarList(data.referrers?.slice(0, 8), {
+    channelTableHtml +
+    `<h3 class="stats-subhead" style="margin-top:18px">主要引荐域名（Referer）</h3>` +
+    renderBarList(data.referrers?.slice(0, 6), {
       getLabel: r => r.host,
       getVal: r => r.uv,
       getSub: r => `${r.pv} PV`,
@@ -541,46 +993,36 @@ function renderDashboard(data) {
     }) +
     utmHtml;
 
-  // All top pages
-  const pagesEl = document.querySelector('[data-pages-table]');
-  if (data.topPages?.length) {
-    pagesEl.innerHTML = `<div class="table-wrap stats-table-wrap"><table>
-      <thead><tr><th>路径</th><th>PV</th><th>UV</th></tr></thead>
-      <tbody>${data.topPages
-        .slice(0, 15)
-        .map(
-          p => `<tr>
-            <td><a href="${esc(p.path)}" target="_blank" rel="noopener"><code>${esc(p.path)}</code></a></td>
-            <td>${fmtNum(p.pv)}</td>
-            <td>${fmtNum(p.uv)}</td>
-          </tr>`
-        )
-        .join('')}</tbody>
-    </table></div>`;
-  } else {
-    pagesEl.innerHTML = '<p class="stats-empty">暂无页面访问数据</p>';
-  }
-
-  // Geo + Devices + Video chapters
+  // Tech Profile + Geo
   document.querySelector('[data-geo-panel]').innerHTML =
     `<div class="stats-mini-grid">
       <div>
-        <h3 class="stats-subhead">国家 / 地区（UV）</h3>
-        ${renderBarList(data.countries?.slice(0, 6), { getLabel: c => c.country, getVal: c => c.uv, getSub: c => `${c.pv} PV` })}
+        <h3 class="stats-subhead">操作系统（OS）</h3>
+        ${renderBarList(data.oses?.slice(0, 6), { getLabel: o => o.os, getVal: o => o.uv, getSub: o => `${o.pv} PV` })}
       </div>
       <div>
-        <h3 class="stats-subhead">中国省市分布（UV）</h3>
-        ${renderBarList(data.cnRegions?.slice(0, 6), { getLabel: r => r.region, getVal: r => r.uv, getSub: r => `${r.pv} PV` })}
+        <h3 class="stats-subhead">浏览器分布</h3>
+        ${renderBarList(data.browsers?.slice(0, 6), { getLabel: b => b.browser, getVal: b => b.uv, getSub: b => `${b.pv} PV` })}
       </div>
     </div>
     <div class="stats-mini-grid" style="margin-top:18px">
       <div>
-        <h3 class="stats-subhead">访问设备</h3>
+        <h3 class="stats-subhead">国家 / 地区（UV）</h3>
+        ${renderBarList(data.countries?.slice(0, 5), { getLabel: c => c.country, getVal: c => c.uv, getSub: c => `${c.pv} PV` })}
+      </div>
+      <div>
+        <h3 class="stats-subhead">中国省市分布（UV）</h3>
+        ${renderBarList(data.cnRegions?.slice(0, 5), { getLabel: r => r.region, getVal: r => r.uv, getSub: r => `${r.pv} PV` })}
+      </div>
+    </div>
+    <div class="stats-mini-grid" style="margin-top:18px">
+      <div>
+        <h3 class="stats-subhead">设备形态</h3>
         ${renderBarList(data.devices, { getLabel: d => DEVICE_LABELS[d.device] || d.device, getVal: d => d.uv, getSub: d => `${d.pv} PV` })}
       </div>
       <div>
-        <h3 class="stats-subhead">演示视频章节点击</h3>
-        ${renderBarList(data.videoChapters, { getLabel: v => CHAPTER_LABELS[v.target] || v.target, getVal: v => v.clicks, emptyText: '暂无章节点击' })}
+        <h3 class="stats-subhead">语言版本</h3>
+        ${renderBarList(data.langs?.slice(0, 4), { getLabel: l => l.lang, getVal: l => l.uv, getSub: l => `${l.pv} PV` })}
       </div>
     </div>`;
 
@@ -588,37 +1030,19 @@ function renderDashboard(data) {
   const ghEl = document.querySelector('[data-github-panel]');
   if (gh.available && gh.releases?.length) {
     ghEl.innerHTML =
-      renderBarList(gh.releases.slice(0, 6), {
+      renderBarList(gh.releases.slice(0, 8), {
         getLabel: r => `Release ${r.tag}`,
         getVal: r => r.downloads,
         getSub: () => 'DMG / EXE',
       }) +
-      `<p class="stats-panel-sub" style="margin-top:14px">每日首次访问看板或每日定时日报运行时，系统会自动把当日 Stars 与 Releases 总下载记入 D1 快照，用于计算日环比增量。</p>`;
+      `<p class="stats-panel-sub" style="margin-top:14px">数据来源：${gh.source === 'snapshot' ? `D1 每日快照（${esc(gh.snapshotDay)}，已自动绕开边缘 IP 限流）` : 'GitHub API 实时拉取并写入 D1 快照'}。</p>`;
+  } else if (gh.available) {
+    ghEl.innerHTML = `<p class="stats-empty">当前仓库 Stars ${fmtNum(gh.stars)} · Forks ${fmtNum(gh.forks)} · Releases 累计下载 ${fmtNum(gh.releaseDownloads)}。</p>`;
   } else {
-    ghEl.innerHTML = '<p class="stats-empty">GitHub API 暂不可用或未返回发行版下载数据（可按需在 Pages 环境变量添加 GITHUB_TOKEN 提升限额）。</p>';
+    ghEl.innerHTML = '<p class="stats-empty">暂无 GitHub 快照数据，待每日日报工作流运行一次后会自动同步写入 D1。</p>';
   }
 
-  // Recent events table
-  const recEl = document.querySelector('[data-recent-table]');
-  if (data.recentEvents?.length) {
-    recEl.innerHTML = `<div class="table-wrap stats-table-wrap"><table>
-      <thead><tr><th>时间（北京）</th><th>事件</th><th>页面</th><th>目标</th><th>渠道</th><th>地域 / 设备</th></tr></thead>
-      <tbody>${data.recentEvents
-        .map(
-          e => `<tr>
-            <td><code>${esc(fmtBeijingTime(e.ts))}</code></td>
-            <td><span class="blog-pill is-subtle">${esc(EVENT_LABELS[e.event_type] || e.event_type)}</span></td>
-            <td><code>${esc(e.path)}</code></td>
-            <td>${esc(DOWNLOAD_LABELS[e.target] || OUTBOUND_LABELS[e.target] || CHAPTER_LABELS[e.target] || e.target || '—')}</td>
-            <td>${esc(CHANNEL_LABELS[e.channel] || e.channel)}</td>
-            <td>${esc([e.country, e.region].filter(Boolean).join('·') || '—')} / ${esc(DEVICE_LABELS[e.device] || e.device)}</td>
-          </tr>`
-        )
-        .join('')}</tbody>
-    </table></div>`;
-  } else {
-    recEl.innerHTML = '<p class="stats-empty">还没有收到实时事件，部署并访问官网任意页面后刷新即可看到。</p>';
-  }
+  renderRecentEvents(data.recentEvents);
 }
 
 async function loadStats() {
@@ -694,6 +1118,11 @@ rangeGroup?.querySelectorAll('button[data-days]').forEach(btn => {
 yesterdayOnlyEl?.addEventListener('change', () => loadStats());
 refreshBtn?.addEventListener('click', () => loadStats());
 
+exportCsvBtn?.addEventListener('click', () => {
+  if (!lastData) return;
+  downloadCsv(lastData);
+});
+
 copyReportBtn?.addEventListener('click', async () => {
   if (!lastData) return;
   const orig = copyReportBtn.textContent;
@@ -715,6 +1144,14 @@ logoutBtn?.addEventListener('click', () => {
   lastData = null;
   statsApp.hidden = true;
   authPanel.hidden = false;
+});
+
+eventFiltersEl?.querySelectorAll('button[data-ef]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentEventFilter = btn.dataset.ef || 'all';
+    eventFiltersEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    if (lastData) renderRecentEvents(lastData.recentEvents);
+  });
 });
 
 // Auto-enter demo if ?demo=1 or auto-login if token saved

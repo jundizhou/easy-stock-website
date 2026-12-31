@@ -40,7 +40,7 @@
       <p class="eyebrow">PRIVATE DASHBOARD · 第一方无 Cookie 运营统计</p>
       <h1>easy-stock.org 运营数据看板</h1>
       <p class="stats-auth-lead">
-        输入在 Cloudflare Pages 环境变量中配置的 <code>STATS_TOKEN</code> 查看实时 PV/UV、博客完读率、各平台安装包下载点击、渠道归因与 GitHub 增长数据。
+        输入 <code>STATS_TOKEN</code> 查看实时在线人数、跳出率、停留时长、转化漏斗、页面与博客健康度、首页功能热图、24 小时访问分布、首触渠道质量与 GitHub 增长数据。
       </p>
 
       <form class="stats-auth-form" data-auth-form>
@@ -64,8 +64,11 @@
     <section class="stats-app" data-stats-app hidden>
       <div class="stats-toolbar">
         <div>
-          <p class="eyebrow" data-stats-subtitle>实时统计 · 北京时间（UTC+8）</p>
-          <h1>官网运营数据看板</h1>
+          <div class="stats-title-row">
+            <h1>官网运营数据看板</h1>
+            <span class="stats-live-pill" data-live-pill><i></i><span>实时在线 —</span></span>
+          </div>
+          <p class="eyebrow" data-stats-subtitle style="margin-top:6px">实时统计 · 北京时间（UTC+8）</p>
         </div>
 
         <div class="stats-controls">
@@ -75,11 +78,12 @@
             <button type="button" data-days="30">30 天</button>
             <button type="button" data-days="90">90 天</button>
           </div>
-          <label class="stats-scope-toggle" title="将下方分布表切换为仅看昨日单日数据">
+          <label class="stats-scope-toggle" title="将下方明细、漏斗与分布表切换为仅看昨日单日数据">
             <input type="checkbox" data-yesterday-only>
             <span>明细仅看昨日</span>
           </label>
           <button type="button" class="btn btn-secondary btn-sm" data-refresh-btn>刷新</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-export-csv-btn>导出 CSV</button>
           <button type="button" class="btn btn-secondary btn-sm" data-copy-report-btn>复制日报</button>
           <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>退出</button>
         </div>
@@ -90,10 +94,10 @@
       </p>
       <p class="stats-error" data-runtime-error hidden></p>
 
-      <!-- Top 6 KPIs -->
+      <!-- Top 8 KPIs -->
       <div class="stats-kpi-grid" data-kpi-grid></div>
 
-      <!-- Trend Chart -->
+      <!-- Daily Trend Chart -->
       <section class="stats-panel">
         <div class="stats-panel-head">
           <div>
@@ -109,13 +113,70 @@
         <div class="stats-chart-wrap" data-trend-chart></div>
       </section>
 
-      <!-- Row 1: Top Blogs + Download Breakdown -->
+      <!-- Conversion Funnel + 24h Distribution -->
       <div class="stats-two-col">
         <section class="stats-panel">
           <div class="stats-panel-head">
             <div>
-              <h2>博客文章阅读与完读率</h2>
-              <p class="stats-panel-sub">衡量每篇场景实战教程的吸引力与深度阅读转化</p>
+              <h2>官网核心转化漏斗</h2>
+              <p class="stats-panel-sub">参考 PostHog / GA4：衡量从访客进站到深度了解再到下载安装的逐层转化</p>
+            </div>
+          </div>
+          <div data-funnel-panel></div>
+        </section>
+
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>24 小时访问高峰（北京时间）</h2>
+              <p class="stats-panel-sub" data-hourly-caption>对照 A 股盘前、盘中与晚间复盘时段，辅助选择内容发布时机</p>
+            </div>
+          </div>
+          <div class="stats-chart-wrap" data-hourly-chart></div>
+        </section>
+      </div>
+
+      <!-- Full-width Top Pages Depth Table -->
+      <section class="stats-panel">
+        <div class="stats-panel-head">
+          <div>
+            <h2>全站热门页面深度排行</h2>
+            <p class="stats-panel-sub">合并展示各页面的浏览量、去重访客、平均有效停留时长、平均滚动深度与本页直接下载转化</p>
+          </div>
+        </div>
+        <div data-pages-table></div>
+      </section>
+
+      <!-- Landing Pages + Exit Pages -->
+      <div class="stats-two-col">
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>入口着陆页（Landing Pages）</h2>
+              <p class="stats-panel-sub">访客当日首次进入官网打开的第一页，衡量 SEO / 外链获客入口</p>
+            </div>
+          </div>
+          <div data-landing-panel></div>
+        </section>
+
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>离开退出页（Exit Pages）</h2>
+              <p class="stats-panel-sub">访客当日在官网浏览的最后一页，帮助识别高流失节点或完读终点</p>
+            </div>
+          </div>
+          <div data-exit-panel></div>
+        </section>
+      </div>
+
+      <!-- Blog Health + Product Feature Interest -->
+      <div class="stats-two-col">
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>实战博客阅读健康度</h2>
+              <p class="stats-panel-sub">横向比较每篇场景教程的流量、平均阅读时长、完读率与带下载能力</p>
             </div>
           </div>
           <div data-blogs-table></div>
@@ -124,21 +185,44 @@
         <section class="stats-panel">
           <div class="stats-panel-head">
             <div>
+              <h2>产品功能兴趣热图</h2>
+              <p class="stats-panel-sub">追踪首页九大工作台 Tab、子视图切换、演示视频章节与放大截图关注度</p>
+            </div>
+          </div>
+          <div data-feature-panel></div>
+        </section>
+      </div>
+
+      <!-- FAQ & Blog Filters + Downloads & Outbound -->
+      <div class="stats-two-col">
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
+              <h2>用户疑虑焦点（FAQ 展开与筛选偏好）</h2>
+              <p class="stats-panel-sub">看清访客在下载前最常点开确认哪些顾虑，以及博客最爱筛选哪类场景</p>
+            </div>
+          </div>
+          <div data-faq-panel></div>
+        </section>
+
+        <section class="stats-panel">
+          <div class="stats-panel-head">
+            <div>
               <h2>安装包下载与外链转化</h2>
-              <p class="stats-panel-sub">区分 macOS Apple/Intel、Windows、Gitee 与 QQ 群点击</p>
+              <p class="stats-panel-sub">区分 macOS Apple/Intel、Windows、Gitee 镜像、GitHub 与 QQ 群点击</p>
             </div>
           </div>
           <div data-downloads-panel></div>
         </section>
       </div>
 
-      <!-- Row 2: Channels & Referrers + Top All Pages -->
+      <!-- Channel Quality Attribution + Tech & Geo Profile -->
       <div class="stats-two-col">
         <section class="stats-panel">
           <div class="stats-panel-head">
             <div>
-              <h2>流量来源渠道与 UTM 归因</h2>
-              <p class="stats-panel-sub">自动识别 GitHub、知乎、微信、AI 搜索及推广 UTM 参数</p>
+              <h2>来源渠道质量排行（首触归因）</h2>
+              <p class="stats-panel-sub">按当日首次进站渠道归因，对比各渠道 UV、跳出率、停留时长与下载转化率</p>
             </div>
           </div>
           <div data-channels-panel></div>
@@ -147,43 +231,39 @@
         <section class="stats-panel">
           <div class="stats-panel-head">
             <div>
-              <h2>全站热门页面排行</h2>
-              <p class="stats-panel-sub">按 PV 降序统计首页、博客、专题页与英文站表现</p>
-            </div>
-          </div>
-          <div data-pages-table></div>
-        </section>
-      </div>
-
-      <!-- Row 3: Geo/Device/Video + GitHub Releases -->
-      <div class="stats-two-col">
-        <section class="stats-panel">
-          <div class="stats-panel-head">
-            <div>
-              <h2>地域分布、设备与视频章节</h2>
-              <p class="stats-panel-sub">基于 Cloudflare Edge 零 IP 存储统计访客地域与设备结构</p>
+              <h2>技术画像与地域分布</h2>
+              <p class="stats-panel-sub">操作系统（对比 macOS/Windows 访客与下载）、浏览器、设备与国内省市</p>
             </div>
           </div>
           <div data-geo-panel></div>
         </section>
-
-        <section class="stats-panel">
-          <div class="stats-panel-head">
-            <div>
-              <h2>GitHub 仓库与发行版真实下载</h2>
-              <p class="stats-panel-sub">与官网点击转化互相印证真实安装包拉取量</p>
-            </div>
-          </div>
-          <div data-github-panel></div>
-        </section>
       </div>
+
+      <!-- GitHub Releases -->
+      <section class="stats-panel">
+        <div class="stats-panel-head">
+          <div>
+            <h2>GitHub 仓库与发行版真实下载</h2>
+            <p class="stats-panel-sub">与官网点击转化互相印证真实安装包拉取量（每日由 Actions 自动同步快照防限流）</p>
+          </div>
+        </div>
+        <div data-github-panel></div>
+      </section>
 
       <!-- Live Recent Events -->
       <section class="stats-panel">
         <div class="stats-panel-head">
           <div>
-            <h2>最近 30 条实时动态（脱敏）</h2>
-            <p class="stats-panel-sub">北京时间精确到秒，随时核对埋点上报与当前访客动向</p>
+            <h2>最近 40 条实时动态（脱敏）</h2>
+            <p class="stats-panel-sub">北京时间精确到秒，支持按事件类型筛选核对埋点与当前访客动向</p>
+          </div>
+          <div class="stats-filter-pills" data-event-filters>
+            <button type="button" class="active" data-ef="all">全部</button>
+            <button type="button" data-ef="pageview">浏览</button>
+            <button type="button" data-ef="download_click">下载</button>
+            <button type="button" data-ef="engage">停留</button>
+            <button type="button" data-ef="interact">功能交互</button>
+            <button type="button" data-ef="blog_read_complete">博客完读</button>
           </div>
         </div>
         <div data-recent-table></div>

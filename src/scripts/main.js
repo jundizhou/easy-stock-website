@@ -316,7 +316,7 @@ if (blogFilterBar) {
   const utmCampaign = params.get('utm_campaign') || '';
   const lang = document.documentElement.lang || '';
 
-  function sendEvent(eventType, target = '') {
+  function sendEvent(eventType, target = '', extra = {}) {
     const payload = JSON.stringify({
       t: eventType,
       p: path,
@@ -326,6 +326,7 @@ if (blogFilterBar) {
       um: utmMedium,
       uc: utmCampaign,
       l: lang,
+      ...extra,
     });
     try {
       if (navigator.sendBeacon) {
@@ -343,10 +344,68 @@ if (blogFilterBar) {
     }
   }
 
+  const seenOnce = new Set();
+  function sendOnce(eventType, target = '') {
+    const key = `${eventType}:${target}`;
+    if (seenOnce.has(key)) return;
+    seenOnce.add(key);
+    sendEvent(eventType, target);
+  }
+
   // 1. Pageview
   sendEvent('pageview');
 
-  // 2. Download & Outbound click delegation
+  // 2. Active dwell time & max scroll depth (at most 1 beacon per page load)
+  let visibleSince = document.visibilityState === 'visible' ? Date.now() : 0;
+  let activeMs = 0;
+  let maxScrollPct = 0;
+  let engageSent = false;
+
+  const updateScroll = () => {
+    const docH = Math.max(1, document.documentElement.scrollHeight);
+    const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / docH) * 100));
+    if (pct > maxScrollPct) maxScrollPct = pct;
+  };
+  updateScroll();
+  let scrollTick = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        updateScroll();
+      });
+    },
+    { passive: true }
+  );
+
+  const flushEngage = force => {
+    if (engageSent) return;
+    const now = Date.now();
+    if (visibleSince > 0) {
+      activeMs += Math.max(0, now - visibleSince);
+      visibleSince = document.visibilityState === 'visible' ? now : 0;
+    }
+    updateScroll();
+    const sec = Math.min(3600, Math.round(activeMs / 1000));
+    if (!force && sec < 3) return;
+    if (sec < 1 && maxScrollPct < 15) return;
+    engageSent = true;
+    sendEvent('page_engage', '', { d: Math.max(1, sec), s: maxScrollPct });
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushEngage(false);
+    } else if (!engageSent) {
+      visibleSince = Date.now();
+    }
+  });
+  window.addEventListener('pagehide', () => flushEngage(true));
+
+  // 3. Download & Outbound click delegation
   document.addEventListener('click', event => {
     const link = event.target?.closest?.('a[href]');
     if (!link) return;
@@ -377,7 +436,7 @@ if (blogFilterBar) {
     }
   });
 
-  // 3. Homepage video engagement
+  // 4. Homepage video engagement
   if (introVideo) {
     let playTracked = false;
     introVideo.addEventListener('play', () => {
@@ -392,7 +451,64 @@ if (blogFilterBar) {
     });
   }
 
-  // 4. Blog read completion (fires once when reader reaches bottom nav/CTA)
+  // 5. Workspace feature tabs & subviews interest
+  wsTabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.wsTarget || '';
+      if (targetId) sendOnce('ws_tab', targetId);
+    });
+  });
+  document.querySelectorAll('[data-subview-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.subviewTarget || '';
+      if (target) sendOnce('ws_tab', `sub:${target}`);
+    });
+  });
+
+  // 6. Screenshot lightbox interest
+  zoomables.forEach(img => {
+    img.addEventListener('click', () => {
+      const rawSrc = img.getAttribute('src') || img.currentSrc || '';
+      const name = rawSrc.split('/').pop()?.split('?')[0] || '';
+      if (name) sendOnce('lightbox_open', name);
+    });
+  });
+
+  // 7. FAQ accordion opens
+  document.querySelectorAll('details.faq-item').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      const summary = item.querySelector('summary')?.textContent?.trim() || '';
+      if (summary) sendOnce('faq_open', summary.slice(0, 60));
+    });
+  });
+
+  // 8. Blog category filter interest
+  if (blogFilterBar) {
+    blogFilterBar.querySelectorAll('[data-blog-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = (btn.dataset.blogFilter || '').trim();
+        if (selected && selected !== '全部') sendOnce('blog_filter', selected);
+      });
+    });
+  }
+
+  // 9. Download section viewport exposure (funnel high-intent step)
+  const downloadSection = document.getElementById('download');
+  if (downloadSection && 'IntersectionObserver' in window) {
+    const dlObserver = new IntersectionObserver(
+      entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          sendOnce('download_view', 'download-section');
+          dlObserver.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    dlObserver.observe(downloadSection);
+  }
+
+  // 10. Blog read completion (fires once when reader reaches bottom nav/CTA)
   const blogArticle = document.querySelector('.blog-article');
   const endSentinel = blogArticle?.querySelector('.blog-prev-next, .cta-band');
   if (blogArticle && endSentinel && 'IntersectionObserver' in window) {

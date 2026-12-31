@@ -74,6 +74,40 @@ async function applySchema(dbId) {
     });
   }
   console.log(`Applied ${statements.length} SQL schema statements to "${DB_NAME}".`);
+
+  // Idempotent column migrations for existing D1 databases
+  const columnMigrations = [
+    { table: 'events', col: 'duration_sec', def: 'INTEGER NOT NULL DEFAULT 0' },
+    { table: 'events', col: 'scroll_pct', def: 'INTEGER NOT NULL DEFAULT 0' },
+    { table: 'events', col: 'os', def: "TEXT NOT NULL DEFAULT ''" },
+    { table: 'events', col: 'browser', def: "TEXT NOT NULL DEFAULT ''" },
+    { table: 'events', col: 'hour', def: 'INTEGER NOT NULL DEFAULT -1' },
+    { table: 'daily_github_snapshots', col: 'releases_json', def: "TEXT NOT NULL DEFAULT '[]'" },
+  ];
+
+  const tables = [...new Set(columnMigrations.map(m => m.table))];
+  const existingCols = new Map();
+  for (const table of tables) {
+    const res = await cfFetch(`/d1/database/${dbId}/query`, {
+      method: 'POST',
+      body: JSON.stringify({ sql: `PRAGMA table_info(${table});` }),
+    });
+    const rows = res?.[0]?.results || [];
+    existingCols.set(table, new Set(rows.map(r => r.name)));
+  }
+
+  let migrated = 0;
+  for (const m of columnMigrations) {
+    if (!existingCols.get(m.table)?.has(m.col)) {
+      await cfFetch(`/d1/database/${dbId}/query`, {
+        method: 'POST',
+        body: JSON.stringify({ sql: `ALTER TABLE ${m.table} ADD COLUMN ${m.col} ${m.def};` }),
+      });
+      console.log(`Added column ${m.table}.${m.col}`);
+      migrated += 1;
+    }
+  }
+  console.log(`Schema column migrations checked (${migrated} added).`);
 }
 
 function mergeEnvConfig(existingCfg = {}, dbId) {

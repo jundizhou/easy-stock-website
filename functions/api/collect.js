@@ -2,8 +2,11 @@
 import {
   ALLOWED_EVENTS,
   classifyChannel,
+  detectBrowser,
   detectDevice,
+  detectOS,
   getBeijingDate,
+  getBeijingHour,
   isAllowedOrigin,
   isBotUserAgent,
   normalizePath,
@@ -55,6 +58,12 @@ export async function onRequestPost(context) {
     return new Response(null, { status: 204, headers: NO_CONTENT_HEADERS });
   }
 
+  const durationSec = Math.max(0, Math.min(3600, Math.round(Number(body.d ?? body.duration_sec ?? 0) || 0)));
+  const scrollPct = Math.max(0, Math.min(100, Math.round(Number(body.s ?? body.scroll_pct ?? 0) || 0)));
+  if (eventType === 'page_engage' && durationSec <= 0 && scrollPct <= 0) {
+    return new Response(null, { status: 204, headers: NO_CONTENT_HEADERS });
+  }
+
   const target = String(body.k || body.target || '').trim().slice(0, 100);
   const referrerHost = parseReferrerHost(body.r || body.referrer || '');
   const utmSource = String(body.us || body.utm_source || '').trim().slice(0, 80);
@@ -65,6 +74,7 @@ export async function onRequestPost(context) {
   const nowMs = Date.now();
   const ts = Math.floor(nowMs / 1000);
   const day = getBeijingDate(0, nowMs);
+  const hour = getBeijingHour(nowMs);
 
   // Daily-salted one-way hash: counts daily UV accurately without ever storing raw IP
   const ip = request.headers.get('cf-connecting-ip') || '0.0.0.0';
@@ -73,6 +83,8 @@ export async function onRequestPost(context) {
 
   const channel = classifyChannel({ referrerHost, utmSource, ua });
   const device = detectDevice(ua);
+  const os = detectOS(ua);
+  const browser = detectBrowser(ua);
   const cf = request.cf || {};
   const country = String(cf.country || '').slice(0, 12);
   const region = String(cf.region || cf.city || '').slice(0, 64);
@@ -81,8 +93,8 @@ export async function onRequestPost(context) {
     `INSERT INTO events (
       ts, day, visitor_hash, event_type, path, target,
       referrer_host, channel, utm_source, utm_medium, utm_campaign,
-      country, region, device, lang
-    ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)`
+      country, region, device, lang, duration_sec, scroll_pct, os, browser, hour
+    ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20)`
   )
     .bind(
       ts,
@@ -99,7 +111,12 @@ export async function onRequestPost(context) {
       country,
       region,
       device,
-      lang
+      lang,
+      durationSec,
+      scrollPct,
+      os,
+      browser,
+      hour
     )
     .run()
     .catch(() => {});
