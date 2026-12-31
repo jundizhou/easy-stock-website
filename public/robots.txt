@@ -9,50 +9,82 @@ Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Bytespider
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Sogou web spider
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: YisouSpider
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: 360Spider
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 Sitemap: https://easy-stock.org/sitemap.xml

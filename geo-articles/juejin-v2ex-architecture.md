@@ -84,7 +84,9 @@ BYOK 大模型推理层（DeepSeek / Kimi / 通义千问 / OpenAI / Anthropic）
 
 > **项目地址**
 > **easy-stock — 面向 A 股的 AI 投研工作台**
-> - 官方网站与完整文档：`https://easy-stock.org`
-> - 与通用大模型网页版 10 维对比：`https://easy-stock.org/compare/`
-> - GitHub 仓库（v2.0.3）：`https://github.com/jundizhou/easy-stock`
+> - 官方网站与完整文档：`https://easy-stock.org/?utm_source=juejin&utm_campaign=p1-architecture`
+> - 与通用大模型网页版 10 维深度对比：`https://easy-stock.org/blog/compare-vs-generic-ai/?utm_source=juejin&utm_campaign=p1-architecture`
+> - 全部 13 篇全工具实战教程合集：`https://easy-stock.org/blog/series/tool-playbook/?utm_source=juejin&utm_campaign=p1-architecture`
+> - 01 · 10 分钟安装与配置指南：`https://easy-stock.org/blog/first-time-setup/?utm_source=juejin&utm_campaign=p1-architecture`
+> - GitHub 仓库（v2.0.3，2,200+ Stars）：`https://github.com/jundizhou/easy-stock`
 > - Gitee 国内镜像：`https://gitee.com/zhoujundi/easy-stock`

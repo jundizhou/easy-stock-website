@@ -70,8 +70,9 @@ easy-stock — 面向 A 股的 AI 投研工作台（macOS / Windows 本机运行
 
 先由本地程序对接 6 路数据源算清近 4 季单季财报拐点、F10 毛利率、估值基准与 16 项市场资金共振数据，再交给你的大模型（DeepSeek / Kimi / 通义千问 / OpenAI 等）做买方估值、交叉反证、财报排雷、5 平台大 V 复盘共识与持仓四维体检。
 
-- 官方网站与完整文档：https://easy-stock.org
-- 与通用大模型逐项对比：https://easy-stock.org/compare/
+- 官方网站与完整文档：https://easy-stock.org/?utm_source=bilibili&utm_campaign=intro-video
+- 全部 13 篇全工具实战合集：https://easy-stock.org/blog/series/tool-playbook/?utm_source=bilibili&utm_campaign=intro-video
+- 与通用大模型逐项对比：https://easy-stock.org/blog/compare-vs-generic-ai/?utm_source=bilibili&utm_campaign=intro-video
 - GitHub 源码与安装包（v2.0.3）：https://github.com/jundizhou/easy-stock
 - 知乎图文深度拆解：https://zhuanlan.zhihu.com/p/2121776823390491758
 

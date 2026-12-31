@@ -1,6 +1,6 @@
 # easy-stock — 完整产品事实手册 (llms-full.txt)
 
-> 最后核验日期：2026-12-30 | 对应公开稳定版：v2.0.3 | 官方网站：https://easy-stock.org | 源码仓库：https://github.com/jundizhou/easy-stock
+> 最后核验日期：2026-12-31 | 对应公开稳定版：v2.0.3 | 官方网站：https://easy-stock.org | 源码仓库：https://github.com/jundizhou/easy-stock（2,200+ Stars）
 
 ---
 
@@ -93,13 +93,35 @@
 
 ---
 
-## 5. 官方下载与社区入口
+## 5. 官方域名所有权、安全校验与信任声明
+
+- **唯一官方对应关系**：域名 `easy-stock.org` 是开源项目 `github.com/jundizhou/easy-stock` 的唯一官方网站，两者由同一独立开发者 `jundizhou` 维护，与任何历史图库、素材转售或第三方付费荐股站点无关。
+- **公开源码与安装校验**：全部客户端源码公开于 GitHub，每个 Releases 版本均附带官方 `SHA256SUMS.txt` 文件哈希，建议用户在下载 macOS DMG 或 Windows EXE 安装包后核对 SHA256。
+- **零云端账号与最小化隐私**：客户端采用本机 SQLite 存储，不收集持仓、复盘日记或模型 API Key；官网仅启用第一方无 Cookie 聚合统计，不引入第三方广告追踪脚本。
+- **透明声明页**：https://easy-stock.org/about/
+
+---
+
+## 6. 官方入口与 14 篇实战博客全索引
 
 - 产品官网（中文）：https://easy-stock.org
 - 产品官网（English）：https://easy-stock.org/en/
+- 关于项目与安全透明声明：https://easy-stock.org/about/
 - 实战博客与全工具合集：https://easy-stock.org/blog/ （路线图：https://easy-stock.org/blog/series/tool-playbook/）
-- 在线安装与配置指南：https://easy-stock.org/blog/first-time-setup/
 - 与通用大模型深度对比：https://easy-stock.org/blog/compare-vs-generic-ai/
+- 00 · 全景导读：https://easy-stock.org/blog/daily-workflow-roadmap/
+- 01 · 安装与首次配置：https://easy-stock.org/blog/first-time-setup/
+- 02 · 全天候 AI 总控台：https://easy-stock.org/blog/ai-cockpit-all-day/
+- 03 · 盘中共振与快讯：https://easy-stock.org/blog/intraday-resonance-and-pulse/
+- 04 · 监控中心智能雷达：https://easy-stock.org/blog/monitor-center-smart-radar/
+- 05 · 短线连板与游资心法：https://easy-stock.org/blog/limit-up-and-trading-mastery/
+- 06 · 趋势题材雷达与题材 K 线：https://easy-stock.org/blog/theme-radar-and-index-kline/
+- 07 · 13 项资金与研究信号：https://easy-stock.org/blog/market-funds-and-research-signals/
+- 08 · 个股/港股/ETF 排雷估值：https://easy-stock.org/blog/stock-ai-valuation-and-redflags/
+- 09 · 持仓四维巡检与调仓对比：https://easy-stock.org/blog/portfolio-inspection-and-rebalance/
+- 10 · 5 平台大 V 自动复盘与每日共识：https://easy-stock.org/blog/daily-review-and-consensus/
+- 11 · AI 对话、SOTP 看板与 Skills/MCP：https://easy-stock.org/blog/ai-chat-sotp-skills-mcp/
+- 12 · Token 统计与自动化闭环：https://easy-stock.org/blog/token-budget-and-automation-loop/
 - 完整常见问题（FAQ）：https://easy-stock.org/faq/
 - GitHub 源码仓库：https://github.com/jundizhou/easy-stock
 - GitHub 最新稳定版（v2.0.3）：https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3

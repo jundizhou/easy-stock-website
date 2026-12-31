@@ -22,6 +22,7 @@ const htmlEntries = [
   'features/daily-review/index.html',
   'features/portfolio-audit/index.html',
   'features/market-resonance/index.html',
+  'about/index.html',
   'changelog/index.html',
   'admin/stats/index.html',
 ];

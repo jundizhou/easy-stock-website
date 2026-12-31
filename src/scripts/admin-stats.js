@@ -8,6 +8,7 @@ const PAGE_TITLES = {
   '/en/compare/': 'English Comparison',
   '/en/faq/': 'English FAQ',
   '/faq/': '常见问题百科（16 问）',
+  '/about/': '关于与安全透明声明',
   '/changelog/': '版本更新日志',
   '/blog/': '实战博客首页',
   '/blog/series/tool-playbook/': '合集 · 13 篇全工具实战目录',

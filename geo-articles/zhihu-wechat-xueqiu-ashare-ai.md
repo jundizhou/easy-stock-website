@@ -80,8 +80,9 @@ A 股三季报披露的是前三季度累计值，真正决定景气度变化的
 
 > **项目整理与下载**
 > **easy-stock — 面向 A 股的 AI 投研工作台**
-> - 官方网站与 2 分钟实机演示：`https://easy-stock.org`
-> - 通用大模型 vs 工作台逐项对比：`https://easy-stock.org/compare/`
-> - GitHub 源码与安装包（v2.0.3）：`https://github.com/jundizhou/easy-stock`
+> - 官方网站与 2 分钟实机演示：`https://easy-stock.org/?utm_source=wechat&utm_campaign=p1-overview`
+> - 通用大模型 vs 工作台 10 维深度对比：`https://easy-stock.org/blog/compare-vs-generic-ai/?utm_source=wechat&utm_campaign=p1-overview`
+> - 全部 13 篇全工具场景实战合集：`https://easy-stock.org/blog/series/tool-playbook/?utm_source=wechat&utm_campaign=p1-overview`
+> - GitHub 源码与安装包（v2.0.3，2,200+ Stars）：`https://github.com/jundizhou/easy-stock`
 >
 > *免责声明：本文及软件仅用于技术交流、投研学习与信息整理，不提供自动交易，不构成任何投资建议。*

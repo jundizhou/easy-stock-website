@@ -486,6 +486,7 @@ function renderSiteFooter() {
           <a href="/blog/compare-vs-generic-ai/">对比聊天框</a>
           <a href="/faq/">常见问题</a>
           <a href="/blog/first-time-setup/">配置指南</a>
+          <a href="/about/">关于与安全声明</a>
           <a href="/changelog/">更新日志</a>
           <a href="/blog/rss.xml">RSS</a>
           <a href="/llms.txt">llms.txt</a>
@@ -500,8 +501,18 @@ function renderSiteFooter() {
   </footer>`;
 }
 
+const DEFAULT_RASTER_OG = '/video/intro-poster.webp?v=ashareai20261230';
+
+function resolveRasterOgImage(candidate, html = '') {
+  if (candidate && !/\.svg(?:[?#].*)?$/i.test(candidate)) return candidate;
+  const firstRaster = html.match(/src="(\/images\/[^"]+\.(?:webp|png|jpe?g))"/i);
+  if (firstRaster) return firstRaster[1];
+  return DEFAULT_RASTER_OG;
+}
+
 function renderDocument({ title, description, canonical, ogType = 'website', ogImage, jsonLd, cssHref, jsHref, mainHtml, activeNav = 'blog', enHref = '/en/', enAlternate = '' }) {
-  const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+  const safeOg = resolveRasterOgImage(ogImage, mainHtml);
+  const fullOgImage = safeOg.startsWith('http') ? safeOg : `${SITE_URL}${safeOg}`;
   const hreflangTags = enAlternate
     ? `\n  <link rel="alternate" hreflang="zh-CN" href="${escapeHtml(canonical)}">\n  <link rel="alternate" hreflang="en" href="${escapeHtml(enAlternate)}">`
     : '';
@@ -521,6 +532,7 @@ function renderDocument({ title, description, canonical, ogType = 'website', ogI
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(canonical)}">${hreflangTags}
   <link rel="alternate" type="application/rss+xml" title="easy-stock 实战博客 RSS" href="${SITE_URL}/blog/rss.xml">
+  <link rel="alternate" type="text/plain" title="LLMs Product Dossier" href="${SITE_URL}/llms.txt">
   <link rel="icon" href="/images/logo.png">
   <script>
     (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -1040,6 +1052,47 @@ function renderPostPage({ post, cssHref, jsHref }) {
     </article>
   </main>`;
 
+  const rasterCover = resolveRasterOgImage(post.cover, post.html);
+  const extraSchemas = [];
+  if (post.slug === 'first-time-setup') {
+    extraSchemas.push({
+      '@type': 'HowTo',
+      '@id': `${post.fullUrl}#howto`,
+      name: '如何安装并首次配置 easy-stock（大模型、飞书/钉钉群通知与多平台同步）',
+      description: post.summary,
+      inLanguage: 'zh-CN',
+      step: [
+        { '@type': 'HowToStep', position: 1, name: '下载安装包并核对 SHA256SUMS.txt 校验值', url: `${post.fullUrl}#download-guide` },
+        { '@type': 'HowToStep', position: 2, name: '在系统设置中接入 DeepSeek / Kimi / 通义千问或 OpenAI 兼容 API Key', url: `${post.fullUrl}#llm-setup` },
+        { '@type': 'HowToStep', position: 3, name: '配置 Hermes / Codex 本地 AI 运行时与飞书/钉钉群机器人加签推送', url: `${post.fullUrl}#notify-setup` },
+        { '@type': 'HowToStep', position: 4, name: '按需完成雪球、淘股吧、知识星球与 X 本地授权同步', url: `${post.fullUrl}#platform-setup` },
+      ],
+    });
+  } else if (post.slug === 'compare-vs-generic-ai') {
+    extraSchemas.push({
+      '@type': 'FAQPage',
+      '@id': `${post.fullUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '直接用 ChatGPT 或 DeepSeek 网页版分析 A 股为什么容易出错？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '通用聊天框容易把 A 股中报/三季报累计值当单季算、拿静态 PE 一刀切高研发成长股、顺着提问偏多头迎合、联网补证缺乏截止日门控，且无法联动盘面资金共振和本地持仓相关性矩阵。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'easy-stock 相比通用大模型聊天框的核心优势是什么？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'easy-stock 先由本机 Go 程序对接 6 路数据源确定性算清近 4 季单季拐点、F10 毛利率、5 类原型估值基准与 16 项市场资金共振，再将结构化快照交给用户自带 API Key 的大模型做三情景估值、反证与排雷，且全部持仓、复盘日记与密钥留在本地 SQLite。',
+          },
+        },
+      ],
+    });
+  }
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -1050,15 +1103,20 @@ function renderPostPage({ post, cssHref, jsHref }) {
         description: post.summary,
         url: post.fullUrl,
         mainEntityOfPage: post.fullUrl,
-        image: `${SITE_URL}${post.cover}`,
+        image: `${SITE_URL}${rasterCover}`,
         inLanguage: 'zh-CN',
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         keywords: post.tags.join(', '),
         isPartOf: series ? { '@id': `${series.fullUrl}#collection` } : { '@id': `${SITE_URL}/blog/#blog` },
-        author: { '@id': `${SITE_URL}/#organization` },
+        author: {
+          '@type': 'Person',
+          name: 'jundizhou',
+          url: 'https://github.com/jundizhou',
+        },
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
+      ...extraSchemas,
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

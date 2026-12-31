@@ -105,10 +105,11 @@
 
 > **项目入口**
 > **easy-stock — 面向 A 股的 AI 投研工作台**
-> - 官方网站与 2 分钟实机演示：`https://easy-stock.org`
-> - AI 大 V 自动复盘与每日共识专题页：`https://easy-stock.org/features/daily-review/`
-> - 完整上手实战教程合集：`https://easy-stock.org/blog/`
-> - GitHub 源码与安装包（v2.0.3）：`https://github.com/jundizhou/easy-stock`
+> - 官方网站与 2 分钟实机演示：`https://easy-stock.org/?utm_source=zhihu&utm_campaign=p1-daily-review`
+> - 10 · 5 平台大 V 自动复盘与每日共识实操教程：`https://easy-stock.org/blog/daily-review-and-consensus/?utm_source=zhihu&utm_campaign=p1-daily-review`
+> - 01 · 10 分钟安装、大模型与飞书/钉钉配置指南：`https://easy-stock.org/blog/first-time-setup/?utm_source=zhihu&utm_campaign=p1-daily-review`
+> - 全部 13 篇全工具实战合集目录：`https://easy-stock.org/blog/series/tool-playbook/?utm_source=zhihu&utm_campaign=p1-daily-review`
+> - GitHub 源码与安装包（v2.0.3，2,200+ Stars）：`https://github.com/jundizhou/easy-stock`
 > - Gitee 国内镜像：`https://gitee.com/zhoujundi/easy-stock`
 >
 > *免责声明：本文及软件仅用于投研学习与信息整理，不提供自动交易，不构成任何投资建议，投资决策请以原始公告和财报为准。*

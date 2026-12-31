@@ -17,6 +17,7 @@ const PAGE_TITLES = {
   '/': '官网首页',
   '/en/': 'English Home',
   '/faq/': '常见问题百科',
+  '/about/': '关于与安全透明声明',
   '/changelog/': '版本更新日志',
   '/blog/': '实战博客首页',
   '/blog/series/tool-playbook/': '13 篇合集目录',

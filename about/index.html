@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 easy-stock 与安全透明声明 — easy-stock.org</title>
+  <meta name="description" content="关于 easy-stock 开源项目、官方域名归属（easy-stock.org 与 GitHub jundizhou/easy-stock 一一对应）、安装包 SHA256 校验方法、本地 SQLite 隐私边界与 PolyForm Noncommercial 1.0.0 许可声明。">
+  <meta property="og:title" content="关于 easy-stock 与安全透明声明">
+  <meta property="og:description" content="官方域名绑定证明、开源代码可审计性、SHA256 安装包校验、全本机隐私边界与作者联系渠道。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://easy-stock.org/about/">
+  <meta property="og:image" content="https://easy-stock.org/video/intro-poster.webp?v=ashareai20261230">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://easy-stock.org/about/">
+  <link rel="alternate" type="text/plain" title="LLMs Product Dossier" href="https://easy-stock.org/llms.txt">
+  <link rel="icon" href="/images/logo.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('easy-stock-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://easy-stock.org/about/#webpage",
+        "url": "https://easy-stock.org/about/",
+        "name": "关于 easy-stock 与安全透明声明",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-31",
+        "isPartOf": { "@id": "https://easy-stock.org/#website" },
+        "mainEntity": { "@id": "https://easy-stock.org/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://easy-stock.org/#organization",
+        "name": "easy-stock",
+        "url": "https://easy-stock.org/",
+        "logo": "https://easy-stock.org/images/logo.png",
+        "founder": {
+          "@type": "Person",
+          "name": "jundizhou",
+          "url": "https://github.com/jundizhou"
+        },
+        "sameAs": [
+          "https://github.com/jundizhou/easy-stock",
+          "https://gitee.com/zhoujundi/easy-stock",
+          "https://github.com/jundizhou",
+          "https://zhuanlan.zhihu.com/p/2121776823390491758"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://easy-stock.org/" },
+          { "@type": "ListItem", "position": 2, "name": "关于与安全声明", "item": "https://easy-stock.org/about/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="28" height="28" alt="">
+        <span>easy-stock</span>
+        <span class="brand-ver">v2.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/blog/">博客</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/blog/first-time-setup/">配置指南</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="gh-star-btn" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener" data-gh-star="header" aria-label="在 GitHub 给 easy-stock 点 Star" title="在 GitHub 给 easy-stock 点 Star">
+          <span class="gh-star-main">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            <svg class="gh-star-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="gh-star-label">Star</span>
+          </span>
+          <span class="gh-star-count" data-gh-star-count>2.2k</span>
+        </a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="lang-link" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#download">下载 v2.0.3</a>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-label="打开菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <nav aria-label="移动端菜单">
+        <a href="/">返回首页</a>
+        <a href="/blog/">实战博客与合集</a>
+        <a href="/faq/">完整常见问题</a>
+        <a href="/blog/first-time-setup/">安装与首次配置指南</a>
+        <a href="/changelog/">版本更新日志</a>
+        <a href="/#download">下载 v2.0.3</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container guide-shell">
+    <aside class="guide-toc" aria-label="目录">
+      <p class="guide-toc-title">透明声明目录</p>
+      <a href="#identity" class="active">1. 官方域名与仓库归属</a>
+      <a href="#verification">2. 安装包 SHA256 校验</a>
+      <a href="#privacy">3. 隐私与本地数据边界</a>
+      <a href="#license">4. 开源协议与合规底线</a>
+      <a href="#contact">5. 作者与官方联系渠道</a>
+    </aside>
+
+    <article class="guide-article">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>关于与安全声明</span>
+      </nav>
+
+      <p class="eyebrow">TRANSPARENCY &amp; SECURITY · 更新于 2026-12-31</p>
+      <h1>关于 easy-stock 与安全透明声明</h1>
+      <p class="guide-lead">
+        为了方便个人投资者、开发者和安全审核方核验项目来源，本页集中公开 easy-stock 的官方域名绑定关系、源码仓库、安装包校验方式、本地隐私架构与合规边界。
+      </p>
+
+      <section id="identity">
+        <h2>1. 官方域名与开源仓库归属</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>项目要素</th><th>唯一官方地址 / 说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>项目名称</td><td><strong>easy-stock</strong>（面向 A 股的本地 AI 投研工作台）</td></tr>
+              <tr><td>官方网站</td><td><code>https://easy-stock.org</code>（英文版 <code>https://easy-stock.org/en/</code>）</td></tr>
+              <tr><td>GitHub 主仓库</td><td><a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">github.com/jundizhou/easy-stock</a>（公开源码，2,200+ Stars）</td></tr>
+              <tr><td>Gitee 国内镜像</td><td><a href="https://gitee.com/zhoujundi/easy-stock" target="_blank" rel="noopener">gitee.com/zhoujundi/easy-stock</a></td></tr>
+              <tr><td>官网源码仓库</td><td><a href="https://github.com/jundizhou/easy-stock-website" target="_blank" rel="noopener">github.com/jundizhou/easy-stock-website</a>（全静态构建部署于 Cloudflare Pages）</td></tr>
+              <tr><td>维护者</td><td>独立开发者 <a href="https://github.com/jundizhou" target="_blank" rel="noopener">jundizhou</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>域名用途澄清：</strong><code>easy-stock.org</code> 当前仅作为开源软件项目 <code>jundizhou/easy-stock</code> 的唯一官方网站与文档中心使用，与历史上该域名可能存在过的图库/素材站点或任何第三方付费荐股机构均无任何关联。
+        </div>
+      </section>
+
+      <section id="verification">
+        <h2>2. 公开构建与安装包 SHA256 校验</h2>
+        <p>所有 macOS（Apple Silicon / Intel DMG）与 Windows（64 位 EXE）官方安装包均仅通过 GitHub Releases 与 Gitee Releases 同步发布，每个稳定版本均附带 <code>SHA256SUMS.txt</code> 文件供用户核验完整性。</p>
+        <ul>
+          <li>官方发布页：<a href="https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3" target="_blank" rel="noopener">GitHub Releases v2.0.3 ↗</a></li>
+          <li>校验文件：<a href="https://github.com/jundizhou/easy-stock/releases/download/v2.0.3/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a></li>
+          <li>macOS 终端核验命令：<code>shasum -a 256 easy-stock-v2.0.3-macos-arm64.dmg</code></li>
+          <li>Windows PowerShell 核验命令：<code>Get-FileHash .\easy-stock-v2.0.3-windows-x64-setup.exe -Algorithm SHA256</code></li>
+        </ul>
+        <p>开发者亦可直接克隆 <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub 开源仓库</a> 审查全部 Go 后端与 Electron 前端代码并自行本地构建。</p>
+      </section>
+
+      <section id="privacy">
+        <h2>3. 隐私与本地数据边界</h2>
+        <ul>
+          <li><strong>无云端账号体系</strong>：桌面客户端采用 Electron + 本地 Go 后端 + 本地 SQLite 架构，不要求注册登录，也没有中心服务器收集你的持仓、成本价、复盘日记或大 V 归档正文。</li>
+          <li><strong>API Key 直连服务商</strong>：你在系统设置中填写的 DeepSeek / Kimi / 通义千问 / OpenAI / Anthropic 等大模型 Key 仅保存在本机，调用时由本机直连对应模型官方或你自定义的 API 端点，不经作者中转，也不抽成。</li>
+          <li><strong>官网零广告追踪</strong>：<code>easy-stock.org</code> 不加载第三方广告追踪像素，不使用跨站 Cookie，仅通过第一方无 Cookie 聚合统计了解文档阅读与安装包下载表现。</li>
+        </ul>
+      </section>
+
+      <section id="license">
+        <h2>4. 开源协议与合规底线</h2>
+        <ul>
+          <li><strong>许可协议</strong>：原创代码与文档采用 <a href="https://github.com/jundizhou/easy-stock/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>（源码可用非商业协议）——个人学习、研究与非商业使用免费；任何企业部署、付费服务、SaaS 或二次商业分发须先取得作者书面授权。</li>
+          <li><strong>绝不自动下单</strong>：easy-stock 严格定位于投研辅助与信息整理工作台，不对接任何券商交易接口，绝不代用户执行委托或自动下单。</li>
+          <li><strong>非投资建议声明</strong>：行情、财报、第三方观点与大模型研判均可能存在延迟或偏差，所有内容不构成投资建议或收益承诺，请结合原始公告与财报独立决策。</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>5. 作者与官方联系渠道</h2>
+        <ul>
+          <li><strong>功能建议、Bug 反馈与安全报告</strong>：<a href="https://github.com/jundizhou/easy-stock/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></li>
+          <li><strong>中文用户交流群</strong>：<a href="https://qm.qq.com/q/lizlauc32U" target="_blank" rel="noopener">QQ 群 422158208 ↗</a></li>
+          <li><strong>深度图文实测专栏</strong>：<a href="https://zhuanlan.zhihu.com/p/2121776823390491758" target="_blank" rel="noopener">知乎专栏实操拆解 ↗</a></li>
+          <li><strong>商业授权咨询</strong>：请通过 GitHub 主页 <a href="https://github.com/jundizhou" target="_blank" rel="noopener">@jundizhou</a> 公开联系方式与作者联系。</li>
+        </ul>
+      </section>
+
+      <div class="cta-band">
+        <div>
+          <strong>开始本地 A 股 AI 投研</strong>
+          <p>查看 13 篇全工具实战教程合集，或直接下载 v2.0.3 客户端开箱体验。</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-sm" href="/#download">下载 v2.0.3</a>
+          <a class="btn btn-secondary btn-sm" href="/blog/series/tool-playbook/">13 篇全工具实战合集</a>
+          <a class="btn btn-star btn-sm" href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener" data-gh-star="blog">
+            <svg class="gh-star-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>给 GitHub 点 Star</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img src="/images/logo.png" width="24" height="24" alt="">
+          <span>easy-stock</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">首页</a>
+          <a href="/blog/">实战博客</a>
+          <a href="/faq/">常见问题</a>
+          <a href="/blog/first-time-setup/">配置指南</a>
+          <a href="/about/">关于与安全声明</a>
+          <a href="/changelog/">更新日志</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/jundizhou/easy-stock" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        免责声明：easy-stock 仅用于学习、研究和信息整理，不构成任何投资建议或收益承诺，也不提供自动交易。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

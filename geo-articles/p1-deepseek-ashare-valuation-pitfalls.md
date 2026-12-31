@@ -97,10 +97,11 @@ A 股不是纯基本面真空市场——指数和板块有没有资金同频共
 
 > **项目入口与对比**
 > **easy-stock — 面向 A 股的 AI 投研工作台**
-> - 官方网站与 2 分钟实机演示：`https://easy-stock.org`
-> - AI 个股深度研究与排雷框架专题：`https://easy-stock.org/features/stock-research/`
-> - 与通用大模型网页版 10 维逐项对比：`https://easy-stock.org/compare/`
-> - GitHub 源码与安装包（v2.0.3）：`https://github.com/jundizhou/easy-stock`
+> - 官方网站与 2 分钟实机演示：`https://easy-stock.org/?utm_source=zhihu&utm_campaign=p1-deepseek-valuation`
+> - 08 · AI 个股 / 港股 / ETF 买方估值与排雷实战教程：`https://easy-stock.org/blog/stock-ai-valuation-and-redflags/?utm_source=zhihu&utm_campaign=p1-deepseek-valuation`
+> - 深度对比：通用大模型聊股票 vs easy-stock（10 维实测）：`https://easy-stock.org/blog/compare-vs-generic-ai/?utm_source=zhihu&utm_campaign=p1-deepseek-valuation`
+> - 01 · 10 分钟安装与大模型配置指南：`https://easy-stock.org/blog/first-time-setup/?utm_source=zhihu&utm_campaign=p1-deepseek-valuation`
+> - GitHub 源码与安装包（v2.0.3，2,200+ Stars）：`https://github.com/jundizhou/easy-stock`
 > - Gitee 国内镜像：`https://gitee.com/zhoujundi/easy-stock`
 >
 > *免责声明：本文及软件仅用于技术分享、投研学习与信息整理，不提供自动交易，不构成任何投资建议。*
