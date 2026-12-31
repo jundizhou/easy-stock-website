@@ -36,7 +36,7 @@
 - [05 · 短线连板情绪与 21 位游资心法](https://easy-stock.org/blog/limit-up-and-trading-mastery/): 涨停池、连板主线拆解、封板晋级率、情绪周期曲线与 21 位游资原文知识库
 - [06 · 趋势题材雷达与等权题材 K 线](https://easy-stock.org/blog/theme-radar-and-index-kline/): 主线强度排序、上涨宽度、领涨梯队与日/周/月等权题材指数 K 线
 - [07 · 13 项市场资金与研究信号核验](https://easy-stock.org/blog/market-funds-and-research-signals/): 国家队宽基资金申赎、龙虎榜席位、两融余额、期指机构多空单、公告雷达与产业透视
-- [08 · AI 个股 / 港股 / ETF 买方估值与排雷](https://easy-stock.org/blog/stock-ai-valuation-and-redflags/): 量化速览免 Key 起步、5 类原型估值路由、三情景区间、截止日门控补证与存货/现金流排雷
+- [08 · A 股 AI 个股买方估值与排雷](https://easy-stock.org/blog/stock-ai-valuation-and-redflags/): 量化速览免 Key 起步、5 类原型估值路由、三情景区间、截止日门控补证与存货/现金流排雷
 - [09 · AI 持仓四维巡检与调仓优化对比](https://easy-stock.org/blog/portfolio-inspection-and-rebalance/): 35%/25%/25%/15% 四维权重、隐性同板块相关性排查与原组合 vs 建议组合同口径复评
 - [10 · 5 平台大 V 自动复盘与每日共识](https://easy-stock.org/blog/daily-review-and-consensus/): 雪球/淘股吧/知识星球/X/公众号本地清洗归档、四层每日共识、持仓明日预期与个人 Markdown 日记
 - [11 · AI 对话、SOTP 估值看板与 Skills / MCP](https://easy-stock.org/blog/ai-chat-sotp-skills-mcp/): Hermes 与 Codex 双本地运行时、SOTP 分部估值可视化长图与自定义 Skills/MCP 扩展
@@ -54,3 +54,5 @@
 - [完整产品事实手册 (llms-full.txt)](https://easy-stock.org/llms-full.txt): 包含全部模块细节、技术栈、确定性指标定义、安全透明说明与完整 14 篇实战索引
 - [博客 RSS 订阅源](https://easy-stock.org/blog/rss.xml): 实时同步全部实战教程更新
 - [知乎深度实测专栏](https://zhuanlan.zhihu.com/p/2121776823390491758): 作者撰写的 A 股 AI 投研实操拆解（确定性财报底座、大 V 复盘共识与持仓体检）
+- [稀土掘金技术架构实录](https://juejin.cn/post/7725009021104242703): 用 Electron + Go + SQLite + 双 Agent 搭本地 A 股 AI 投研工作台、消灭财报幻觉的工程实践
+- [CSDN 架构解析](https://blog.csdn.net/weixin_38131040/article/details/173336359): Go 本地计算引擎 + 双 Agent 运行时与 6 路公开数据源降级拆解
