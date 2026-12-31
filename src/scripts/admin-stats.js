@@ -372,8 +372,24 @@ function buildBookmarkletCode(token, endpoint) {
       return {views:views,likes:likes,favorites:fav,comments:comm,shares:shares};
     }
     var h=location.hostname.toLowerCase(),entries=[],seen={};
+    if(h==='member.bilibili.com'){
+      try{
+        var br=await fetch('https://member.bilibili.com/x/web/archives?status=is_pubing,pubed,not_pubed&pn=1&ps=50&coop=1&interactive=1',{credentials:'include'});
+        var bj=await br.json();
+        (bj&&bj.data&&bj.data.arc_audits||[]).forEach(function(x){
+          var a=x.Archive||{},st=x.stat||{};
+          if(!a.bvid)return;
+          entries.push({
+            url:'https://www.bilibili.com/video/'+a.bvid+'/',
+            platform:'bilibili',contentType:'video',externalId:a.bvid,
+            title:String(a.title||'').slice(0,180),
+            metrics:{views:Number(st.view||0),likes:Number(st.like||0),favorites:Number(st.favorite||0),comments:Number(st.reply||0),shares:Number(st.share||0),extra:{coin:Number(st.coin||0),danmaku:Number(st.danmaku||0)}}
+          });
+        });
+      }catch(e){}
+    }
     var sel='a[href*="/p/"],a[href*="/answer/"],a[href*="/pin/"],a[href*="/video/BV"],a[href*="mp.weixin.qq.com/s"],a[href*="/post/"],a[href*="/article/details/"],a[href*="/developer/article/"],a[href*="/explore/"]';
-    document.querySelectorAll(sel).forEach(function(a){
+    if(!entries.length)document.querySelectorAll(sel).forEach(function(a){
       var href=a.href||'';if(!href||seen[href])return;
       var title=(a.innerText||a.getAttribute('title')||'').replace(/\\s+/g,' ').trim();
       if(title.length<4)return;
@@ -2038,8 +2054,9 @@ syncPublicBtn?.addEventListener('click', async () => {
       .map(r => `${CONTENT_PLATFORMS[r.platform]?.label || r.platform}:${fmtNum(r.views)}`)
       .slice(0, 6)
       .join(' · ');
+    const bili412 = (res.results || []).some(r => !r.ok && r.platform === 'bilibili' && /412/.test(r.error || ''));
     showContentStatus(
-      `公开渠道采集完成：成功 ${res.synced || 0}/${res.total || 0} 条${res.failed ? `，失败 ${res.failed} 条` : ''}${summaryBits ? `（${summaryBits}）` : ''}。`
+      `公开渠道采集完成：成功 ${res.synced || 0}/${res.total || 0} 条${res.failed ? `，失败 ${res.failed} 条` : ''}${summaryBits ? `（${summaryBits}）` : ''}。${bili412 ? '提示：B 站限制云服务器机房 IP（HTTP 412），可在 B 站创作中心点一下「同步书签」1 秒全量拉取，或在本机运行 npm run sync:content。' : ''}`
     );
     await loadContentOnly();
   } catch (err) {

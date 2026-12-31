@@ -9,6 +9,7 @@
     "build": "node scripts/build.mjs",
     "preview": "node scripts/dev.mjs --dist",
     "indexnow": "node scripts/indexnow.mjs",
+    "sync:content": "node scripts/sync-content-metrics.mjs",
     "daily-report": "node scripts/daily-report.mjs"
   }
 }
