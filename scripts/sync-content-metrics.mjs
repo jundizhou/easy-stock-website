@@ -82,8 +82,35 @@ async function main() {
         metrics: m,
       });
     } else {
-      failCount += 1;
-      console.warn(`[WARN] ${item.platform} (${item.url}) -> ${res.error || 'failed'}`);
+      // Fallback: ask Cloudflare Pages Edge to fetch if GitHub Actions datacenter IP was rejected (e.g. Bilibili HTTP 412)
+      let edgeOk = false;
+      if (!DRY_RUN) {
+        try {
+          const edgeRes = await apiFetch('/api/content-metrics', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'sync_public', contentId: item.id }),
+          });
+          const itemResult = (edgeRes.results || [])[0];
+          if (itemResult?.ok) {
+            edgeOk = true;
+            okCount += 1;
+            console.log(
+              `[OK-EDGE] ${item.platform.padEnd(8)} | views=${String(itemResult.views).padStart(5)} likes=${itemResult.likes} | ${item.title.slice(0, 44)}`
+            );
+          } else {
+            console.warn(
+              `[WARN] ${item.platform} (${item.url}) -> runner: ${res.error || 'failed'}; edge: ${itemResult?.error || 'failed'}`
+            );
+          }
+        } catch (edgeErr) {
+          console.warn(
+            `[WARN] ${item.platform} (${item.url}) -> runner: ${res.error || 'failed'}; edge: ${edgeErr.message}`
+          );
+        }
+      } else {
+        console.warn(`[WARN] ${item.platform} (${item.url}) -> ${res.error || 'failed'}`);
+      }
+      if (!edgeOk) failCount += 1;
     }
   }
 
