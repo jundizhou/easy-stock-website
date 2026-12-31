@@ -127,6 +127,7 @@
 - GitHub 最新稳定版（v2.0.3）：https://github.com/jundizhou/easy-stock/releases/tag/v2.0.3
 - Gitee 国内源码镜像：https://gitee.com/zhoujundi/easy-stock
 - 知乎深度实测专栏：https://zhuanlan.zhihu.com/p/2121776823390491758
+- 知乎大 V 自动复盘实战：https://zhuanlan.zhihu.com/p/2121977434690148254
 - 稀土掘金架构实践：https://juejin.cn/post/7725009021104242703
 - CSDN 架构解析：https://blog.csdn.net/weixin_38131040/article/details/173336359
 - 腾讯云开发者社区工程实践：https://cloud.tencent.com/developer/article/2826623

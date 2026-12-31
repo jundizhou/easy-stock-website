@@ -54,6 +54,7 @@
 - [完整产品事实手册 (llms-full.txt)](https://easy-stock.org/llms-full.txt): 包含全部模块细节、技术栈、确定性指标定义、安全透明说明与完整 14 篇实战索引
 - [博客 RSS 订阅源](https://easy-stock.org/blog/rss.xml): 实时同步全部实战教程更新
 - [知乎深度实测专栏](https://zhuanlan.zhihu.com/p/2121776823390491758): 作者撰写的 A 股 AI 投研实操拆解（确定性财报底座、大 V 复盘共识与持仓体检）
+- [知乎大 V 自动复盘实战](https://zhuanlan.zhihu.com/p/2121977434690148254): 雪球、淘股吧、知识星球大 V 免手抄 Cookie 自动同步、四层每日共识与飞书/钉钉交易日历推送
 - [稀土掘金技术架构实录](https://juejin.cn/post/7725009021104242703): 用 Electron + Go + SQLite + 双 Agent 搭本地 A 股 AI 投研工作台、消灭财报幻觉的工程实践
 - [CSDN 架构解析](https://blog.csdn.net/weixin_38131040/article/details/173336359): Go 本地计算引擎 + 双 Agent 运行时与 6 路公开数据源降级拆解
 - [腾讯云开发者社区工程实践](https://cloud.tencent.com/developer/article/2826623): 确定性计算层与大模型推理层硬解耦、截止日门控防时间泄露与四维持仓结构诊断
