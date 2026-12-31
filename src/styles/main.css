@@ -200,6 +200,117 @@ summary:focus-visible {
   gap: 8px;
 }
 
+.gh-star-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 560;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+
+.gh-star-btn:hover {
+  border-color: #d97706;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.gh-star-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  height: 100%;
+}
+
+.gh-star-icon {
+  color: #d97706;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.gh-star-btn:hover .gh-star-icon {
+  transform: scale(1.12);
+}
+
+.gh-star-count {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 8px;
+  border-left: 1px solid var(--line);
+  background: var(--surface-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.gh-star-btn:hover .gh-star-count {
+  color: var(--text);
+}
+
+.btn-star {
+  background: var(--surface);
+  border-color: rgba(217, 119, 6, 0.42);
+  color: var(--text);
+}
+
+.btn-star:hover {
+  border-color: #d97706;
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.btn-star .gh-star-icon {
+  color: #d97706;
+}
+
+.btn-star-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-2);
+}
+
+.star-callout {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 119, 6, 0.34);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.07), var(--surface));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.star-callout-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.star-callout-copy strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.star-callout-copy span {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -2770,6 +2881,23 @@ html[lang^="zh"] .hero h1 {
   .nav-links,
   .header-cta {
     display: none;
+  }
+  .gh-star-label {
+    display: none;
+  }
+  .gh-star-main {
+    padding: 0 7px;
+  }
+  .gh-star-count {
+    padding: 0 7px;
+  }
+  .star-callout {
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .star-callout .btn {
+    width: 100%;
   }
   .mobile-menu-btn {
     display: inline-flex;

@@ -405,12 +405,18 @@ if (blogFilterBar) {
   });
   window.addEventListener('pagehide', () => flushEngage(true));
 
-  // 3. Download & Outbound click delegation
+  // 3. Download, GitHub Star & Outbound click delegation
   document.addEventListener('click', event => {
     const link = event.target?.closest?.('a[href]');
     if (!link) return;
     const href = link.getAttribute('href') || '';
     if (!href || href.startsWith('#')) return;
+
+    const starPos = link.dataset.ghStar || '';
+    if (starPos) {
+      sendEvent('outbound_click', `github-star-${starPos}`);
+      return;
+    }
 
     const lower = href.toLowerCase();
     if (lower.includes('macos-arm64.dmg')) {
@@ -526,4 +532,50 @@ if (blogFilterBar) {
     );
     readObserver.observe(endSentinel);
   }
+})();
+
+// Hydrate live GitHub star counts from edge-cached /api/github-stars (30m session cache)
+(function hydrateGithubStars() {
+  const nodes = document.querySelectorAll('[data-gh-star-count]');
+  if (!nodes.length) return;
+
+  const CACHE_KEY = 'easy_stock_gh_stars_v1';
+  const TTL_MS = 30 * 60 * 1000;
+
+  const applyCount = stars => {
+    const n = Number(stars || 0);
+    if (!Number.isFinite(n) || n <= 0) return;
+    const compact = n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+    const exact = n.toLocaleString('en-US');
+    nodes.forEach(el => {
+      el.textContent = el.dataset.ghStarCount === 'exact' ? exact : compact;
+      if (!el.title) el.title = `${exact} Stars`;
+    });
+  };
+
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached?.stars && Date.now() - Number(cached.ts || 0) < TTL_MS) {
+        applyCount(cached.stars);
+        return;
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  fetch('/api/github-stars')
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (!data?.stars) return;
+      applyCount(data.stars);
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ stars: data.stars, ts: Date.now() }));
+      } catch {
+        // ignore
+      }
+    })
+    .catch(() => {});
 })();

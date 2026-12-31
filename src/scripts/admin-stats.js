@@ -59,6 +59,10 @@ const DOWNLOAD_LABELS = {
 };
 
 const OUTBOUND_LABELS = {
+  'github-star-header': '★ 点 Star（顶栏按钮）',
+  'github-star-hero': '★ 点 Star（首页 Hero）',
+  'github-star-download': '★ 点 Star（下载区支持条）',
+  'github-star-blog': '★ 点 Star（博客文末 CTA）',
   'github-repo': 'GitHub 源码仓库',
   'qq-group': 'QQ 交流群 422158208',
   'gitee-repo': 'Gitee 源码镜像',
