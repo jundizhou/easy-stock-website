@@ -168,7 +168,7 @@ async function syncGithubSnapshotToSite(gh) {
   }
 }
 
-function buildDigestMarkdown(data) {
+function buildDigestMarkdown(data, contentData = null) {
   const y = data.yesterday || {};
   const db = data.dayBefore || {};
   const s = data.summary || {};
@@ -258,6 +258,35 @@ function buildDigestMarkdown(data) {
       .map(r => `${r.region} ${r.uv}`)
       .join(' · ');
     lines.push(`**中国省市 TOP 5（UV）**：${regText}`);
+  }
+
+  if (contentData?.summary?.totalItems > 0) {
+    const cs = contentData.summary;
+    const deltaPart = cs.viewsDelta !== null && cs.viewsDelta !== undefined ? `（${fmtSigned(cs.viewsDelta)}）` : '';
+    lines.push(
+      '',
+      '**站外内容多渠道表现（文章 + 视频）**',
+      `- 全渠道累计播放/阅读：**${fmtNum(cs.totalViews)}**${deltaPart}｜总互动：**${fmtNum(cs.totalInteractions)}**（赞 ${fmtNum(cs.totalLikes)} · 藏 ${fmtNum(cs.totalFavorites)} · 评 ${fmtNum(cs.totalComments)}${cs.totalCoins ? ` · 币 ${fmtNum(cs.totalCoins)}` : ''}）｜已追踪 **${cs.totalItems}** 条`
+    );
+    if (contentData.byPlatform?.length) {
+      const platLine = contentData.byPlatform
+        .slice(0, 6)
+        .map(p => `${p.label} ${fmtNum(p.views)}${p.viewsDelta > 0 ? `(+${fmtNum(p.viewsDelta)})` : ''}`)
+        .join(' · ');
+      lines.push(`- 分渠道阅读/播放：${platLine}`);
+    }
+    const ranked = [...(contentData.items || [])]
+      .sort((a, b) => (b.viewsDelta || 0) - (a.viewsDelta || 0) || b.views - a.views)
+      .slice(0, 5);
+    if (ranked.length) {
+      lines.push('- 重点内容直达 TOP 5：');
+      ranked.forEach((it, idx) => {
+        const inc = it.viewsDelta !== null && it.viewsDelta > 0 ? ` +${fmtNum(it.viewsDelta)}` : '';
+        const utmInfo = it.siteUv > 0 ? ` · 引流 ${it.siteUv} UV` : '';
+        const shortTitle = it.title.length > 36 ? `${it.title.slice(0, 35)}…` : it.title;
+        lines.push(`  ${idx + 1}. [${it.platformLabel}] [${shortTitle}](${it.url})（${fmtNum(it.views)}${inc}${utmInfo}）`);
+      });
+    }
   }
 
   lines.push('', `[打开私有运营数据看板 →](${SITE_URL}/admin/stats/)`);
@@ -371,7 +400,13 @@ async function main() {
     }
   }
 
-  const digest = buildDigestMarkdown(data);
+  const contentData = await fetch(`${SITE_URL}/api/content-metrics?days=7`, {
+    headers: { Authorization: `Bearer ${STATS_TOKEN}` },
+  })
+    .then(r => (r.ok ? r.json() : null))
+    .catch(() => null);
+
+  const digest = buildDigestMarkdown(data, contentData);
 
   if (DRY_RUN) {
     console.log('--- DRY RUN DIGEST ---');

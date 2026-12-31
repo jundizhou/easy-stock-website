@@ -25,7 +25,7 @@ const PAGE_TITLES = {
   '/blog/limit-up-and-trading-mastery/': '05 · 短线连板与 21 位游资心法',
   '/blog/theme-radar-and-index-kline/': '06 · 趋势题材雷达与题材 K 线',
   '/blog/market-funds-and-research-signals/': '07 · 13 项资金与研究信号核验',
-  '/blog/stock-ai-valuation-and-redflags/': '08 · 个股/港股/ETF 排雷估值',
+  '/blog/stock-ai-valuation-and-redflags/': '08 · A 股个股买方估值与排雷',
   '/blog/portfolio-inspection-and-rebalance/': '09 · 持仓四维巡检与调仓对比',
   '/blog/daily-review-and-consensus/': '10 · 大 V 自动复盘与每日共识',
   '/blog/ai-chat-sotp-skills-mcp/': '11 · AI 对话、SOTP 看板与 Skills',
@@ -117,6 +117,327 @@ const DEVICE_LABELS = {
   mobile: '移动端',
   tablet: '平板',
 };
+
+const CONTENT_PLATFORMS = {
+  bilibili: { label: 'B 站', color: '#fb7299', defaultType: 'video', autoSync: true },
+  juejin: { label: '稀土掘金', color: '#1e80ff', defaultType: 'article', autoSync: true },
+  csdn: { label: 'CSDN', color: '#fc5531', defaultType: 'article', autoSync: true },
+  tencent: { label: '腾讯云社区', color: '#0052d9', defaultType: 'article', autoSync: true },
+  zhihu: { label: '知乎', color: '#0066ff', defaultType: 'article', autoSync: false },
+  wechat: { label: '微信公众号', color: '#07c160', defaultType: 'article', autoSync: false },
+  xueqiu: { label: '雪球', color: '#1369bf', defaultType: 'article', autoSync: false },
+  xiaohongshu: { label: '小红书', color: '#ff2442', defaultType: 'article', autoSync: false },
+  douyin: { label: '抖音', color: '#161823', defaultType: 'video', autoSync: false },
+  channels: { label: '微信视频号', color: '#fa9d3b', defaultType: 'video', autoSync: false },
+  toutiao: { label: '今日头条', color: '#f85959', defaultType: 'article', autoSync: false },
+  v2ex: { label: 'V2EX / 社区', color: '#555555', defaultType: 'article', autoSync: false },
+  other: { label: '其他渠道', color: '#6b7280', defaultType: 'article', autoSync: false },
+};
+
+function detectPlatformClient(rawUrl = '') {
+  const s = String(rawUrl || '').trim();
+  if (!s) return null;
+  let host = '';
+  try {
+    host = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+  if (host.includes('bilibili.com') || host.includes('b23.tv')) return 'bilibili';
+  if (host.includes('juejin.cn')) return 'juejin';
+  if (host.includes('csdn.net')) return 'csdn';
+  if (host.includes('cloud.tencent.com')) return 'tencent';
+  if (host.includes('zhihu.com')) return 'zhihu';
+  if (host.includes('weixin.qq.com') || host.includes('wechat.com')) return 'wechat';
+  if (host.includes('xueqiu.com')) return 'xueqiu';
+  if (host.includes('xiaohongshu.com') || host.includes('xhslink.com')) return 'xiaohongshu';
+  if (host.includes('douyin.com')) return 'douyin';
+  if (host.includes('toutiao.com')) return 'toutiao';
+  if (host.includes('v2ex.com')) return 'v2ex';
+  return 'other';
+}
+
+function getBeijingTodayStr() {
+  const d = new Date(Date.now() + 8 * 3600 * 1000);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+}
+
+function buildUtmPromoUrl(platform, campaign) {
+  const src = encodeURIComponent(String(platform || 'other').trim().toLowerCase());
+  const camp = String(campaign || '').trim();
+  if (!camp) return `https://easy-stock.org/?utm_source=${src}`;
+  return `https://easy-stock.org/?utm_source=${src}&utm_campaign=${encodeURIComponent(camp)}`;
+}
+
+function buildDemoContentData() {
+  const today = getBeijingTodayStr();
+  const items = [
+    {
+      id: 1,
+      platform: 'bilibili',
+      platformLabel: 'B 站',
+      platformColor: '#fb7299',
+      contentType: 'video',
+      title: '收盘刷20个大V越看越乱？我用本地AI自动汇总雪球+淘股吧+知识星球，每晚准点推飞书',
+      url: 'https://www.bilibili.com/video/BV1KJ2xzEENS/',
+      externalId: 'BV1KJ2xzEENS',
+      utmSource: 'bilibili',
+      utmCampaign: 'daily-review-video',
+      publishedAt: today,
+      notes: '3:01 痛点场景实操视频',
+      autoSync: true,
+      hasMetrics: true,
+      views: 1860,
+      viewsDelta: 420,
+      likes: 112,
+      favorites: 94,
+      comments: 28,
+      shares: 19,
+      coins: 46,
+      danmaku: 15,
+      metricDay: today,
+      metricSource: 'auto',
+      siteUv: 184,
+      sitePv: 412,
+      siteDownloads: 42,
+      siteDownloadRate: 22.8,
+    },
+    {
+      id: 2,
+      platform: 'zhihu',
+      platformLabel: '知乎',
+      platformColor: '#0066ff',
+      contentType: 'article',
+      title: '收盘刷 20 个大 V 越看越乱？我用本地 AI 自动同步雪球/淘股吧/知识星球，每晚 22:00 推飞书',
+      url: 'https://zhuanlan.zhihu.com/p/2121977434690148254',
+      externalId: '2121977434690148254',
+      utmSource: 'zhihu',
+      utmCampaign: 'p1-daily-review',
+      publishedAt: today,
+      notes: '知乎专栏大 V 自动复盘长文',
+      autoSync: false,
+      hasMetrics: true,
+      views: 3420,
+      viewsDelta: 680,
+      likes: 86,
+      favorites: 142,
+      comments: 19,
+      shares: 12,
+      coins: 0,
+      danmaku: 0,
+      metricDay: today,
+      metricSource: 'bookmarklet',
+      siteUv: 238,
+      sitePv: 520,
+      siteDownloads: 54,
+      siteDownloadRate: 22.7,
+    },
+    {
+      id: 3,
+      platform: 'juejin',
+      platformLabel: '稀土掘金',
+      platformColor: '#1e80ff',
+      contentType: 'article',
+      title: '用 Electron + Go + SQLite + 双 Agent 搭本地 A 股 AI 投研工作台：如何消灭财报幻觉',
+      url: 'https://juejin.cn/post/7725009021104242703',
+      externalId: '7725009021104242703',
+      utmSource: 'juejin',
+      utmCampaign: 'arch-go-agent',
+      publishedAt: today,
+      notes: '掘金技术架构实践',
+      autoSync: true,
+      hasMetrics: true,
+      views: 1240,
+      viewsDelta: 210,
+      likes: 34,
+      favorites: 58,
+      comments: 7,
+      shares: 0,
+      coins: 0,
+      danmaku: 0,
+      metricDay: today,
+      metricSource: 'auto',
+      siteUv: 96,
+      sitePv: 210,
+      siteDownloads: 19,
+      siteDownloadRate: 19.8,
+    },
+    {
+      id: 4,
+      platform: 'csdn',
+      platformLabel: 'CSDN',
+      platformColor: '#fc5531',
+      contentType: 'article',
+      title: '开源 A 股 AI 投研工作台 easy-stock 架构解析：Go 本地计算引擎 + 双 Agent 运行时实践',
+      url: 'https://blog.csdn.net/weixin_38131040/article/details/173336359',
+      externalId: '173336359',
+      utmSource: 'csdn',
+      utmCampaign: 'arch-go-agent',
+      publishedAt: today,
+      notes: 'CSDN 架构解析文章',
+      autoSync: true,
+      hasMetrics: true,
+      views: 890,
+      viewsDelta: 145,
+      likes: 18,
+      favorites: 29,
+      comments: 4,
+      shares: 0,
+      coins: 0,
+      danmaku: 0,
+      metricDay: today,
+      metricSource: 'auto',
+      siteUv: 48,
+      sitePv: 96,
+      siteDownloads: 9,
+      siteDownloadRate: 18.8,
+    },
+    {
+      id: 5,
+      platform: 'tencent',
+      platformLabel: '腾讯云社区',
+      platformColor: '#0052d9',
+      contentType: 'article',
+      title: '本地 AI 投研 Agent 工程实践：用 Go 先算清 A 股财报单季与资金共振，再交大模型做买方排雷',
+      url: 'https://cloud.tencent.com/developer/article/2826623',
+      externalId: '2826623',
+      utmSource: 'tencent',
+      utmCampaign: 'arch-go-agent',
+      publishedAt: today,
+      notes: '腾讯云开发者社区工程实践',
+      autoSync: true,
+      hasMetrics: true,
+      views: 560,
+      viewsDelta: 90,
+      likes: 12,
+      favorites: 17,
+      comments: 2,
+      shares: 0,
+      coins: 0,
+      danmaku: 0,
+      metricDay: today,
+      metricSource: 'auto',
+      siteUv: 32,
+      sitePv: 68,
+      siteDownloads: 6,
+      siteDownloadRate: 18.8,
+    },
+  ];
+  return {
+    today,
+    days: 14,
+    needsMigration: false,
+    summary: {
+      totalItems: items.length,
+      videoCount: 1,
+      articleCount: 4,
+      autoCount: 4,
+      manualCount: 1,
+      totalViews: 7970,
+      viewsDelta: 1545,
+      totalLikes: 262,
+      totalFavorites: 340,
+      totalComments: 60,
+      totalShares: 31,
+      totalCoins: 46,
+      totalInteractions: 739,
+      totalSiteUv: 598,
+      totalSiteDownloads: 130,
+    },
+    byPlatform: [
+      { platform: 'zhihu', label: '知乎', color: '#0066ff', autoSync: false, count: 1, views: 3420, viewsDelta: 680, avgViews: 3420, likes: 86, favorites: 142, comments: 19, shares: 12, coins: 0, interactions: 259, siteUv: 238, siteDownloads: 54 },
+      { platform: 'bilibili', label: 'B 站', color: '#fb7299', autoSync: true, count: 1, views: 1860, viewsDelta: 420, avgViews: 1860, likes: 112, favorites: 94, comments: 28, shares: 19, coins: 46, interactions: 299, siteUv: 184, siteDownloads: 42 },
+      { platform: 'juejin', label: '稀土掘金', color: '#1e80ff', autoSync: true, count: 1, views: 1240, viewsDelta: 210, avgViews: 1240, likes: 34, favorites: 58, comments: 7, shares: 0, coins: 0, interactions: 99, siteUv: 96, siteDownloads: 19 },
+      { platform: 'csdn', label: 'CSDN', color: '#fc5531', autoSync: true, count: 1, views: 890, viewsDelta: 145, avgViews: 890, likes: 18, favorites: 29, comments: 4, shares: 0, coins: 0, interactions: 51, siteUv: 48, siteDownloads: 9 },
+      { platform: 'tencent', label: '腾讯云社区', color: '#0052d9', autoSync: true, count: 1, views: 560, viewsDelta: 90, avgViews: 560, likes: 12, favorites: 17, comments: 2, shares: 0, coins: 0, interactions: 31, siteUv: 32, siteDownloads: 6 },
+    ],
+    items,
+  };
+}
+
+function buildBookmarkletCode(token, endpoint) {
+  const safeToken = JSON.stringify(token || '');
+  const safeEndpoint = JSON.stringify(endpoint || 'https://easy-stock.org/api/content-metrics');
+  const fnSource = `(async function(){
+    var T=${safeToken},E=${safeEndpoint};
+    function pn(s){s=String(s||'').replace(/,/g,'').trim();var m=s.match(/([\\d.]+)\\s*([万wWkK])?/);if(!m)return 0;var v=parseFloat(m[1]);if(!isFinite(v))return 0;var u=(m[2]||'').toLowerCase();return Math.round(u==='万'||u==='w'?v*10000:u==='k'?v*1000:v);}
+    function toast(msg,ok){var d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;top:18px;right:18px;z-index:2147483647;padding:12px 16px;border-radius:10px;font:600 13px/1.5 -apple-system,sans-serif;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:380px;background:'+(ok?'#166534':'#991b1b');document.body.appendChild(d);setTimeout(function(){d.remove();},6000);}
+    function exMetric(txt,re){var m=txt.match(re);return m?pn(m[1]):0;}
+    function parseRow(txt){
+      var views=exMetric(txt,/(?:阅读|浏览|播放|观看|曝光)[量数]?\\s*[:：]?\\s*([\\d.,]+[万wWkK]?)/)||exMetric(txt,/([\\d.,]+[万wWkK]?)\\s*(?:阅读|浏览|播放|次播放)/);
+      var likes=exMetric(txt,/(?:赞同|点赞|喜欢|在看|赞)[数]?\\s*[:：]?\\s*([\\d.,]+[万wWkK]?)/)||exMetric(txt,/([\\d.,]+[万wWkK]?)\\s*(?:赞同|点赞|赞)/);
+      var fav=exMetric(txt,/(?:收藏)[数]?\\s*[:：]?\\s*([\\d.,]+[万wWkK]?)/)||exMetric(txt,/([\\d.,]+[万wWkK]?)\\s*收藏/);
+      var comm=exMetric(txt,/(?:评论|留言)[数]?\\s*[:：]?\\s*([\\d.,]+[万wWkK]?)/)||exMetric(txt,/([\\d.,]+[万wWkK]?)\\s*(?:评论|留言)/);
+      var shares=exMetric(txt,/(?:转发|分享)[数]?\\s*[:：]?\\s*([\\d.,]+[万wWkK]?)/);
+      return {views:views,likes:likes,favorites:fav,comments:comm,shares:shares};
+    }
+    var h=location.hostname.toLowerCase(),entries=[],seen={};
+    var sel='a[href*="/p/"],a[href*="/answer/"],a[href*="/pin/"],a[href*="/video/BV"],a[href*="mp.weixin.qq.com/s"],a[href*="/post/"],a[href*="/article/details/"],a[href*="/developer/article/"],a[href*="/explore/"]';
+    document.querySelectorAll(sel).forEach(function(a){
+      var href=a.href||'';if(!href||seen[href])return;
+      var title=(a.innerText||a.getAttribute('title')||'').replace(/\\s+/g,' ').trim();
+      if(title.length<4)return;
+      var box=a.closest('tr,li,[class*="Item"],[class*="item"],[class*="card"],[class*="Card"],[class*="row"],[class*="Row"],[class*="article"]')||a.parentElement;
+      for(var k=0;k<4&&box&&box.parentElement&&(box.innerText||'').length<30;k++)box=box.parentElement;
+      var txt=(box&&box.innerText)||'';
+      var m=parseRow(txt);
+      if(m.views||m.likes||m.favorites||m.comments){
+        seen[href]=1;
+        entries.push({url:href,title:title.slice(0,180),metrics:m});
+      }
+    });
+    if(!entries.length&&/zhuanlan\\.zhihu\\.com\\/p\\/|mp\\.weixin\\.qq\\.com\\/s|xueqiu\\.com\\//.test(location.href)){
+      var m0=parseRow(document.body.innerText.slice(0,6000));
+      var t0=(document.querySelector('h1')&&document.querySelector('h1').innerText||document.title||'').trim();
+      if(t0)entries.push({url:location.href.split('#')[0],title:t0.slice(0,180),metrics:m0});
+    }
+    if(!entries.length){toast('未在当前页面识别到文章/视频数据，请先切到「内容管理/作品数据」列表页再点击。',false);return;}
+    var payload={action:'record_metrics',autoCreate:true,source:'bookmarklet',entries:entries};
+    try{
+      var r=await fetch(E,{method:'POST',headers:{Authorization:'Bearer '+T,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      var j=await r.json();
+      if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+      toast('已同步 '+j.updated+' 条内容指标到 easy-stock 运营面板'+(j.created?'（新登记 '+j.created+' 条）':'')+'！',true);
+    }catch(err){
+      try{await navigator.clipboard.writeText(JSON.stringify(payload,null,2));toast('当前站点安全策略限制直连，已复制 '+entries.length+' 条数据到剪贴板，请回 easy-stock.org/admin/stats/ 粘贴导入！',true);}
+      catch(e2){prompt('复制下方 JSON 回 easy-stock.org/admin/stats/ 粘贴导入：',JSON.stringify(payload));}
+    }
+  })();`;
+  return 'javascript:' + encodeURIComponent(fnSource.replace(/\n\s+/g, ''));
+}
+
+function parsePastedMetrics(rawText = '') {
+  const trimmed = String(rawText || '').trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    const parsed = JSON.parse(trimmed);
+    if (Array.isArray(parsed)) return parsed;
+    if (Array.isArray(parsed.entries)) return parsed.entries;
+    return [parsed];
+  }
+  const lines = trimmed
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
+  const out = [];
+  for (const line of lines) {
+    const parts = line.split(/[\t,，]+/).map(p => p.trim());
+    if (parts.length < 2) continue;
+    const key = parts[0];
+    const views = Number(String(parts[1] || '0').replace(/[^\d.]/g, '')) || 0;
+    const likes = Number(String(parts[2] || '0').replace(/[^\d.]/g, '')) || 0;
+    const favorites = Number(String(parts[3] || '0').replace(/[^\d.]/g, '')) || 0;
+    const comments = Number(String(parts[4] || '0').replace(/[^\d.]/g, '')) || 0;
+    const shares = Number(String(parts[5] || '0').replace(/[^\d.]/g, '')) || 0;
+    const isUrl = /^https?:\/\//i.test(key);
+    out.push({
+      ...(isUrl ? { url: key } : { title: key }),
+      autoCreate: isUrl,
+      metrics: { views, likes, favorites, comments, shares },
+    });
+  }
+  return out;
+}
 
 function esc(str = '') {
   return String(str)
@@ -641,6 +962,20 @@ function buildMarkdownReport(data) {
       lines.push(`- ${CHANNEL_LABELS[c.channel] || c.channel}：${c.uv} UV · 转化率 ${c.dlRate}% · 停留 ${fmtDur(c.avgDur)}`);
     });
   }
+  if (lastContentData?.summary?.totalItems > 0) {
+    const cs = lastContentData.summary;
+    lines.push(
+      '',
+      '## 多渠道文章与视频指标',
+      `- 全渠道累计播放/阅读：**${fmtNum(cs.totalViews)}**${cs.viewsDelta !== null ? `（${cs.viewsDelta >= 0 ? '+' : ''}${fmtNum(cs.viewsDelta)}）` : ''} · 总互动 **${fmtNum(cs.totalInteractions)}** · 追踪 **${cs.totalItems}** 条 · UTM 引流 **${fmtNum(cs.totalSiteUv)}** UV`
+    );
+    [...(lastContentData.items || [])]
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 6)
+      .forEach((it, idx) => {
+        lines.push(`${idx + 1}. [${it.platformLabel}] [${it.title}](${it.url}) — 阅读/播放 ${fmtNum(it.views)}${it.viewsDelta > 0 ? ` (+${fmtNum(it.viewsDelta)})` : ''} · 赞 ${fmtNum(it.likes)} · 藏 ${fmtNum(it.favorites)} · 评 ${fmtNum(it.comments)}`);
+      });
+  }
   lines.push('', `> 私有看板：https://easy-stock.org/admin/stats/`);
   return lines.join('\n');
 }
@@ -662,6 +997,29 @@ function downloadCsv(data) {
       p.dlRate || 0,
       p.completionRate || 0,
     ]),
+    ...(lastContentData?.items?.length
+      ? [
+          [],
+          ['platform', 'type', 'title', 'url', 'published_at', 'views', 'views_delta', 'likes', 'favorites', 'comments', 'shares', 'coins', 'utm_campaign', 'site_uv', 'site_downloads'],
+          ...lastContentData.items.map(it => [
+            it.platformLabel,
+            it.contentType,
+            it.title,
+            it.url,
+            it.publishedAt,
+            it.views,
+            it.viewsDelta ?? '',
+            it.likes,
+            it.favorites,
+            it.comments,
+            it.shares,
+            it.coins || 0,
+            it.utmCampaign,
+            it.siteUv,
+            it.siteDownloads,
+          ]),
+        ]
+      : []),
   ];
   const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replaceAll('"', '""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
@@ -694,11 +1052,36 @@ const copyReportBtn = document.querySelector('[data-copy-report-btn]');
 const logoutBtn = document.querySelector('[data-logout-btn]');
 const eventFiltersEl = document.querySelector('[data-event-filters]');
 
+// Multi-channel content hub elements
+const contentStatusEl = document.querySelector('[data-content-status]');
+const toggleAddContentBtn = document.querySelector('[data-toggle-add-content]');
+const syncPublicBtn = document.querySelector('[data-sync-public-btn]');
+const toggleBookmarkletBtn = document.querySelector('[data-toggle-bookmarklet]');
+const contentFormWrap = document.querySelector('[data-content-form-wrap]');
+const contentFormTitleEl = document.querySelector('[data-content-form-title]');
+const contentForm = document.querySelector('[data-content-form]');
+const utmLinkCodeEl = document.querySelector('[data-utm-link-code]');
+const copyUtmBtn = document.querySelector('[data-copy-utm-btn]');
+const saveContentBtn = document.querySelector('[data-save-content-btn]');
+const metricEditorWrap = document.querySelector('[data-metric-editor-wrap]');
+const metricEditorTitleEl = document.querySelector('[data-metric-editor-title]');
+const metricEditorForm = document.querySelector('[data-metric-editor-form]');
+const bookmarkletWrap = document.querySelector('[data-bookmarklet-wrap]');
+const bookmarkletLinkEl = document.querySelector('[data-bookmarklet-link]');
+const copyBookmarkletBtn = document.querySelector('[data-copy-bookmarklet-btn]');
+const pasteImportInput = document.querySelector('[data-paste-import-input]');
+const pasteImportBtn = document.querySelector('[data-paste-import-btn]');
+const contentFiltersEl = document.querySelector('[data-content-filters]');
+const contentSortEl = document.querySelector('[data-content-sort]');
+
 let currentToken = '';
 let isDemoMode = false;
 let currentDays = 14;
 let currentEventFilter = 'all';
+let currentContentFilter = 'all';
+let currentContentSort = 'views';
 let lastData = null;
+let lastContentData = null;
 
 function readSavedToken() {
   try {
@@ -1050,20 +1433,355 @@ function renderDashboard(data) {
   renderRecentEvents(data.recentEvents);
 }
 
+function showContentStatus(msg, isError = false) {
+  if (!contentStatusEl) return;
+  if (!msg) {
+    contentStatusEl.hidden = true;
+    return;
+  }
+  contentStatusEl.hidden = false;
+  contentStatusEl.className = isError ? 'stats-error' : 'stats-banner';
+  contentStatusEl.textContent = msg;
+}
+
+function refreshBookmarkletHref() {
+  if (!bookmarkletLinkEl) return;
+  const endpoint = `${window.location.origin}/api/content-metrics`;
+  bookmarkletLinkEl.href = buildBookmarkletCode(currentToken, endpoint);
+}
+
+function updateUtmPreview() {
+  if (!contentForm || !utmLinkCodeEl) return;
+  const platform = contentForm.elements.platform?.value || 'other';
+  const campaign = contentForm.elements.utmCampaign?.value || '';
+  utmLinkCodeEl.textContent = buildUtmPromoUrl(platform, campaign);
+}
+
+function openContentForm(item = null) {
+  if (!contentFormWrap || !contentForm) return;
+  metricEditorWrap.hidden = true;
+  bookmarkletWrap.hidden = true;
+  contentFormWrap.hidden = false;
+  contentForm.reset();
+  if (item) {
+    contentFormTitleEl.textContent = `编辑内容：${item.title.slice(0, 36)}`;
+    contentForm.elements.id.value = String(item.id);
+    contentForm.elements.url.value = item.url || '';
+    contentForm.elements.title.value = item.title || '';
+    contentForm.elements.platform.value = item.platform || 'other';
+    contentForm.elements.contentType.value = item.contentType || 'article';
+    contentForm.elements.publishedAt.value = item.publishedAt || getBeijingTodayStr();
+    contentForm.elements.utmCampaign.value = item.utmCampaign || '';
+    contentForm.elements.notes.value = item.notes || '';
+    contentForm.elements.autoSync.checked = Boolean(item.autoSync);
+    saveContentBtn.textContent = '保存修改';
+  } else {
+    contentFormTitleEl.textContent = '登记新发布的文章或视频';
+    contentForm.elements.id.value = '';
+    contentForm.elements.publishedAt.value = getBeijingTodayStr();
+    contentForm.elements.autoSync.checked = true;
+    saveContentBtn.textContent = '保存并立即抓取';
+  }
+  updateUtmPreview();
+  contentForm.elements.url.focus();
+}
+
+function openMetricEditor(item) {
+  if (!metricEditorWrap || !metricEditorForm) return;
+  contentFormWrap.hidden = true;
+  bookmarkletWrap.hidden = true;
+  metricEditorWrap.hidden = false;
+  metricEditorTitleEl.textContent = `录入今日指标（${item.platformLabel}）：${item.title.slice(0, 42)}`;
+  metricEditorForm.elements.contentId.value = String(item.id);
+  metricEditorForm.elements.views.value = String(item.views || 0);
+  metricEditorForm.elements.likes.value = String(item.likes || 0);
+  metricEditorForm.elements.favorites.value = String(item.favorites || 0);
+  metricEditorForm.elements.comments.value = String(item.comments || 0);
+  metricEditorForm.elements.shares.value = String(item.shares || 0);
+  metricEditorForm.elements.views.focus();
+  metricEditorForm.elements.views.select();
+}
+
+async function contentApiPost(payload) {
+  const res = await fetch('/api/content-metrics', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${currentToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function renderContentHub(contentData) {
+  lastContentData = contentData;
+  const kpiEl = document.querySelector('[data-content-kpis]');
+  const platEl = document.querySelector('[data-content-platforms]');
+  const tableEl = document.querySelector('[data-content-table]');
+  if (!kpiEl || !platEl || !tableEl) return;
+
+  refreshBookmarkletHref();
+
+  if (!contentData) {
+    kpiEl.innerHTML = '';
+    platEl.innerHTML = '<p class="stats-empty">正在加载多渠道内容指标…</p>';
+    tableEl.innerHTML = '';
+    return;
+  }
+
+  if (contentData.needsMigration) {
+    kpiEl.innerHTML = '';
+    platEl.innerHTML = '';
+    tableEl.innerHTML = '<p class="stats-empty">Cloudflare D1 尚未建表（content_items / content_metrics_daily），请运行一次 GitHub Actions 的 Bootstrap Analytics D1 工作流完成迁移。</p>';
+    return;
+  }
+
+  const cs = contentData.summary || {};
+  kpiEl.innerHTML = `
+    <article class="stats-kpi is-accent">
+      <span class="stats-kpi-label">全渠道累计播放 / 阅读</span>
+      <strong>${fmtNum(cs.totalViews)}</strong>
+      <span class="stats-kpi-sub">${cs.viewsDelta !== null && cs.viewsDelta !== undefined ? fmtIntDelta(cs.viewsDelta, '较上日') : '每日自动留痕对比增量'}</span>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-label">全渠道累计互动</span>
+      <strong>${fmtNum(cs.totalInteractions)}</strong>
+      <span class="stats-kpi-sub">赞 ${fmtNum(cs.totalLikes)} · 藏 ${fmtNum(cs.totalFavorites)} · 评 ${fmtNum(cs.totalComments)}${cs.totalCoins ? ` · 币 ${fmtNum(cs.totalCoins)}` : ''}</span>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-label">已追踪内容资产</span>
+      <strong>${fmtNum(cs.totalItems)} <small>条</small></strong>
+      <span class="stats-kpi-sub">视频 ${fmtNum(cs.videoCount)} · 文章 ${fmtNum(cs.articleCount)}（自动 ${fmtNum(cs.autoCount)} / 手动 ${fmtNum(cs.manualCount)}）</span>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-label">内容 UTM 官网引流（近 ${contentData.days || currentDays} 天）</span>
+      <strong>${fmtNum(cs.totalSiteUv)} <small>UV</small></strong>
+      <span class="stats-kpi-sub">带来客户端下载点击 <b>${fmtNum(cs.totalSiteDownloads)}</b> 次</span>
+    </article>
+  `;
+
+  // Platform summary table
+  const plats = contentData.byPlatform || [];
+  if (plats.length) {
+    platEl.innerHTML = `<div class="table-wrap stats-table-wrap"><table>
+      <thead><tr><th>渠道</th><th>采集方式</th><th>内容数</th><th>总播放 / 阅读</th><th>篇均</th><th>总互动（赞/藏/评）</th><th>引流官网 UV</th><th>带来下载</th></tr></thead>
+      <tbody>${plats
+        .map(
+          p => `<tr>
+            <td><span class="platform-badge"><i style="background:${esc(p.color)}"></i>${esc(p.label)}</span></td>
+            <td><span class="content-sync-tag ${p.autoSync ? '' : 'is-manual'}">${p.autoSync ? '全自动 API' : '书签 / 快录'}</span></td>
+            <td>${fmtNum(p.count)}</td>
+            <td><strong>${fmtNum(p.views)}</strong> ${p.viewsDelta !== null && p.viewsDelta !== undefined ? fmtIntDelta(p.viewsDelta, '') : ''}</td>
+            <td>${fmtNum(p.avgViews)}</td>
+            <td>${fmtNum(p.interactions)} <small class="stats-muted">(${fmtNum(p.likes)}/${fmtNum(p.favorites)}/${fmtNum(p.comments)})</small></td>
+            <td>${p.siteUv ? `<strong>${fmtNum(p.siteUv)}</strong>` : '<span class="stats-muted">—</span>'}</td>
+            <td>${p.siteDownloads ? `<strong>${fmtNum(p.siteDownloads)}</strong>` : '<span class="stats-muted">—</span>'}</td>
+          </tr>`
+        )
+        .join('')}</tbody>
+    </table></div>`;
+  } else {
+    platEl.innerHTML = `<p class="stats-empty">尚未登记任何站外文章或视频。<button type="button" class="btn btn-primary btn-sm" style="margin-left:10px" data-seed-defaults-btn>一键导入已发布的 8 条文章与视频</button></p>`;
+    platEl.querySelector('[data-seed-defaults-btn]')?.addEventListener('click', async btnEv => {
+      if (isDemoMode) return;
+      const b = btnEv.currentTarget;
+      b.disabled = true;
+      b.textContent = '导入并采集中…';
+      try {
+        const res = await contentApiPost({ action: 'seed_defaults', syncNow: true });
+        showContentStatus(`已预录 ${res.inserted || 0} 条站外内容，并自动同步了 ${res.sync?.synced || 0} 条公开渠道数据。`);
+        await loadContentOnly();
+      } catch (err) {
+        showContentStatus(`预录失败：${err.message}`, true);
+      }
+    });
+  }
+
+  // Filter pills
+  const items = contentData.items || [];
+  if (contentFiltersEl) {
+    const pills = [
+      { key: 'all', label: `全部 (${items.length})` },
+      { key: 'type:video', label: `视频 (${cs.videoCount || 0})` },
+      { key: 'type:article', label: `文章 (${cs.articleCount || 0})` },
+      ...plats.map(p => ({ key: `plat:${p.platform}`, label: `${p.label} (${p.count})` })),
+    ];
+    contentFiltersEl.innerHTML = pills
+      .map(p => `<button type="button" class="${currentContentFilter === p.key ? 'active' : ''}" data-cf="${esc(p.key)}">${esc(p.label)}</button>`)
+      .join('');
+    contentFiltersEl.querySelectorAll('button[data-cf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentContentFilter = btn.dataset.cf || 'all';
+        renderContentHub(lastContentData);
+      });
+    });
+  }
+
+  // Filtered & sorted rows
+  const filtered = items
+    .filter(it => {
+      if (currentContentFilter === 'all') return true;
+      if (currentContentFilter === 'type:video') return it.contentType === 'video';
+      if (currentContentFilter === 'type:article') return it.contentType !== 'video';
+      if (currentContentFilter.startsWith('plat:')) return it.platform === currentContentFilter.slice(5);
+      return true;
+    })
+    .sort((a, b) => {
+      if (currentContentSort === 'delta') return (b.viewsDelta ?? -1) - (a.viewsDelta ?? -1) || b.views - a.views;
+      if (currentContentSort === 'published') return String(b.publishedAt).localeCompare(String(a.publishedAt)) || b.id - a.id;
+      if (currentContentSort === 'siteUv') return (b.siteUv || 0) - (a.siteUv || 0) || b.views - a.views;
+      return b.views - a.views || String(b.publishedAt).localeCompare(String(a.publishedAt));
+    });
+
+  if (!filtered.length) {
+    tableEl.innerHTML = '<p class="stats-empty">当前筛选下暂无内容记录。</p>';
+    return;
+  }
+
+  tableEl.innerHTML = `<div class="table-wrap stats-table-wrap"><table>
+    <thead><tr><th>渠道 / 形态</th><th>文章或视频标题（点击直达原页面）</th><th>播放 / 阅读量</th><th>互动明细</th><th>官网引流 / 下载</th><th>操作</th></tr></thead>
+    <tbody>${filtered
+      .map(it => {
+        const typeLabel = it.contentType === 'video' ? '视频' : '文章';
+        const interactionParts = [`赞 ${fmtNum(it.likes)}`, `藏 ${fmtNum(it.favorites)}`, `评 ${fmtNum(it.comments)}`];
+        if (it.coins) interactionParts.push(`币 ${fmtNum(it.coins)}`);
+        if (it.shares) interactionParts.push(`转 ${fmtNum(it.shares)}`);
+        const metricDisplay = it.hasMetrics
+          ? `<strong>${fmtNum(it.views)}</strong> ${it.viewsDelta !== null && it.viewsDelta !== undefined ? fmtIntDelta(it.viewsDelta, '') : ''}<div class="stats-path-sub">${esc(it.metricDay)} · ${it.metricSource === 'auto' || it.metricSource === 'actions_sync' ? '自动采集' : it.metricSource === 'bookmarklet' ? '书签同步' : '手动录入'}</div>`
+          : `<span class="stats-muted">待录入</span><div class="stats-path-sub">点右侧「录数」或书签同步</div>`;
+
+        return `<tr>
+          <td>
+            <span class="platform-badge"><i style="background:${esc(it.platformColor)}"></i>${esc(it.platformLabel)}</span>
+            <div class="content-meta-sub">
+              <span>${typeLabel}</span>
+              <span class="content-sync-tag ${it.autoSync ? '' : 'is-manual'}">${it.autoSync ? '自动' : '手动'}</span>
+            </div>
+          </td>
+          <td>
+            <a class="content-title-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" title="打开原${typeLabel}：${esc(it.url)}">
+              <span>${esc(it.title)}</span>
+              <span class="content-ext-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="content-meta-sub">
+              <span>发布 ${esc(it.publishedAt || '—')}</span>
+              ${it.utmCampaign ? `<code>utm=${esc(it.utmCampaign)}</code><button type="button" class="content-mini-btn" data-copy-row-utm="${esc(buildUtmPromoUrl(it.utmSource || it.platform, it.utmCampaign))}">复制推广链</button>` : ''}
+              ${it.notes ? `<span>${esc(it.notes)}</span>` : ''}
+            </div>
+          </td>
+          <td>${metricDisplay}</td>
+          <td>
+            <span>${it.hasMetrics ? interactionParts.join(' · ') : '<span class="stats-muted">—</span>'}</span>
+          </td>
+          <td>
+            ${it.siteUv ? `<strong>${fmtNum(it.siteUv)} UV</strong>${it.siteDownloads ? `<div class="stats-path-sub">下载 ${fmtNum(it.siteDownloads)}（${it.siteDownloadRate}%）</div>` : ''}` : '<span class="stats-muted">—</span>'}
+          </td>
+          <td>
+            <div class="content-row-actions">
+              <a class="content-mini-btn" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">直达 ↗</a>
+              <button type="button" class="content-mini-btn" data-record-row="${it.id}">录数</button>
+              <button type="button" class="content-mini-btn" data-edit-row="${it.id}">编辑</button>
+              <button type="button" class="content-mini-btn is-danger" data-del-row="${it.id}">删</button>
+            </div>
+          </td>
+        </tr>`;
+      })
+      .join('')}</tbody>
+  </table></div>`;
+
+  const byId = new Map(items.map(it => [it.id, it]));
+  tableEl.querySelectorAll('[data-copy-row-utm]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const link = btn.dataset.copyRowUtm || '';
+      try {
+        await navigator.clipboard.writeText(link);
+        const orig = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      } catch {
+        window.prompt('复制此推广链接：', link);
+      }
+    });
+  });
+  tableEl.querySelectorAll('[data-record-row]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const it = byId.get(Number(btn.dataset.recordRow));
+      if (it) openMetricEditor(it);
+    });
+  });
+  tableEl.querySelectorAll('[data-edit-row]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const it = byId.get(Number(btn.dataset.editRow));
+      if (it) openContentForm(it);
+    });
+  });
+  tableEl.querySelectorAll('[data-del-row]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (isDemoMode) {
+        showContentStatus('演示模式下不可删除，请登录真实口令后操作。');
+        return;
+      }
+      const id = Number(btn.dataset.delRow);
+      const it = byId.get(id);
+      if (!it || !window.confirm(`确认从台账移除《${it.title}》及其历史指标快照吗？`)) return;
+      try {
+        const res = await fetch(`/api/content-metrics?id=${id}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${currentToken}` },
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        showContentStatus(`已移除《${it.title}》。`);
+        await loadContentOnly();
+      } catch (err) {
+        showContentStatus(`删除失败：${err.message}`, true);
+      }
+    });
+  });
+}
+
+async function loadContentOnly() {
+  if (isDemoMode) {
+    renderContentHub(buildDemoContentData());
+    return;
+  }
+  try {
+    const res = await fetch(`/api/content-metrics?days=${currentDays}`, {
+      headers: { Authorization: `Bearer ${currentToken}` },
+      cache: 'no-store',
+    });
+    if (res.ok) {
+      const data = await res.json();
+      renderContentHub(data);
+    }
+  } catch {
+    // non-fatal
+  }
+}
+
 async function loadStats() {
   runtimeError.hidden = true;
   if (isDemoMode) {
     renderDashboard(buildDemoData(currentDays));
+    renderContentHub(buildDemoContentData());
     return;
   }
   const scope = yesterdayOnlyEl.checked ? 'yesterday' : 'range';
   refreshBtn.disabled = true;
   refreshBtn.textContent = '刷新中…';
   try {
-    const res = await fetch(`/api/stats?days=${currentDays}&scope=${scope}`, {
-      headers: { Authorization: `Bearer ${currentToken}` },
-      cache: 'no-store',
-    });
+    const [res, contentRes] = await Promise.all([
+      fetch(`/api/stats?days=${currentDays}&scope=${scope}`, {
+        headers: { Authorization: `Bearer ${currentToken}` },
+        cache: 'no-store',
+      }),
+      fetch(`/api/content-metrics?days=${currentDays}`, {
+        headers: { Authorization: `Bearer ${currentToken}` },
+        cache: 'no-store',
+      }).catch(() => null),
+    ]);
     const payload = await res.json().catch(() => ({}));
     if (res.status === 401) {
       clearToken();
@@ -1079,6 +1797,10 @@ async function loadStats() {
     authPanel.hidden = true;
     statsApp.hidden = false;
     renderDashboard(payload);
+    if (contentRes && contentRes.ok) {
+      const cPayload = await contentRes.json().catch(() => null);
+      renderContentHub(cPayload);
+    }
   } catch (err) {
     runtimeError.textContent = `数据加载失败：${err.message}`;
     runtimeError.hidden = false;
@@ -1157,6 +1879,219 @@ eventFiltersEl?.querySelectorAll('button[data-ef]').forEach(btn => {
     eventFiltersEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
     if (lastData) renderRecentEvents(lastData.recentEvents);
   });
+});
+
+// Multi-channel content hub event bindings
+toggleAddContentBtn?.addEventListener('click', () => {
+  if (!contentFormWrap.hidden && !contentForm.elements.id.value) {
+    contentFormWrap.hidden = true;
+  } else {
+    openContentForm(null);
+  }
+});
+
+document.querySelectorAll('[data-close-content-form]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    contentFormWrap.hidden = true;
+  });
+});
+
+document.querySelectorAll('[data-close-metric-editor]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    metricEditorWrap.hidden = true;
+  });
+});
+
+toggleBookmarkletBtn?.addEventListener('click', () => {
+  contentFormWrap.hidden = true;
+  metricEditorWrap.hidden = true;
+  bookmarkletWrap.hidden = !bookmarkletWrap.hidden;
+  refreshBookmarkletHref();
+});
+
+document.querySelectorAll('[data-close-bookmarklet]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    bookmarkletWrap.hidden = true;
+  });
+});
+
+contentForm?.elements.url?.addEventListener('input', () => {
+  const detected = detectPlatformClient(contentForm.elements.url.value);
+  if (detected && CONTENT_PLATFORMS[detected]) {
+    const meta = CONTENT_PLATFORMS[detected];
+    contentForm.elements.platform.value = detected;
+    contentForm.elements.contentType.value = meta.defaultType;
+    contentForm.elements.autoSync.checked = meta.autoSync;
+    updateUtmPreview();
+  }
+});
+
+contentForm?.elements.platform?.addEventListener('change', () => {
+  const meta = CONTENT_PLATFORMS[contentForm.elements.platform.value];
+  if (meta) {
+    contentForm.elements.contentType.value = meta.defaultType;
+    contentForm.elements.autoSync.checked = meta.autoSync;
+  }
+  updateUtmPreview();
+});
+
+contentForm?.elements.utmCampaign?.addEventListener('input', updateUtmPreview);
+
+copyUtmBtn?.addEventListener('click', async () => {
+  const link = utmLinkCodeEl?.textContent || '';
+  if (!link) return;
+  try {
+    await navigator.clipboard.writeText(link);
+    copyUtmBtn.textContent = '已复制';
+    setTimeout(() => { copyUtmBtn.textContent = '复制引流链'; }, 1400);
+  } catch {
+    window.prompt('复制此引流链接：', link);
+  }
+});
+
+contentForm?.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (isDemoMode) {
+    showContentStatus('演示模式下不可保存，请使用真实 STATS_TOKEN 登录。');
+    return;
+  }
+  const fd = new FormData(contentForm);
+  saveContentBtn.disabled = true;
+  saveContentBtn.textContent = '保存并抓取中…';
+  try {
+    const res = await contentApiPost({
+      action: 'upsert_item',
+      item: {
+        id: Number(fd.get('id') || 0) || undefined,
+        url: String(fd.get('url') || '').trim(),
+        title: String(fd.get('title') || '').trim(),
+        platform: String(fd.get('platform') || 'other'),
+        contentType: String(fd.get('contentType') || 'article'),
+        publishedAt: String(fd.get('publishedAt') || getBeijingTodayStr()),
+        utmSource: String(fd.get('platform') || 'other'),
+        utmCampaign: String(fd.get('utmCampaign') || '').trim(),
+        notes: String(fd.get('notes') || '').trim(),
+        autoSync: contentForm.elements.autoSync.checked,
+        syncNow: contentForm.elements.autoSync.checked,
+      },
+    });
+    contentFormWrap.hidden = true;
+    const syncHint = res.item?.synced
+      ? '并已自动抓取实时播放/阅读数据！'
+      : res.item?.syncError
+      ? `（自动抓取提示：${res.item.syncError}，可稍后重试或点「录数」手动录入）`
+      : '（该渠道请使用「知乎/公众号一键同步」或行内「录数」更新阅读量）';
+    showContentStatus(`已登记《${res.item?.title || ''}》${syncHint}`);
+    await loadContentOnly();
+  } catch (err) {
+    showContentStatus(`保存失败：${err.message}`, true);
+  } finally {
+    saveContentBtn.disabled = false;
+    saveContentBtn.textContent = '保存并立即抓取';
+  }
+});
+
+metricEditorForm?.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (isDemoMode) {
+    showContentStatus('演示模式下不可写入，请登录真实口令后操作。');
+    return;
+  }
+  const fd = new FormData(metricEditorForm);
+  try {
+    await contentApiPost({
+      action: 'record_metrics',
+      source: 'manual',
+      entries: [
+        {
+          contentId: Number(fd.get('contentId') || 0),
+          metrics: {
+            views: Number(fd.get('views') || 0),
+            likes: Number(fd.get('likes') || 0),
+            favorites: Number(fd.get('favorites') || 0),
+            comments: Number(fd.get('comments') || 0),
+            shares: Number(fd.get('shares') || 0),
+          },
+        },
+      ],
+    });
+    metricEditorWrap.hidden = true;
+    showContentStatus('已更新今日阅读/互动快照！');
+    await loadContentOnly();
+  } catch (err) {
+    showContentStatus(`保存快照失败：${err.message}`, true);
+  }
+});
+
+syncPublicBtn?.addEventListener('click', async () => {
+  if (isDemoMode) {
+    showContentStatus('演示模式下展示模拟数据，请使用真实 STATS_TOKEN 登录后实时采集。');
+    return;
+  }
+  const orig = syncPublicBtn.textContent;
+  syncPublicBtn.disabled = true;
+  syncPublicBtn.textContent = '采集中…';
+  try {
+    const res = await contentApiPost({ action: 'sync_public' });
+    const summaryBits = (res.results || [])
+      .filter(r => r.ok)
+      .map(r => `${CONTENT_PLATFORMS[r.platform]?.label || r.platform}:${fmtNum(r.views)}`)
+      .slice(0, 6)
+      .join(' · ');
+    showContentStatus(
+      `公开渠道采集完成：成功 ${res.synced || 0}/${res.total || 0} 条${res.failed ? `，失败 ${res.failed} 条` : ''}${summaryBits ? `（${summaryBits}）` : ''}。`
+    );
+    await loadContentOnly();
+  } catch (err) {
+    showContentStatus(`公开渠道采集失败：${err.message}`, true);
+  } finally {
+    syncPublicBtn.disabled = false;
+    syncPublicBtn.textContent = orig;
+  }
+});
+
+copyBookmarkletBtn?.addEventListener('click', async () => {
+  const code = bookmarkletLinkEl?.href || '';
+  try {
+    await navigator.clipboard.writeText(code);
+    copyBookmarkletBtn.textContent = '已复制代码';
+    setTimeout(() => { copyBookmarkletBtn.textContent = '复制书签代码'; }, 1600);
+  } catch {
+    window.prompt('复制下方书签代码并新建浏览器书签粘贴为网址：', code);
+  }
+});
+
+pasteImportBtn?.addEventListener('click', async () => {
+  if (isDemoMode) {
+    showContentStatus('演示模式下不可导入，请先用 STATS_TOKEN 登录。');
+    return;
+  }
+  try {
+    const entries = parsePastedMetrics(pasteImportInput?.value || '');
+    if (!entries.length) {
+      showContentStatus('未解析到有效数据，请粘贴书签复制的 JSON，或每行输入「链接或标题, 阅读量, 点赞, 收藏, 评论」。', true);
+      return;
+    }
+    const res = await contentApiPost({
+      action: 'record_metrics',
+      autoCreate: true,
+      source: 'bookmarklet',
+      entries,
+    });
+    pasteImportInput.value = '';
+    bookmarkletWrap.hidden = true;
+    showContentStatus(
+      `导入完成：更新 ${res.updated || 0} 条指标${res.created ? `（自动新登记 ${res.created} 条）` : ''}${(res.errors || []).length ? `，未匹配 ${res.errors.length} 条` : ''}。`
+    );
+    await loadContentOnly();
+  } catch (err) {
+    showContentStatus(`导入失败：${err.message}`, true);
+  }
+});
+
+contentSortEl?.addEventListener('change', () => {
+  currentContentSort = contentSortEl.value || 'views';
+  if (lastContentData) renderContentHub(lastContentData);
 });
 
 // Auto-enter demo if ?demo=1 or auto-login if token saved

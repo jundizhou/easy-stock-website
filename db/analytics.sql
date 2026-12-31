@@ -40,3 +40,39 @@ CREATE TABLE IF NOT EXISTS daily_github_snapshots (
   releases_json TEXT NOT NULL DEFAULT '[]',
   updated_at INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS content_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  platform TEXT NOT NULL,
+  content_type TEXT NOT NULL DEFAULT 'article',
+  title TEXT NOT NULL,
+  url TEXT NOT NULL UNIQUE,
+  external_id TEXT NOT NULL DEFAULT '',
+  utm_source TEXT NOT NULL DEFAULT '',
+  utm_campaign TEXT NOT NULL DEFAULT '',
+  published_at TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  auto_sync INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_content_items_platform ON content_items(platform, status);
+CREATE INDEX IF NOT EXISTS idx_content_items_campaign ON content_items(utm_source, utm_campaign);
+
+CREATE TABLE IF NOT EXISTS content_metrics_daily (
+  content_id INTEGER NOT NULL,
+  day TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 0,
+  likes INTEGER NOT NULL DEFAULT 0,
+  favorites INTEGER NOT NULL DEFAULT 0,
+  comments INTEGER NOT NULL DEFAULT 0,
+  shares INTEGER NOT NULL DEFAULT 0,
+  extra_json TEXT NOT NULL DEFAULT '{}',
+  source TEXT NOT NULL DEFAULT 'auto',
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (content_id, day)
+);
+
+CREATE INDEX IF NOT EXISTS idx_content_metrics_day ON content_metrics_daily(day);

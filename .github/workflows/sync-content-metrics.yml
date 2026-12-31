@@ -1,0 +1,40 @@
+name: Sync Multi-Channel Content Metrics
+
+on:
+  schedule:
+    # 每天北京时间 08:50 与 21:50（UTC 00:50, 13:50）自动采集 B站/掘金/CSDN/腾讯云播放量与阅读量
+    - cron: "50 0,13 * * *"
+  workflow_dispatch:
+    inputs:
+      seed_defaults:
+        description: "Pre-seed initial published articles & videos if missing"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Fetch public article & video metrics to D1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync public content metrics
+        env:
+          SITE_URL: https://easy-stock.org
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          if [ "${{ inputs.seed_defaults }}" = "true" ]; then
+            node scripts/sync-content-metrics.mjs --seed
+          else
+            node scripts/sync-content-metrics.mjs
+          fi

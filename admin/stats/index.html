@@ -82,6 +82,7 @@
             <input type="checkbox" data-yesterday-only>
             <span>明细仅看昨日</span>
           </label>
+          <a class="btn btn-secondary btn-sm" href="#content-hub">内容台账</a>
           <button type="button" class="btn btn-secondary btn-sm" data-refresh-btn>刷新</button>
           <button type="button" class="btn btn-secondary btn-sm" data-export-csv-btn>导出 CSV</button>
           <button type="button" class="btn btn-secondary btn-sm" data-copy-report-btn>复制日报</button>
@@ -111,6 +112,184 @@
           </div>
         </div>
         <div class="stats-chart-wrap" data-trend-chart></div>
+      </section>
+
+      <!-- Multi-Channel Content Hub (Articles & Videos) -->
+      <section id="content-hub" class="stats-panel stats-content-hub">
+        <div class="stats-panel-head">
+          <div>
+            <h2>多渠道文章与视频监控台账</h2>
+            <p class="stats-panel-sub">
+              统一追踪 B 站、知乎、稀土掘金、CSDN、腾讯云、公众号、雪球、小红书等渠道播放/阅读量、互动与官网下载转化；每条标题均可直达原文章/视频。
+            </p>
+          </div>
+          <div class="stats-content-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-toggle-add-content>+ 登记新内容</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sync-public-btn>立即采集公开渠道</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-toggle-bookmarklet>知乎/公众号一键同步</button>
+          </div>
+        </div>
+
+        <p class="stats-banner" data-content-status hidden></p>
+
+        <!-- Inline Add/Edit Content Drawer -->
+        <div class="content-drawer" data-content-form-wrap hidden>
+          <div class="content-drawer-head">
+            <strong data-content-form-title>登记新发布的文章或视频</strong>
+            <button type="button" class="btn btn-secondary btn-sm" data-close-content-form>收起</button>
+          </div>
+          <form class="content-form" data-content-form>
+            <input type="hidden" name="id" value="">
+            <div class="content-form-grid">
+              <label class="stats-field is-span-2">
+                <span>文章或视频链接（URL，粘贴后自动识别渠道与视频/文章类型）*</span>
+                <input type="url" name="url" placeholder="https://www.bilibili.com/video/BV... 或知乎/掘金/CSDN/腾讯云/公众号/雪球/小红书链接" required>
+              </label>
+              <label class="stats-field is-span-2">
+                <span>标题（B 站 / 掘金 / CSDN / 腾讯云留空将自动抓取原标题）</span>
+                <input type="text" name="title" placeholder="输入标题，或留空自动抓取">
+              </label>
+              <label class="stats-field">
+                <span>发布渠道</span>
+                <select name="platform">
+                  <option value="bilibili">B 站（自动采集）</option>
+                  <option value="juejin">稀土掘金（自动采集）</option>
+                  <option value="csdn">CSDN（自动采集）</option>
+                  <option value="tencent">腾讯云社区（自动采集）</option>
+                  <option value="zhihu">知乎（书签/快录）</option>
+                  <option value="wechat">微信公众号（书签/快录）</option>
+                  <option value="xueqiu">雪球（书签/快录）</option>
+                  <option value="xiaohongshu">小红书（书签/快录）</option>
+                  <option value="douyin">抖音（书签/快录）</option>
+                  <option value="channels">微信视频号（快录）</option>
+                  <option value="toutiao">今日头条（快录）</option>
+                  <option value="v2ex">V2EX / 社区（快录）</option>
+                  <option value="other">其他渠道</option>
+                </select>
+              </label>
+              <label class="stats-field">
+                <span>内容形态</span>
+                <select name="contentType">
+                  <option value="article">图文文章</option>
+                  <option value="video">视频</option>
+                </select>
+              </label>
+              <label class="stats-field">
+                <span>发布日期（北京）</span>
+                <input type="date" name="publishedAt">
+              </label>
+              <label class="stats-field">
+                <span>UTM 活动代号（用于关联官网 UV 与下载转化）</span>
+                <input type="text" name="utmCampaign" placeholder="如 daily-review-video">
+              </label>
+              <label class="stats-field is-span-2">
+                <span>备注（可选，如封面版本/选题方向）</span>
+                <input type="text" name="notes" placeholder="如：痛点场景长文，配 3 张实机图">
+              </label>
+            </div>
+            <div class="content-utm-preview" data-utm-preview>
+              <span>推荐挂在正文/简介里的官网引流链：</span>
+              <code data-utm-link-code>https://easy-stock.org/</code>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-utm-btn>复制引流链</button>
+            </div>
+            <div class="content-form-footer">
+              <label class="stats-checkbox">
+                <input type="checkbox" name="autoSync" checked>
+                <span>支持公开接口的平台自动采集（B 站 / 掘金 / CSDN / 腾讯云每日两次自动同步）</span>
+              </label>
+              <div class="stats-auth-actions">
+                <button type="submit" class="btn btn-primary btn-sm" data-save-content-btn>保存并立即抓取</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-close-content-form>取消</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Inline Quick Metrics Recorder Drawer -->
+        <div class="content-drawer" data-metric-editor-wrap hidden>
+          <div class="content-drawer-head">
+            <strong data-metric-editor-title>录入最新播放/阅读数据</strong>
+            <button type="button" class="btn btn-secondary btn-sm" data-close-metric-editor>关闭</button>
+          </div>
+          <form class="content-metric-form" data-metric-editor-form>
+            <input type="hidden" name="contentId" value="">
+            <div class="content-metric-grid">
+              <label class="stats-field">
+                <span>播放 / 阅读量</span>
+                <input type="number" name="views" min="0" step="1" required>
+              </label>
+              <label class="stats-field">
+                <span>点赞 / 赞同</span>
+                <input type="number" name="likes" min="0" step="1" value="0">
+              </label>
+              <label class="stats-field">
+                <span>收藏</span>
+                <input type="number" name="favorites" min="0" step="1" value="0">
+              </label>
+              <label class="stats-field">
+                <span>评论 / 留言</span>
+                <input type="number" name="comments" min="0" step="1" value="0">
+              </label>
+              <label class="stats-field">
+                <span>转发 / 分享</span>
+                <input type="number" name="shares" min="0" step="1" value="0">
+              </label>
+            </div>
+            <div class="stats-auth-actions" style="margin-top:12px">
+              <button type="submit" class="btn btn-primary btn-sm">保存今日快照</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-close-metric-editor>取消</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Inline Creator-Studio Bookmarklet & Paste Importer Drawer -->
+        <div class="content-drawer" data-bookmarklet-wrap hidden>
+          <div class="content-drawer-head">
+            <strong>知乎 / 微信公众号 / 小红书 / 雪球 1 秒无痛同步工具</strong>
+            <button type="button" class="btn btn-secondary btn-sm" data-close-bookmarklet>收起</button>
+          </div>
+          <p class="stats-panel-sub" style="margin-top:6px">
+            知乎、公众号、小红书等平台仅在登录后的创作者后台展示精确阅读量。把下方按钮<strong>拖到浏览器收藏夹栏</strong>，以后打开创作者后台内容管理/数据页点一下，即可用你本机真实会话把各篇阅读、点赞、收藏、评论一次性推回本看板（不上传 Cookie、不触发风控）。
+          </p>
+          <div class="bookmarklet-bar">
+            <a class="btn btn-primary btn-sm bookmarklet-pill" href="#" data-bookmarklet-link title="按住拖到 Chrome 书签栏">★ 拖我到书签栏：同步到 easy-stock</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-bookmarklet-btn>复制书签代码</button>
+            <span class="stats-muted" style="font-size:12px">已内置当前登录口令 · 切勿将此书签分享给他人</span>
+          </div>
+          <div class="bookmarklet-paste-box">
+            <label class="stats-field">
+              <span>若目标网站严格限制跨站请求（如微信公众号后台），书签会自动把数据复制到剪贴板；粘贴到下方直接导入（也支持每行 <code>链接或标题, 阅读量, 点赞, 收藏, 评论</code>）：</span>
+              <textarea rows="3" data-paste-import-input placeholder='粘贴书签复制的 JSON，或按行输入：https://zhuanlan.zhihu.com/p/2121977434690148254, 1280, 32, 18, 5'></textarea>
+            </label>
+            <div class="stats-auth-actions" style="margin-top:8px">
+              <button type="button" class="btn btn-secondary btn-sm" data-paste-import-btn>导入粘贴数据</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Summary KPIs -->
+        <div class="stats-kpi-grid stats-content-kpis" data-content-kpis></div>
+
+        <!-- Platform Breakdown -->
+        <div style="margin-top:16px">
+          <h3 class="stats-subhead">分渠道汇总对比</h3>
+          <div data-content-platforms></div>
+        </div>
+
+        <!-- Filter & Sort Bar + Full Content Table -->
+        <div class="content-table-toolbar">
+          <div class="stats-filter-pills" data-content-filters></div>
+          <label class="content-sort-wrap">
+            <span>排序：</span>
+            <select data-content-sort>
+              <option value="views">按播放 / 阅读最高</option>
+              <option value="delta">按昨日新增最高</option>
+              <option value="published">按最新发布</option>
+              <option value="siteUv">按官网引流最高</option>
+            </select>
+          </label>
+        </div>
+        <div data-content-table></div>
       </section>
 
       <!-- Conversion Funnel + 24h Distribution -->

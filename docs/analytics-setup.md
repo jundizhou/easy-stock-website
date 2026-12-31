@@ -4,8 +4,9 @@
 
 - **上报接口**：`POST /api/collect`（过滤爬虫、不存明文 IP、走自己域名防大陆拦截）
 - **统计接口**：`GET /api/stats`（`Bearer STATS_TOKEN` 鉴权 + 聚合 GitHub Stars / Releases 下载数）
-- **私有运营看板**：`https://easy-stock.org/admin/stats/`（`noindex, nofollow`，支持 7/14/30/90 天趋势、博客完读率、下载转化、渠道与 UTM、中国省市分布、实时动态流）
-- **每日定时日报**：`.github/workflows/daily-report.yml`（每天北京时间 09:00 推送昨日运营日报到飞书 / 钉钉群）
+- **私有运营看板**：`https://easy-stock.org/admin/stats/`（`noindex, nofollow`，支持 7/14/30/90 天趋势、**多渠道文章与视频播放/阅读量监控台账与直达跳转**、博客完读率、下载转化、渠道与 UTM、中国省市分布、实时动态流）
+- **多渠道内容自动采集**：`.github/workflows/sync-content-metrics.yml`（每天北京时间 08:50 与 21:50 自动同步 B 站、稀土掘金、CSDN、腾讯云开发者社区最新播放/阅读与互动数据到 D1；知乎/公众号/小红书/雪球支持看板内置 1 秒同步书签与快捷录数）
+- **每日定时日报**：`.github/workflows/daily-report.yml`（每天北京时间 09:00 推送昨日运营日报 + 站外文章/视频增长 TOP 5 直达链接到飞书 / 钉钉群）
 
 首次启用只需在 Cloudflare 和 GitHub 完成以下 3 步（约 5 分钟，全免费额度）：
 
